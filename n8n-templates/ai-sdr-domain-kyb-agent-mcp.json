@@ -1,0 +1,137 @@
+{
+  "name": "AI SDR Pre-Call Domain Intelligence: Screen Mimecast SEGs, SaaS Stack & Buying Power via MCP",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## OutboundArmor — AI SDR Domain KYB & Email Gateway Triage via Live MCP\n\n**Give your AI SDR / RevOps team instant domain intelligence directly from chat or CRM webhooks!**\n\n**2-Minute Setup (100% n8n Cloud Built-In Nodes):**\n1. Create a free Apify account (**$5/month free credits** — enough for 500 MCP tool calls or 3,300 single-domain probes!).\n2. Open **Set MCP Endpoint & Prospect List** and replace `YOUR_APIFY_USERNAME` with your published OutboundArmor username.\n3. In **Call OutboundArmor MCP (`probe_domain_outbound_hygiene`)**, add **Header Auth**:\n   - Header Name: `Authorization`\n   - Header Value: `Bearer apify_api_YOUR_TOKEN_HERE`\n4. Click **Test Workflow** to watch OutboundArmor's native Streamable HTTP `/mcp` server return structured SEG warnings (`Mimecast` / `Proofpoint`), 100+ DNS SaaS tools, RDAP age, and TLS OV/EV verified legal orgs!",
+        "height": 390,
+        "width": 580,
+        "color": 6
+      },
+      "id": "mcp-note-001",
+      "name": "AI SDR MCP Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [120, 20]
+    },
+    {
+      "parameters": {},
+      "id": "mcp-trigger-002",
+      "name": "Manual Trigger (Or Webhook / Slack Slash Command)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [140, 460]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "mcp-url",
+              "name": "mcpEndpointUrl",
+              "value": "https://recallradar-hq--outbound-armor-domain-kyb-probe.apify.actor/mcp",
+              "type": "string"
+            },
+            {
+              "id": "mcp-targets",
+              "name": "targets",
+              "value": "=[\"stripe.com\", \"proofpoint.com\", \"info@zendesk.com\", \"burner@mailinator.com\"]",
+              "type": "array"
+            },
+            {
+              "id": "mcp-l2",
+              "name": "probeHomepage64kb",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "mcp-cfg-003",
+      "name": "Set MCP Endpoint & Prospect List",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [380, 460]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.mcpEndpointUrl }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Accept", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'probe_domain_outbound_hygiene', arguments: { targets: $json.targets, probeHomepage64kb: $json.probeHomepage64kb, includeRdap: true, includeTls: true } } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "mcp-http-004",
+      "name": "Call OutboundArmor MCP (probe_domain_outbound_hygiene)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 460]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "result.structuredContent.results",
+        "options": {}
+      },
+      "id": "mcp-split-005",
+      "name": "Split MCP Domain Reports",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [940, 460]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            { "id": "out-domain", "name": "domain", "value": "={{ $json.domain }}", "type": "string" },
+            { "id": "out-badge", "name": "summary_badge", "value": "={{ $json.summary_badge }}", "type": "string" },
+            { "id": "out-action", "name": "outbound_action", "value": "={{ $json.outbound_action }}", "type": "string" },
+            { "id": "out-bp", "name": "buying_power_score", "value": "={{ $json.buying_power_score }}", "type": "number" },
+            { "id": "out-risk", "name": "deliverability_risk_score", "value": "={{ $json.deliverability_risk_score }}", "type": "number" },
+            { "id": "out-saas", "name": "saas_stack", "value": "={{ ($json.saas_stack_names || []).join(', ') }}", "type": "string" },
+            { "id": "out-org", "name": "verified_ov_org", "value": "={{ $json.verified_ov_org || 'DV' }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "mcp-format-006",
+      "name": "Format SDR Intelligence Briefing",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1200, 460]
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Or Webhook / Slack Slash Command)": {
+      "main": [[{ "node": "Set MCP Endpoint & Prospect List", "type": "main", "index": 0 }]]
+    },
+    "Set MCP Endpoint & Prospect List": {
+      "main": [[{ "node": "Call OutboundArmor MCP (probe_domain_outbound_hygiene)", "type": "main", "index": 0 }]]
+    },
+    "Call OutboundArmor MCP (probe_domain_outbound_hygiene)": {
+      "main": [[{ "node": "Split MCP Domain Reports", "type": "main", "index": 0 }]]
+    },
+    "Split MCP Domain Reports": {
+      "main": [[{ "node": "Format SDR Intelligence Briefing", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

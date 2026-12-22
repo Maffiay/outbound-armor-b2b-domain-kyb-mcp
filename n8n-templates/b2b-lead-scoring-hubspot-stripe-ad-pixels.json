@@ -1,0 +1,182 @@
+{
+  "name": "B2B Lead Qualification: Filter High-Budget Buyers Using HubSpot/Stripe + Paid Ad Pixels",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## OutboundArmor — High-Budget B2B Buyer Qualification (DNS SaaS + L2 Ad Pixels)\n\n**Instantly spot companies spending real money on HubSpot, Salesforce, Stripe, Klaviyo & Paid Ads — without headless browsers!**\n\n**2-Minute Setup (100% n8n Cloud Built-In Nodes):**\n1. Create a free Apify account (**$5/month free credits**).\n2. Update `standbyBaseUrl` in **Configure Qualification Criteria** with your OutboundArmor Standby URL.\n3. Add **Header Auth** credentials in **Enrich Domains (L1 DNS SaaS + L2 64KB Pixels)**:\n   - Header Name: `Authorization`\n   - Header Value: `Bearer apify_api_YOUR_TOKEN_HERE`\n4. Click **Test Workflow** to see leads automatically tiered into **VIP High-Budget Buyers** (e.g., HubSpot/Stripe/Salesforce/Klaviyo + OV/EV cert or Meta/Google/LinkedIn ad pixels) vs **Standard Nurture**.",
+        "height": 380,
+        "width": 560,
+        "color": 4
+      },
+      "id": "qual-note-001",
+      "name": "Qualification Workflow Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [120, 20]
+    },
+    {
+      "parameters": {},
+      "id": "qual-trigger-002",
+      "name": "Manual Trigger (Or Schedule/CRM Webhook)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [140, 460]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "q-url",
+              "name": "standbyBaseUrl",
+              "value": "https://recallradar-hq--outbound-armor-domain-kyb-probe.apify.actor",
+              "type": "string"
+            },
+            {
+              "id": "q-targets",
+              "name": "targets",
+              "value": "=[\"stripe.com\", \"hubspot.com\", \"shopify.com\", \"klaviyo.com\", \"cloudflare.com\", \"example.com\"]",
+              "type": "array"
+            },
+            {
+              "id": "q-min-score",
+              "name": "minBuyingPowerScore",
+              "value": 35,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "qual-cfg-003",
+      "name": "Configure Qualification Criteria",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [380, 460]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.standbyBaseUrl }}/api/v1/probe-batch",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ targets: $json.targets, probeHomepage64kb: true, includeRdap: true, includeTls: true }) }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "qual-http-004",
+      "name": "Enrich Domains (L1 DNS SaaS + L2 64KB Pixels)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [640, 460]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "results",
+        "options": {}
+      },
+      "id": "qual-split-005",
+      "name": "Split Enriched Leads",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [880, 460]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false, "typeValidation": "loose" },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.buying_power_score }}",
+              "rightValue": 35,
+              "operator": { "type": "number", "operation": "gte" }
+            },
+            {
+              "leftValue": "={{ $json.should_skip_downstream_enrichment }}",
+              "rightValue": false,
+              "operator": { "type": "boolean", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "qual-if-006",
+      "name": "Is High-Budget Buyer? (Score >= 35 & Active)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1120, 460]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            { "id": "vip-tier", "name": "lead_tier", "value": "TIER_1_HIGH_BUDGET_VIP", "type": "string" },
+            { "id": "vip-domain", "name": "domain", "value": "={{ $json.domain }}", "type": "string" },
+            { "id": "vip-score", "name": "buying_power_score", "value": "={{ $json.buying_power_score }}", "type": "number" },
+            { "id": "vip-saas", "name": "verified_saas_stack", "value": "={{ ($json.saas_stack_names || []).join(', ') }}", "type": "string" },
+            { "id": "vip-org", "name": "verified_ov_org", "value": "={{ $json.verified_ov_org || 'DV Cert' }}", "type": "string" },
+            { "id": "vip-ads", "name": "active_ad_pixels", "value": "={{ ($json.ad_pixels || []).join(', ') || 'None / WAF Protected' }}", "type": "string" },
+            { "id": "vip-waf", "name": "waf_posture", "value": "={{ $json.waf_posture }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "qual-vip-007",
+      "name": "Format VIP Lead for CRM / Slack Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1380, 360]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            { "id": "std-tier", "name": "lead_tier", "value": "TIER_2_STANDARD_OR_SKIP", "type": "string" },
+            { "id": "std-domain", "name": "domain", "value": "={{ $json.domain }}", "type": "string" },
+            { "id": "std-score", "name": "buying_power_score", "value": "={{ $json.buying_power_score }}", "type": "number" },
+            { "id": "std-action", "name": "outbound_action", "value": "={{ $json.outbound_action }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "qual-std-008",
+      "name": "Route to Low-Priority Nurture / Discard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1380, 580]
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Or Schedule/CRM Webhook)": {
+      "main": [[{ "node": "Configure Qualification Criteria", "type": "main", "index": 0 }]]
+    },
+    "Configure Qualification Criteria": {
+      "main": [[{ "node": "Enrich Domains (L1 DNS SaaS + L2 64KB Pixels)", "type": "main", "index": 0 }]]
+    },
+    "Enrich Domains (L1 DNS SaaS + L2 64KB Pixels)": {
+      "main": [[{ "node": "Split Enriched Leads", "type": "main", "index": 0 }]]
+    },
+    "Split Enriched Leads": {
+      "main": [[{ "node": "Is High-Budget Buyer? (Score >= 35 & Active)", "type": "main", "index": 0 }]]
+    },
+    "Is High-Budget Buyer? (Score >= 35 & Active)": {
+      "main": [
+        [{ "node": "Format VIP Lead for CRM / Slack Alert", "type": "main", "index": 0 }],
+        [{ "node": "Route to Low-Priority Nurture / Discard", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

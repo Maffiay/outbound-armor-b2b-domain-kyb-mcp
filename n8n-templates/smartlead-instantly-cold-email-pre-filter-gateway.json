@@ -1,0 +1,216 @@
+{
+  "name": "Smartlead & Instantly Cold-Email Pre-Filter Gateway (Isolate Mimecast/Proofpoint & Drop Dead Domains)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## OutboundArmor — Smartlead / Instantly Cold-Email Pre-Filter Gateway\n\n**Stop burning sender domains & wasting $30–$75/1k on email finders for dead/parked leads!**\n\n**2-Minute Setup (100% n8n Cloud Built-In Nodes):**\n1. Create a free Apify account (**$5/month free credits** = ~3,300 domains screened free at `$1.50 / 1,000`!).\n2. Open **Set OutboundArmor Config** node and replace `standbyBaseUrl` with your published OutboundArmor Standby URL (e.g. `https://YOUR_USER--outbound-armor-domain-kyb-probe.apify.actor`).\n3. In **Probe Domain via OutboundArmor**, configure **Header Auth**:\n   - Header Name: `Authorization`\n   - Header Value: `Bearer apify_api_YOUR_TOKEN_HERE`\n4. Replace the sample leads in **Sample B2B Lead List** with your Google Sheets, Clay Webhook, or Apollo CSV trigger.\n5. Connect your Smartlead / Instantly HTTP Webhook or Slack channel to the 3 output branches:\n   - **Branch 1 (SAFE_TO_SEQUENCE)**: Send to primary Smartlead/Instantly campaign.\n   - **Branch 2 (ISOLATE_HIGH_SEG)**: Mimecast/Proofpoint/Barracuda/IronPort detected -> route to low-velocity aged mailbox pool.\n   - **Branch 3 (DROP_DEAD_OR_PARKED)**: Parked, Null MX, disposable, or <30d fraud domain -> drop BEFORE paying for email enrichment!",
+        "height": 450,
+        "width": 580,
+        "color": 5
+      },
+      "id": "oa-note-001",
+      "name": "Setup Instructions (Read First)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [120, 20]
+    },
+    {
+      "parameters": {},
+      "id": "oa-trigger-002",
+      "name": "Manual Trigger (Swap for Sheets/Webhook)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [140, 520]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-url",
+              "name": "standbyBaseUrl",
+              "value": "https://recallradar-hq--outbound-armor-domain-kyb-probe.apify.actor",
+              "type": "string"
+            },
+            {
+              "id": "cfg-leads",
+              "name": "targets",
+              "value": "=[\"stripe.com\", \"hubspot.com\", \"mimecast.com\", \"proofpoint.com\", \"test@mailinator.com\", \"info@zendesk.com\"]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "oa-config-003",
+      "name": "Set OutboundArmor Config & Sample Leads",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [380, 520]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.standbyBaseUrl }}/api/v1/probe-batch",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ targets: $json.targets, probeHomepage64kb: false, includeRdap: true, includeTls: true }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "oa-http-004",
+      "name": "Probe Domains via OutboundArmor (L1 Zero-WAF)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [640, 520]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "results",
+        "options": {}
+      },
+      "id": "oa-split-005",
+      "name": "Split Domain Results",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [880, 520]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.outbound_action }}",
+                    "rightValue": "SAFE_TO_SEQUENCE",
+                    "operator": { "type": "string", "operation": "startsWith" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Safe_To_Sequence"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.gateway_risk }}",
+                    "rightValue": "HIGH_SEG_FILTER",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Isolate_High_SEG"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Drop_Dead_Parked_Or_Caution"
+        }
+      },
+      "id": "oa-switch-006",
+      "name": "Route by Outbound Hygiene Action",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [1120, 520]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            { "id": "safe-queue", "name": "campaign_route", "value": "SMARTLEAD_PRIMARY_POOL", "type": "string" },
+            { "id": "safe-domain", "name": "domain", "value": "={{ $json.domain }}", "type": "string" },
+            { "id": "safe-provider", "name": "mail_provider", "value": "={{ $json.mail_provider }}", "type": "string" },
+            { "id": "safe-bp", "name": "buying_power_score", "value": "={{ $json.buying_power_score }}", "type": "number" },
+            { "id": "safe-saas", "name": "saas_stack", "value": "={{ ($json.saas_stack_names || []).join(', ') }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "oa-safe-007",
+      "name": "Queue: Smartlead / Instantly Primary Pool",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1400, 340]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            { "id": "seg-queue", "name": "campaign_route", "value": "ISOLATED_SLOW_DRIP_SEG_POOL", "type": "string" },
+            { "id": "seg-domain", "name": "domain", "value": "={{ $json.domain }}", "type": "string" },
+            { "id": "seg-vendors", "name": "seg_vendors", "value": "={{ ($json.seg_vendors || []).join(', ') }}", "type": "string" },
+            { "id": "seg-note", "name": "deliverability_warning", "value": "Enterprise SEG detected — throttle send rate & disable link tracking.", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "oa-seg-008",
+      "name": "Isolate: Mimecast/Proofpoint Slow-Drip Pool",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1400, 520]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            { "id": "drop-queue", "name": "campaign_route", "value": "DROPPED_BEFORE_ENRICHMENT", "type": "string" },
+            { "id": "drop-domain", "name": "domain", "value": "={{ $json.domain }}", "type": "string" },
+            { "id": "drop-action", "name": "outbound_action", "value": "={{ $json.outbound_action }}", "type": "string" },
+            { "id": "drop-reasons", "name": "risk_reasons", "value": "={{ ($json.risk_reasons || []).join('; ') }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "oa-drop-009",
+      "name": "Drop: Dead / Parked / Disposable (Save Credits)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1400, 700]
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Swap for Sheets/Webhook)": {
+      "main": [[{ "node": "Set OutboundArmor Config & Sample Leads", "type": "main", "index": 0 }]]
+    },
+    "Set OutboundArmor Config & Sample Leads": {
+      "main": [[{ "node": "Probe Domains via OutboundArmor (L1 Zero-WAF)", "type": "main", "index": 0 }]]
+    },
+    "Probe Domains via OutboundArmor (L1 Zero-WAF)": {
+      "main": [[{ "node": "Split Domain Results", "type": "main", "index": 0 }]]
+    },
+    "Split Domain Results": {
+      "main": [[{ "node": "Route by Outbound Hygiene Action", "type": "main", "index": 0 }]]
+    },
+    "Route by Outbound Hygiene Action": {
+      "main": [
+        [{ "node": "Queue: Smartlead / Instantly Primary Pool", "type": "main", "index": 0 }],
+        [{ "node": "Isolate: Mimecast/Proofpoint Slow-Drip Pool", "type": "main", "index": 0 }],
+        [{ "node": "Drop: Dead / Parked / Disposable (Save Credits)", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
