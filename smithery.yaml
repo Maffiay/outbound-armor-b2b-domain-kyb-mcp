@@ -1,0 +1,12 @@
+startCommand:
+  type: http
+  url: "https://mcp.apify.com/?actors=recallradar-hq/outbound-armor-domain-kyb-probe"
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API Token
+        description: Free Apify account includes $5/month credits (~3,300 domains screened at $1.50/1k).
