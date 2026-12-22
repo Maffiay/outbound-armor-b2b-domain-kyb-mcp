@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "outbound-armor": {
+      "url": "https://mcp.apify.com/?actors=recallradar-hq/outbound-armor-domain-kyb-probe",
+      "headers": {
+        "Authorization": "Bearer apify_api_YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}
