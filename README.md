@@ -1,14 +1,17 @@
-# OutboundArmor MCP Server & Clay / Smartlead / n8n Pre-Filter Toolkit
+# OutboundArmor MCP Server & Free Email Gateway Checker (Clay / Smartlead / n8n)
 
-**Zero-WAF B2B Domain KYB, Email Security Gateway (`Mimecast` / `Proofpoint` / `Barracuda` / `Cisco IronPort`) & 100+ DNS SaaS Stack Probe — `$1.50 / 1,000 domains`.**
+**Zero-WAF B2B Domain KYB, Email Security Gateway (`Mimecast` / `Proofpoint` / `Barracuda` / `Cisco IronPort` / `Cloudflare Area 1`) & 100+ DNS SaaS Stack Probe — `$1.50 / 1,000 domains`.**
 
-> Place OutboundArmor at **Step 1** of your Clay, Smartlead, Instantly, n8n, or AI SDR waterfall. Spend `$1.50 / 1,000` to drop dead/parked/disposable leads and isolate Mimecast/Proofpoint gateways **before** burning `$30–$75 / 1,000` on downstream email finders.
+> **[Try the Free Browser Email Gateway Checker (No Login, Live DoH)](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/)** — Check up to 10 B2B domains instantly in your browser for Mimecast, Proofpoint, Barracuda, Null MX (RFC 7505), SPF/DMARC/BIMI, and parked nameservers before burning `$30–$75 / 1,000` on Clay or Apollo enrichment.
 
-## Hosted Endpoint & Apify Store
+## Hosted Batch API & Apify Store
 
-- **Apify Store**: https://apify.com/recallradar-hq/outbound-armor-domain-kyb-probe
+- **Free Live Browser Tool (up to 10 domains)**: https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/
+- **Apify Store (Batch API — `$1.50 / 1,000 domains`)**: https://apify.com/recallradar-hq/outbound-armor-domain-kyb-probe
 - **Hosted Streamable HTTP MCP**: `https://mcp.apify.com/?actors=recallradar-hq/outbound-armor-domain-kyb-probe`
 - **Standby Clay REST API**: `POST https://recallradar-hq--outbound-armor-domain-kyb-probe.apify.actor/api/v1/probe`
+- **Agensi Free Agent Skill**: https://www.agensi.io/skills/outboundarmor-b2b-email-gateway-domain-kyb-checker
+- **Glama MCP Directory**: https://glama.ai/mcp/connectors/io.github.Maffiay/outbound-armor-b2b-domain-kyb-mcp
 
 ## Exposed MCP Tools
 
