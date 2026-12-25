@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/sitemap.xml
