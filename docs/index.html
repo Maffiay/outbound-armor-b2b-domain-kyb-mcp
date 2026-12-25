@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Mimecast &amp; Proofpoint Email Gateway Checker (MX / SPF / DMARC) — OutboundArmor</title>
+  <meta name="description" content="Free zero-login browser tool to check B2B domains for Mimecast, Proofpoint, Barracuda, Cisco IronPort &amp; Cloudflare Area 1 email security gateways, Null MX (RFC 7505), SPF/DMARC/BIMI hygiene, and parked status via live DNS-over-HTTPS." />
+  <meta name="keywords" content="mimecast checker, proofpoint mx checker, email security gateway checker, bulk mx lookup, clay enrichment pre-filter, smartlead domain checker, null mx rfc 7505, spf dmarc checker" />
+  <link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Mimecast &amp; Proofpoint Email Gateway Checker — OutboundArmor" />
+  <meta property="og:description" content="Check up to 10 B2B domains instantly in your browser via live DoH. Detect Mimecast, Proofpoint, Barracuda, Null MX, broken SPF &amp; parked domains before burning Clay/Apollo credits." />
+  <meta property="og:url" content="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Mimecast &amp; Proofpoint Email Gateway Checker — OutboundArmor" />
+  <meta name="twitter:description" content="Zero-login browser DNS-over-HTTPS checker for B2B cold-email deliverability &amp; Clay waterfall pre-filtering." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "OutboundArmor Free Email Gateway & Domain Hygiene Checker",
+    "url": "https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free browser-side DNS-over-HTTPS tool to detect Mimecast, Proofpoint, Barracuda, Cisco IronPort, Cloudflare Area 1 email gateways, RFC 7505 Null MX, SPF/DMARC/BIMI hygiene, and parked domains before B2B enrichment."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182032;
+      --border: #253047;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.15);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #162238 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 72px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 16px; color: #fff;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25);
+    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
+    .brand span { display: block; font-size: 12px; color: var(--muted); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 9px; font-weight: 600; font-size: 14px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      cursor: pointer; transition: 0.15s ease; text-decoration: none !important;
+    }
+    .btn:hover { border-color: var(--accent); background: #1e293b; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      border-color: #38bdf8; color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .hero { padding: 30px 0 22px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--accent); background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28); padding: 4px 10px; border-radius: 999px;
+    }
+    .hero h2 {
+      margin: 14px 0 10px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.15; letter-spacing: -0.025em;
+    }
+    .hero p { margin: 0; max-width: 780px; color: var(--muted); font-size: 15.5px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .input-grid { display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: stretch; }
+    @media (max-width: 820px) { .input-grid { grid-template-columns: 1fr; } }
+    label.field-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #cbd5e1; }
+    textarea {
+      width: 100%; min-height: 142px; resize: vertical;
+      background: #0a0e16; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-family: var(--mono); font-size: 13.5px; line-height: 1.55;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--accent); }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .hint { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+    .side-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .side-box h3 { margin: 0; font-size: 14px; }
+    .side-box ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12.8px; }
+    .side-box li { margin-bottom: 5px; }
+    .privacy-note {
+      font-size: 11.8px; color: #7dd3fc; background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 8px; padding: 8px 10px;
+    }
+
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px;
+    }
+    @media (max-width: 720px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .stat .k { font-size: 12px; color: var(--muted); }
+    .stat .v { font-size: 26px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .stat.green .v { color: var(--green); }
+    .stat.amber .v { color: var(--amber); }
+    .stat.red .v { color: var(--red); }
+
+    .roi-banner {
+      margin-top: 14px; padding: 13px 16px; border-radius: 11px;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(34, 197, 94, 0.3);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      font-size: 13.5px;
+    }
+    .roi-banner strong { color: #86efac; }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 820px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--muted); background: rgba(15, 23, 42, 0.65);
+    }
+    tr:hover td { background: rgba(30, 41, 59, 0.35); }
+    .domain-cell { font-family: var(--mono); font-weight: 600; color: #f8fafc; }
+    .sub-meta { font-size: 11.5px; color: var(--muted); font-family: var(--mono); margin-top: 3px; word-break: break-all; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .b-ready { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .b-seg { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.38); }
+    .b-drop { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.38); }
+    .pill {
+      display: inline-block; font-size: 11px; font-family: var(--mono);
+      padding: 2px 7px; border-radius: 6px; margin: 2px 4px 2px 0;
+      background: #1e293b; border: 1px solid #334155; color: #cbd5e1;
+    }
+    .pill.ok { border-color: rgba(34, 197, 94, 0.4); color: #86efac; }
+    .pill.warn { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+    .pill.err { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
+    .upgrade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    @media (max-width: 820px) { .upgrade-grid { grid-template-columns: 1fr; } }
+    .tier-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .tier-card.pro {
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.12) 0%, var(--surface) 60%);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .tier-card h3 { margin: 0 0 6px; font-size: 17px; }
+    .price-tag { font-size: 24px; font-weight: 800; color: var(--accent); margin: 4px 0 12px; }
+    .price-tag small { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .tier-card ul { margin: 0 0 16px; padding-left: 18px; color: #cbd5e1; font-size: 13.5px; }
+    .tier-card li { margin-bottom: 6px; }
+
+    .code-tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 6px 11px; border-radius: 7px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border); background: #0a0e16; color: var(--muted); cursor: pointer;
+    }
+    .tab-btn.active { border-color: var(--accent); color: var(--text); background: #17253b; }
+    pre.snippet {
+      margin: 0; padding: 14px; border-radius: 10px; background: #070b12;
+      border: 1px solid var(--border); overflow-x: auto; font-family: var(--mono); font-size: 12.2px; color: #e2e8f0;
+    }
+
+    .faq { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 780px) { .faq { grid-template-columns: 1fr; } }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .faq-item h4 { margin: 0 0 6px; font-size: 14.5px; color: #f8fafc; }
+    .faq-item p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    footer {
+      margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    .status-line { font-size: 12.5px; color: var(--accent); font-family: var(--mono); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">OA</div>
+        <div>
+          <h1>OutboundArmor</h1>
+          <span>Free Browser Email Gateway (SEG) &amp; Domain Hygiene Checker</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a class="btn btn-sm" href="https://github.com/Maffiay/outbound-armor-b2b-domain-kyb-mcp" target="_blank" rel="noopener noreferrer">GitHub &amp; n8n Templates</a>
+        <a class="btn btn-sm btn-primary" href="https://apify.com/recallradar-hq/outbound-armor-domain-kyb-probe?utm_source=github_pages&amp;utm_medium=free_tool&amp;utm_campaign=header_cta" target="_blank" rel="noopener noreferrer">Bulk API / MCP ($1.50 / 1k) &rarr;</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">100% Free &bull; Zero Login &bull; Runs Directly in Your Browser via DoH</div>
+      <h2>Detect Mimecast, Proofpoint &amp; Dead Domains Before Burning Clay or Apollo Credits</h2>
+      <p>
+        Paste up to <strong>10 B2B domains, URLs, or prospect emails</strong> below. This tool queries live DNS-over-HTTPS
+        directly from your browser to catch strict enterprise Secure Email Gateways (Mimecast, Proofpoint, Barracuda,
+        Cisco IronPort, Cloudflare Area 1), RFC 7505 Null MX, broken multi-SPF records, DMARC posture, and parked domains in under a second.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="input-grid">
+        <div>
+          <label class="field-label" for="domainInput">Domains, URLs, or Emails (one per line or comma-separated, max 10 free in browser)</label>
+          <textarea id="domainInput" spellcheck="false" placeholder="stripe.com&#10;proofpoint.com&#10;mimecast.com&#10;barracuda.com&#10;hubspot.com&#10;example.com">stripe.com
+proofpoint.com
+mimecast.com
+barracuda.com
+hubspot.com
+example.com</textarea>
+          <div class="controls">
+            <button id="scanBtn" class="btn btn-primary" type="button">Scan Domains Now</button>
+            <button id="sampleBtn" class="btn btn-sm" type="button">Load B2B Sample Pack</button>
+            <button id="csvBtn" class="btn btn-sm" type="button" disabled>Export CSV</button>
+            <button id="copyMdBtn" class="btn btn-sm" type="button" disabled>Copy Markdown</button>
+            <span id="statusLine" class="status-line"></span>
+          </div>
+          <div class="hint">Tip: You can paste full URLs (<code>https://www.acme.io/about</code>) or emails (<code>ops@acme.io</code>) — domains are automatically extracted and deduplicated.</div>
+        </div>
+
+        <div class="side-box">
+          <div>
+            <h3>What This Free Check Detects</h3>
+            <ul>
+              <li><strong>Enterprise SEGs</strong>: Mimecast, Proofpoint, Barracuda, Cisco IronPort, Sophos, Trend Micro, Cloudflare Area 1</li>
+              <li><strong>Unroutable Traps</strong>: NXDOMAIN, missing MX/A, RFC 7505 Null MX (<code>0 .</code>), parked nameservers</li>
+              <li><strong>Auth Hygiene</strong>: SPF + RFC 7208 multi-SPF error, DMARC policy (<code>reject/quarantine/none</code>), BIMI</li>
+              <li><strong>DNS SaaS Signals</strong>: HubSpot, Salesforce, Stripe, Okta, Atlassian, Zendesk, Shopify, Slack &amp; more</li>
+            </ul>
+          </div>
+          <div class="privacy-note">
+            <strong>Zero-server privacy:</strong> Queries go straight from your browser to public Cloudflare / Google DoH resolvers. Your prospect list never touches our servers.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-row" aria-label="Scan Summary">
+      <div class="stat"><div class="k">Domains Scanned</div><div class="v" id="statTotal">0</div></div>
+      <div class="stat green"><div class="k">Ready to Send / Enrich</div><div class="v" id="statReady">0</div></div>
+      <div class="stat amber"><div class="k">Isolate (Strict SEG)</div><div class="v" id="statSeg">0</div></div>
+      <div class="stat red"><div class="k">Drop Before Enrichment</div><div class="v" id="statDrop">0</div></div>
+    </section>
+
+    <div id="roiBanner" class="roi-banner" style="display:none;">
+      <div id="roiText"></div>
+      <a class="btn btn-sm btn-primary" href="https://apify.com/recallradar-hq/outbound-armor-domain-kyb-probe?utm_source=github_pages&amp;utm_medium=free_tool&amp;utm_campaign=roi_banner" target="_blank" rel="noopener noreferrer">Run Full Batch ($1.50 / 1,000) &rarr;</a>
+    </div>
+
+    <section class="card" style="padding: 16px;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Cold-Email Verdict</th>
+              <th>Mail Gateway / MX</th>
+              <th>SPF / DMARC / BIMI</th>
+              <th>Observed DNS SaaS &amp; Notes</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr><td colspan="5" style="color:var(--muted);padding:24px 12px;">Click <strong>Scan Domains Now</strong> to run live DNS-over-HTTPS checks.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="upgrade-grid">
+      <div class="tier-card">
+        <h3>Browser Free Checker (This Page)</h3>
+        <div class="price-tag">$0 <small>forever &bull; no signup</small></div>
+        <ul>
+          <li>Check up to <strong>10 domains</strong> per click directly in your browser</li>
+          <li>Live MX / Enterprise SEG fingerprinting (Mimecast, Proofpoint, Barracuda, IronPort, Area 1)</li>
+          <li>SPF (with RFC 7208 multi-SPF check), DMARC, BIMI, Null MX &amp; common parked NS</li>
+          <li>Instant CSV &amp; Markdown export</li>
+        </ul>
+        <a class="btn btn-sm" href="https://github.com/Maffiay/outbound-armor-b2b-domain-kyb-mcp/tree/main/n8n-templates" target="_blank" rel="noopener noreferrer">Get 3 Free n8n Workflows &rarr;</a>
+      </div>
+
+      <div class="tier-card pro">
+        <h3>OutboundArmor Batch API, Clay &amp; MCP</h3>
+        <div class="price-tag">$1.50 <small>/ 1,000 domains on Apify</small></div>
+        <ul>
+          <li>Screen <strong>500 to 50,000+ domains</strong> in one automated Clay, Smartlead, Instantly, or n8n step</li>
+          <li><strong>IANA RDAP Domain Age</strong> (&lt;30d / &lt;90d fraud &amp; newly registered domain flags)</li>
+          <li><strong>Port 443 TLS 1.3 OV/EV Certs</strong> (verified legal org name + SAN active subdomains)</li>
+          <li><strong>100+ B2B SaaS DNS Signatures</strong> + optional <strong>64KB Ad-Pixel Probe</strong> (Meta, Google Ads, TikTok, LinkedIn, Shopify)</li>
+        </ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://apify.com/recallradar-hq/outbound-armor-domain-kyb-probe?utm_source=github_pages&amp;utm_medium=free_tool&amp;utm_campaign=pro_card" target="_blank" rel="noopener noreferrer">Open on Apify Store &rarr;</a>
+          <a class="btn" href="https://glama.ai/mcp/connectors/io.github.Maffiay/outbound-armor-b2b-domain-kyb-mcp" target="_blank" rel="noopener noreferrer">View on Glama MCP</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin:0 0 10px;font-size:16px;">Drop Into Clay, Claude Desktop / Cursor MCP, or n8n in 60 Seconds</h3>
+      <div class="code-tabs">
+        <button class="tab-btn active" type="button" data-tab="clay">Clay Custom HTTP API</button>
+        <button class="tab-btn" type="button" data-tab="mcp">Claude / Cursor MCP</button>
+        <button class="tab-btn" type="button" data-tab="curl">cURL Single Probe</button>
+        <button id="copySnippetBtn" class="btn btn-sm" type="button" style="margin-left:auto;">Copy Snippet</button>
+      </div>
+      <pre id="snippetBox" class="snippet"></pre>
+    </section>
+
+    <section class="faq">
+      <div class="faq-item">
+        <h4>Why filter Mimecast &amp; Proofpoint domains before cold email?</h4>
+        <p>Enterprise Secure Email Gateways (SEGs) like Mimecast, Proofpoint, Barracuda, and Cisco IronPort aggressively sandbox links, rewrite tracking pixels, and penalize high-volume senders. Isolating SEG domains into plain-text, warmed mailboxes protects your primary domain reputation.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What is RFC 7505 Null MX (<code>0 .</code>)?</h4>
+        <p>A Null MX record explicitly declares that a domain accepts zero inbound email. Sending to Null MX domains (like <code>example.com</code>) guarantees a hard bounce and wastes downstream enrichment credits in Clay or Apollo.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Why does multiple <code>v=spf1</code> TXT records matter?</h4>
+        <p>Per RFC 7208 Section 3.2, a domain must not publish multiple SPF records. Having two or more <code>v=spf1</code> records triggers an SPF <code>PermError</code>, which is a strong signal of misconfigured mail infrastructure.</p>
+      </div>
+      <div class="faq-item">
+        <h4>When should I use the hosted Apify API instead of this free page?</h4>
+        <p>Use this free browser page for quick spot checks (up to 10 domains). Use the hosted Apify Actor ($1.50/1,000 domains) when screening full CSV lead lists or automating Clay/n8n waterfalls that also require RDAP domain age, TLS OV/EV org names, 100+ SaaS signals, and ad-pixel detection.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>OutboundArmor &bull; Informational public DNS hygiene inspection only &bull; Zero data stored.</div>
+      <div>
+        <a href="https://apify.com/recallradar-hq/outbound-armor-domain-kyb-probe?utm_source=github_pages&amp;utm_medium=free_tool&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer">Apify Store</a> &middot;
+        <a href="https://github.com/Maffiay/outbound-armor-b2b-domain-kyb-mcp" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
+        <a href="https://www.agensi.io/skills/outboundarmor-b2b-email-gateway-domain-kyb-checker" target="_blank" rel="noopener noreferrer">Agensi Skill</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const MAX_FREE_DOMAINS = 10;
+
+    const SEG_PATTERNS = [
+      { name: 'Mimecast', re: /(^|\.)mimecast(-offshore)?\.com\.?$/i },
+      { name: 'Proofpoint', re: /(^|\.)(pphosted|ppe-hosted|proofpoint)\.com\.?$/i },
+      { name: 'Barracuda', re: /(^|\.)barracudanetworks\.com\.?$/i },
+      { name: 'Cisco IronPort', re: /(^|\.)iphmx\.com\.?$/i },
+      { name: 'Cloudflare Area 1', re: /(^|\.)(cf-emailsecurity\.net|area1security\.com)\.?$/i },
+      { name: 'Sophos', re: /(^|\.)sophos\.com\.?$/i },
+      { name: 'Trend Micro', re: /(^|\.)tmes\.trendmicro\.com\.?$/i },
+      { name: 'Forcepoint', re: /(^|\.)mailcontrol\.com\.?$/i },
+      { name: 'Hornetsecurity', re: /(^|\.)hornetsecurity\.com\.?$/i },
+      { name: 'Retarus', re: /(^|\.)retarus\.net\.?$/i }
+    ];
+
+    const CLOUD_MAIL_PATTERNS = [
+      { name: 'Google Workspace', re: /(^|\.)(google|googlemail)\.com\.?$/i },
+      { name: 'Microsoft 365', re: /(^|\.)mail\.protection\.outlook\.com\.?$/i },
+      { name: 'Zoho Mail', re: /(^|\.)zoho(mail)?\.(com|eu|in)\.?$/i },
+      { name: 'Fastmail', re: /(^|\.)messagingengine\.com\.?$/i },
+      { name: 'Proton Mail', re: /(^|\.)protonmail\.ch\.?$/i },
+      { name: 'Amazon SES', re: /(^|\.)amazonses\.com\.?$/i },
+      { name: 'Rackspace', re: /(^|\.)emailsrvr\.com\.?$/i }
+    ];
+
+    const PARKED_NS_RE = /(sedoparking\.com|bodis\.com|afternic\.com|parkingcrew\.net|dan\.com|hugedomains\.com|cashparking\.com|above\.com)/i;
+
+    const SAAS_TXT_PATTERNS = [
+      { name: 'HubSpot', re: /hubspot-developer-verification|hubspot/i },
+      { name: 'Salesforce', re: /salesforce|pardot/i },
+      { name: 'Stripe', re: /stripe-verification/i },
+      { name: 'Atlassian', re: /atlassian-domain-verification/i },
+      { name: 'Okta', re: /okta|oktaverify/i },
+      { name: 'Shopify', re: /shopify-verification/i },
+      { name: 'Zendesk', re: /zendesk|zendesksupport/i },
+      { name: 'Slack', re: /slack-domain-verification/i },
+      { name: 'DocuSign', re: /docusign=/i },
+      { name: 'Miro', re: /miro-verification/i },
+      { name: 'Segment', re: /segment-site-verification/i },
+      { name: 'Intercom', re: /intercom/i },
+      { name: 'Notion', re: /notion-domain-verification/i },
+      { name: 'Apple Business', re: /apple-domain-verification/i },
+      { name: 'MS365', re: /MS=ms\d+/i }
+    ];
+
+    const SNIPPETS = {
+      clay: `// Clay -> Add Enrichment -> HTTP API (POST)
+URL: https://recallradar-hq--outbound-armor-domain-kyb-probe.apify.actor/api/v1/probe
+Headers:
+  Authorization: Bearer YOUR_APIFY_TOKEN
+  Content-Type: application/json
+Body:
+{
+  "domain": "{{Company Domain}}",
+  "enableL2PixelProbe": false
+}`,
+      mcp: `{
+  "mcpServers": {
+    "outbound-armor": {
+      "url": "https://mcp.apify.com/?actors=recallradar-hq/outbound-armor-domain-kyb-probe",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}`,
+      curl: `curl -X POST "https://recallradar-hq--outbound-armor-domain-kyb-probe.apify.actor/api/v1/probe" \\
+  -H "Authorization: Bearer YOUR_APIFY_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"domain":"stripe.com","enableL2PixelProbe":false}'`
+    };
+
+    let lastResults = [];
+    let activeTab = 'clay';
+
+    function escHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeDomain(raw) {
+      let s = String(raw || '').trim().toLowerCase();
+      if (!s) return null;
+      if (s.includes('@')) s = s.split('@').pop();
+      s = s.replace(/^https?:\/\//i, '').split(/[/?#\s]/)[0];
+      s = s.replace(/^www\./, '').replace(/\.$/, '');
+      if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(s)) {
+        return null;
+      }
+      return s;
+    }
+
+    function parseInputDomains(text) {
+      const tokens = String(text || '').split(/[\r\n,;\t ]+/);
+      const seen = new Set();
+      const out = [];
+      for (const tok of tokens) {
+        const d = normalizeDomain(tok);
+        if (d && !seen.has(d)) {
+          seen.add(d);
+          out.push(d);
+        }
+      }
+      return out;
+    }
+
+    async function queryDoH(name, type) {
+      const cfUrl = `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${encodeURIComponent(type)}`;
+      const ggUrl = `https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${encodeURIComponent(type)}`;
+      const attempt = async (url, headers) => {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 5000);
+        try {
+          const res = await fetch(url, { headers, signal: ctrl.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } finally {
+          clearTimeout(t);
+        }
+      };
+      try {
+        return await attempt(cfUrl, { Accept: 'application/dns-json' });
+      } catch {
+        return await attempt(ggUrl, { Accept: 'application/json' });
+      }
+    }
+
+    function cleanTxt(data) {
+      return String(data || '').replace(/^"|"$/g, '').replace(/"\s*"/g, '');
+    }
+
+    async function probeDomain(domain) {
+      const t0 = performance.now();
+      const [mxRes, txtRes, dmarcRes, bimiRes, nsRes, aRes] = await Promise.all([
+        queryDoH(domain, 'MX').catch(() => ({ Status: -1, Answer: [] })),
+        queryDoH(domain, 'TXT').catch(() => ({ Status: -1, Answer: [] })),
+        queryDoH(`_dmarc.${domain}`, 'TXT').catch(() => ({ Status: -1, Answer: [] })),
+        queryDoH(`default._bimi.${domain}`, 'TXT').catch(() => ({ Status: -1, Answer: [] })),
+        queryDoH(domain, 'NS').catch(() => ({ Status: -1, Answer: [] })),
+        queryDoH(domain, 'A').catch(() => ({ Status: -1, Answer: [] }))
+      ]);
+      const latencyMs = Math.round(performance.now() - t0);
+
+      const mxAnswers = (mxRes.Answer || []).filter(r => r.type === 15).map(r => String(r.data || '').trim());
+      const aAnswers = (aRes.Answer || []).filter(r => r.type === 1).map(r => String(r.data || '').trim());
+      const nsAnswers = (nsRes.Answer || []).filter(r => r.type === 2).map(r => String(r.data || '').trim().toLowerCase());
+      const txtAnswers = (txtRes.Answer || []).filter(r => r.type === 16).map(r => cleanTxt(r.data));
+      const dmarcAnswers = (dmarcRes.Answer || []).filter(r => r.type === 16).map(r => cleanTxt(r.data));
+      const bimiAnswers = (bimiRes.Answer || []).filter(r => r.type === 16).map(r => cleanTxt(r.data));
+
+      const isNxdomain = mxRes.Status === 3 && aRes.Status === 3;
+      const isNullMx = mxAnswers.some(v => /^0\s+\.$/.test(v));
+      const isParked = nsAnswers.some(ns => PARKED_NS_RE.test(ns));
+
+      const mxHosts = mxAnswers
+        .map(v => {
+          const parts = v.split(/\s+/);
+          return (parts[1] || parts[0] || '').toLowerCase();
+        })
+        .filter(h => h && h !== '.');
+
+      const segHits = [];
+      for (const p of SEG_PATTERNS) {
+        if (mxHosts.some(h => p.re.test(h))) segHits.push(p.name);
+      }
+      const cloudHits = [];
+      for (const p of CLOUD_MAIL_PATTERNS) {
+        if (mxHosts.some(h => p.re.test(h))) cloudHits.push(p.name);
+      }
+
+      const spfRecords = txtAnswers.filter(t => /^v=spf1(\s|$)/i.test(t));
+      const spfMultiError = spfRecords.length > 1;
+      const spfStatus = spfMultiError ? 'MULTI_SPF_ERR' : (spfRecords.length === 1 ? 'OK' : 'MISSING');
+
+      const dmarcRec = dmarcAnswers.find(t => /^v=dmarc1\b/i.test(t)) || '';
+      const dmarcPolicyMatch = dmarcRec.match(/\bp=(reject|quarantine|none)\b/i);
+      const dmarcStatus = dmarcPolicyMatch ? dmarcPolicyMatch[1].toLowerCase() : 'missing';
+
+      const hasBimi = bimiAnswers.some(t => /^v=bimi1\b/i.test(t));
+
+      const saasHits = [];
+      const joinedTxt = txtAnswers.join(' || ');
+      for (const s of SAAS_TXT_PATTERNS) {
+        if (s.re.test(joinedTxt)) saasHits.push(s.name);
+      }
+
+      let bucket = 'READY';
+      let reason = 'Standard routable mail';
+      if (isNxdomain) {
+        bucket = 'DROP';
+        reason = 'NXDOMAIN (dead domain)';
+      } else if (isNullMx) {
+        bucket = 'DROP';
+        reason = 'RFC 7505 Null MX (rejects mail)';
+      } else if (isParked) {
+        bucket = 'DROP';
+        reason = 'Parked / for-sale nameservers';
+      } else if (mxHosts.length === 0 && aAnswers.length === 0) {
+        bucket = 'DROP';
+        reason = 'No MX or A records';
+      } else if (mxHosts.length === 0) {
+        bucket = 'DROP';
+        reason = 'No MX records configured';
+      } else if (segHits.length > 0) {
+        bucket = 'SEG';
+        reason = `Strict SEG (${segHits.join(', ')}) — isolate & warm`;
+      } else if (spfMultiError) {
+        bucket = 'SEG';
+        reason = 'RFC 7208 multi-SPF PermError';
+      } else if (cloudHits.length > 0) {
+        reason = `${cloudHits.join(', ')} — healthy MX`;
+      }
+
+      return {
+        domain,
+        bucket,
+        reason,
+        gateway: segHits.length ? segHits.join(', ') : (cloudHits.length ? cloudHits.join(', ') : (isNullMx ? 'Null MX (0 .)' : (mxHosts.length ? 'Custom / Self-Hosted MX' : 'None'))),
+        primaryMx: mxHosts[0] || (isNullMx ? '0 .' : '—'),
+        spfStatus,
+        dmarcStatus,
+        hasBimi,
+        saasHits,
+        latencyMs
+      };
+    }
+
+    function renderResults(rows, truncatedCount) {
+      lastResults = rows;
+      const ready = rows.filter(r => r.bucket === 'READY').length;
+      const seg = rows.filter(r => r.bucket === 'SEG').length;
+      const drop = rows.filter(r => r.bucket === 'DROP').length;
+
+      document.getElementById('statTotal').textContent = rows.length;
+      document.getElementById('statReady').textContent = ready;
+      document.getElementById('statSeg').textContent = seg;
+      document.getElementById('statDrop').textContent = drop;
+
+      const roiBanner = document.getElementById('roiBanner');
+      if (rows.length > 0) {
+        const dropPct = Math.round(((drop + seg) / rows.length) * 100);
+        const dropOnlyPct = Math.round((drop / rows.length) * 100);
+        const estSavedPer10k = Math.round((drop / rows.length) * 10000 * 0.045);
+        const roiHtml = truncatedCount > 0
+          ? `<strong>Free browser limit reached (${MAX_FREE_DOMAINS} scanned, ${truncatedCount} more skipped).</strong> At this list's <strong>${dropOnlyPct}% drop / ${dropPct}% filter rate</strong>, pre-filtering 10,000 leads saves ~<strong>$${estSavedPer10k}</strong> in Clay/Apollo credits for just <strong>$15</strong> via OutboundArmor API.`
+          : `At this sample's <strong>${dropOnlyPct}% drop / ${dropPct}% risk rate</strong>, pre-filtering 10,000 leads before Clay/Apollo ($45/1k) saves ~<strong>$${estSavedPer10k}</strong> in wasted enrichment credits — while OutboundArmor batch API costs just <strong>$15</strong>.`;
+        document.getElementById('roiText').innerHTML = roiHtml;
+        roiBanner.style.display = 'flex';
+      } else {
+        roiBanner.style.display = 'none';
+      }
+
+      const tbody = document.getElementById('resultsBody');
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);padding:24px 12px;">No valid domains found in input.</td></tr>';
+        document.getElementById('csvBtn').disabled = true;
+        document.getElementById('copyMdBtn').disabled = true;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const badgeClass = r.bucket === 'READY' ? 'b-ready' : (r.bucket === 'SEG' ? 'b-seg' : 'b-drop');
+        const badgeLabel = r.bucket === 'READY' ? 'READY TO SEND' : (r.bucket === 'SEG' ? 'ISOLATE (SEG)' : 'DROP');
+        const spfPill = r.spfStatus === 'OK'
+          ? '<span class="pill ok">SPF: OK</span>'
+          : (r.spfStatus === 'MULTI_SPF_ERR'
+            ? '<span class="pill err">SPF: MULTI-ERROR</span>'
+            : '<span class="pill warn">SPF: Missing</span>');
+        const dmarcClass = (r.dmarcStatus === 'reject' || r.dmarcStatus === 'quarantine') ? 'ok' : (r.dmarcStatus === 'none' ? 'warn' : 'err');
+        const dmarcPill = `<span class="pill ${dmarcClass}">DMARC: ${escHtml(r.dmarcStatus)}</span>`;
+        const bimiPill = r.hasBimi ? '<span class="pill ok">BIMI</span>' : '';
+        const saasHtml = r.saasHits.length
+          ? r.saasHits.map(s => `<span class="pill">${escHtml(s)}</span>`).join('')
+          : '<span style="color:var(--muted);font-size:12px;">No top-15 TXT tokens (100+ in API)</span>';
+
+        return `<tr>
+          <td>
+            <div class="domain-cell">${escHtml(r.domain)}</div>
+            <div class="sub-meta">${r.latencyMs} ms via DoH</div>
+          </td>
+          <td>
+            <span class="badge ${badgeClass}">${badgeLabel}</span>
+            <div class="sub-meta">${escHtml(r.reason)}</div>
+          </td>
+          <td>
+            <div><strong>${escHtml(r.gateway)}</strong></div>
+            <div class="sub-meta">${escHtml(r.primaryMx)}</div>
+          </td>
+          <td>${spfPill}${dmarcPill}${bimiPill}</td>
+          <td>${saasHtml}</td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('csvBtn').disabled = false;
+      document.getElementById('copyMdBtn').disabled = false;
+    }
+
+    async function runScan() {
+      const rawText = document.getElementById('domainInput').value;
+      const allDomains = parseInputDomains(rawText);
+      const domains = allDomains.slice(0, MAX_FREE_DOMAINS);
+      const truncated = Math.max(0, allDomains.length - MAX_FREE_DOMAINS);
+
+      const scanBtn = document.getElementById('scanBtn');
+      const statusLine = document.getElementById('statusLine');
+      if (domains.length === 0) {
+        statusLine.textContent = 'Enter at least 1 valid domain.';
+        renderResults([], 0);
+        return;
+      }
+
+      scanBtn.disabled = true;
+      scanBtn.textContent = `Scanning ${domains.length}...`;
+      statusLine.textContent = `Querying live DoH for ${domains.length} domain(s)...`;
+
+      const tStart = performance.now();
+      const results = await Promise.all(domains.map(probeDomain));
+      const elapsed = Math.round(performance.now() - tStart);
+
+      renderResults(results, truncated);
+      scanBtn.disabled = false;
+      scanBtn.textContent = 'Scan Domains Now';
+      statusLine.textContent = `Done in ${elapsed} ms` + (truncated > 0 ? ` (${truncated} over free 10-domain cap)` : '');
+    }
+
+    function exportCsv() {
+      if (!lastResults.length) return;
+      const headers = ['domain', 'verdict', 'reason', 'gateway', 'primary_mx', 'spf', 'dmarc', 'bimi', 'saas_signals'];
+      const escCsv = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [headers.join(',')];
+      for (const r of lastResults) {
+        lines.push([
+          r.domain, r.bucket, r.reason, r.gateway, r.primaryMx,
+          r.spfStatus, r.dmarcStatus, r.hasBimi ? 'yes' : 'no', r.saasHits.join('; ')
+        ].map(escCsv).join(','));
+      }
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'outbound-armor-seg-check.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function copyMarkdown() {
+      if (!lastResults.length) return;
+      const lines = [
+        '| Domain | Verdict | Gateway | SPF | DMARC | SaaS Signals |',
+        '| :--- | :--- | :--- | :--- | :--- | :--- |'
+      ];
+      for (const r of lastResults) {
+        lines.push(`| ${r.domain} | ${r.bucket} | ${r.gateway} | ${r.spfStatus} | ${r.dmarcStatus} | ${r.saasHits.join(', ') || '—'} |`);
+      }
+      navigator.clipboard?.writeText(lines.join('\n')).then(() => {
+        document.getElementById('statusLine').textContent = 'Markdown table copied!';
+      });
+    }
+
+    function setSnippetTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('snippetBox').textContent = SNIPPETS[tab];
+    }
+
+    document.getElementById('scanBtn').addEventListener('click', runScan);
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+      document.getElementById('domainInput').value = 'stripe.com\nproofpoint.com\nmimecast.com\nbarracuda.com\nhubspot.com\nexample.com';
+      runScan();
+    });
+    document.getElementById('csvBtn').addEventListener('click', exportCsv);
+    document.getElementById('copyMdBtn').addEventListener('click', copyMarkdown);
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => setSnippetTab(b.dataset.tab)));
+    document.getElementById('copySnippetBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(SNIPPETS[activeTab]).then(() => {
+        const btn = document.getElementById('copySnippetBtn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = 'Copy Snippet'), 1500);
+      });
+    });
+
+    setSnippetTab('clay');
+    runScan();
+  </script>
+</body>
+</html>
