@@ -447,7 +447,7 @@ Headers:
 Body:
 {
   "domain": "{{Company Domain}}",
-  "enableL2PixelProbe": false
+  "probeHomepage64kb": false
 }`,
       mcp: `{
   "mcpServers": {
@@ -462,7 +462,7 @@ Body:
       curl: `curl -X POST "https://recallradar-hq--outbound-armor-domain-kyb-probe.apify.actor/api/v1/probe" \\
   -H "Authorization: Bearer YOUR_APIFY_TOKEN" \\
   -H "Content-Type: application/json" \\
-  -d '{"domain":"stripe.com","enableL2PixelProbe":false}'`
+  -d '{"domain":"stripe.com","probeHomepage64kb":false}'`
     };
 
     let lastResults = [];

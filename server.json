@@ -1,9 +1,14 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "io.github.maffiay/outbound-armor-b2b-domain-kyb-mcp",
-  "description": "Zero-WAF B2B Domain KYB, Email Security Gateway (Mimecast/Proofpoint/Barracuda/IronPort) & 100+ DNS SaaS Stack Probe MCP Server for Clay, Smartlead, Instantly & AI SDR Agents.",
-  "status": "active",
-  "version": "1.1.0",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Maffiay/outbound-armor-b2b-domain-kyb-mcp",
+  "title": "Bulk Email & Domain Verifier | Mimecast, DNS, DMARC & KYB MCP",
+  "description": "Bulk email & B2B domain KYB MCP: Mimecast/Proofpoint SEGs, RFC syntax, DNS SaaS, RDAP & TLS OV/EV.",
+  "version": "1.2.2",
+  "websiteUrl": "https://apify.com/recallradar-hq/outbound-armor-domain-kyb-probe",
+  "repository": {
+    "url": "https://github.com/Maffiay/outbound-armor-b2b-domain-kyb-mcp",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
@@ -11,8 +16,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <YOUR_APIFY_API_TOKEN>",
-          "isRequired": true,
+          "description": "Apify API token formatted as 'Bearer <APIFY_API_TOKEN>' (or use Apify OAuth).",
+          "isRequired": false,
           "isSecret": true
         }
       ]

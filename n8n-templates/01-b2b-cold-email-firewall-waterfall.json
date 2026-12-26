@@ -1,0 +1,817 @@
+{
+  "name": "B2B Cold-Email Firewall & Multi-Route Lead Waterfall (OutboundArmor v1.2.2 -> Smartlead, HubSpot & Suppression)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nThis enterprise cold-email firewall screens inbound B2B leads from a **Webhook** or **Google Sheets** before they touch Smartlead, Instantly, or HubSpot. It deduplicates leads, chunks them into 50-record batches via **Loop Over Items** (`SplitInBatches` + 1s rate guard), calls **OutboundArmor v1.2.2** (`POST /api/v1/probe-batch` with `probeHomepage64kb: false`), and splits all verified leads across 3 routes: **SAFE_TO_SEND** (Smartlead/Instantly HTTP push + HubSpot CRM upsert), **RISKY_HIGH_SEG** (Mimecast/Proofpoint/Barracuda isolated into a manual LinkedIn enrichment sheet), and **INVALID_OR_DISPOSABLE** (written to a permanent Suppression Sheet). A consolidated Slack summary reports deliverability metrics and saved enrichment spend, backed by a dedicated **Error Trigger** branch.\n\n### Setup\n1. Create a free Apify account (**$5/month free credits** = ~3,300 domains screened at `$0.0015`/domain): https://apify.com/recallradar-hq/outbound-armor-domain-kyb-probe\n2. Add an **HTTP Header Auth** credential in n8n (`Authorization: Bearer YOUR_APIFY_TOKEN`) and attach it to **OutboundArmor v1.2.2 — Bulk Email & SEG Check**.\n3. Add credentials for **Google Sheets**, **HubSpot**, **Slack**, and your **Smartlead / Instantly** HTTP Header Auth.\n4. Update `spreadsheetId`, `smartleadCampaignId`, and `slackChannel` in **Set Waterfall Config & Targets**.\n\n### Customization\nSwap the **Smartlead / Instantly — Push Safe Lead** URL to Instantly v2 (`/api/v2/leads`) or Clay Webhook, or toggle `probeHomepage64kb: true` to add 64KB L2 ad-pixel buying-power enrichment.",
+        "height": 380,
+        "width": 780,
+        "color": 1
+      },
+      "id": "oa-note-overview",
+      "name": "Sticky Note — Overview & Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, -340]
+    },
+    {
+      "parameters": {
+        "content": "## Stage 1–2: Dual Ingestion, Dedupe & Rate-Limited OutboundArmor Loop\nAccepts real-time leads via **Webhook** or bulk queues from **Google Sheets**. **Normalize & Batch-Dedupe Leads** removes duplicate emails/domains before billing, then **SplitInBatches** loops 50 leads per call to `https://recallradar-hq--outbound-armor-domain-kyb-probe.apify.actor/api/v1/probe-batch` (`probeHomepage64kb: false`) with a 1s rate-limit guard.",
+        "height": 380,
+        "width": 780,
+        "color": 7
+      },
+      "id": "oa-note-stage12",
+      "name": "Sticky Note — Ingestion & Verification Engine",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [980, -340]
+    },
+    {
+      "parameters": {
+        "content": "## Stage 3–4: 3-Way Hygiene Switch, CRM Sync & Waterfall Summary\nOnce all batches finish, **Switch** splits every verified lead cleanly:\n- **SAFE_TO_SEND**: Pushes to Smartlead/Instantly and upserts buying-power & SaaS stack fields in HubSpot.\n- **RISKY_HIGH_SEG**: Isolates Mimecast/Proofpoint/Barracuda gateways into `LinkedIn_SEG_Enrichment_Queue`.\n- **INVALID_OR_DISPOSABLE**: Appends dead, parked, Null-MX, or disposable addresses to `Suppression_List`.\nIn parallel, a Slack summary logs ROI savings and replies to any Webhook caller.",
+        "height": 380,
+        "width": 820,
+        "color": 7
+      },
+      "id": "oa-note-stage34",
+      "name": "Sticky Note — Multi-Branch Routing & Rate Limit",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1820, -340]
+    },
+    {
+      "parameters": {
+        "content": "## Stage 5: Error Trigger & Ops Escalation\nCaptures any unhandled HTTP 402/5xx, credential expiry, or downstream CRM failure and alerts `#revops-alerts` with the failed node name, execution ID, and sanitized error summary.",
+        "height": 180,
+        "width": 780,
+        "color": 3
+      },
+      "id": "oa-note-error",
+      "name": "Sticky Note — Error Recovery Branch",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 1460]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "b2b-cold-email-firewall-waterfall",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "oa-webhook-001",
+      "name": "Webhook — Ingest B2B Leads",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [140, 380],
+      "webhookId": "b2b-cold-email-firewall-waterfall"
+    },
+    {
+      "parameters": {},
+      "id": "oa-manual-002",
+      "name": "Manual Trigger — Run Sheet Waterfall",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [140, 620]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "oa-cfg-sheet",
+              "name": "spreadsheetId",
+              "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "oa-cfg-leads-tab",
+              "name": "leadQueueSheetName",
+              "value": "Inbound_Leads",
+              "type": "string"
+            },
+            {
+              "id": "oa-cfg-linkedin-tab",
+              "name": "linkedinQueueSheetName",
+              "value": "LinkedIn_SEG_Enrichment_Queue",
+              "type": "string"
+            },
+            {
+              "id": "oa-cfg-suppression-tab",
+              "name": "suppressionSheetName",
+              "value": "Suppression_List",
+              "type": "string"
+            },
+            {
+              "id": "oa-cfg-smartlead-id",
+              "name": "smartleadCampaignId",
+              "value": "REPLACE_WITH_CAMPAIGN_ID",
+              "type": "string"
+            },
+            {
+              "id": "oa-cfg-slack",
+              "name": "slackChannel",
+              "value": "#revops-outbound-firewall",
+              "type": "string"
+            },
+            {
+              "id": "oa-cfg-error-slack",
+              "name": "errorSlackChannel",
+              "value": "#revops-alerts",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "oa-config-003",
+      "name": "Set Waterfall Config & Targets",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [420, 620]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $json.leadQueueSheetName }}",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "oa-sheets-read-004",
+      "name": "Google Sheets — Load Lead Queue",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [700, 620]
+    },
+    {
+      "parameters": {
+        "jsCode": "let cfg = {\n  spreadsheetId: 'REPLACE_WITH_YOUR_GOOGLE_SHEET_ID',\n  linkedinQueueSheetName: 'LinkedIn_SEG_Enrichment_Queue',\n  suppressionSheetName: 'Suppression_List',\n  smartleadCampaignId: 'REPLACE_WITH_CAMPAIGN_ID',\n  slackChannel: '#revops-outbound-firewall',\n};\ntry {\n  const sheetCfg = $('Set Waterfall Config & Targets').first()?.json;\n  if (sheetCfg && sheetCfg.spreadsheetId) cfg = { ...cfg, ...sheetCfg };\n} catch {}\n\nconst rawItems = $input.all();\nconst rawLeads = [];\nlet fromWebhook = false;\n\nfor (const item of rawItems) {\n  const j = item.json || {};\n  if (j.headers && j.body !== undefined) {\n    fromWebhook = true;\n    const body = j.body || {};\n    if (body.spreadsheetId) cfg.spreadsheetId = String(body.spreadsheetId);\n    if (body.smartleadCampaignId) cfg.smartleadCampaignId = String(body.smartleadCampaignId);\n    if (body.slackChannel) cfg.slackChannel = String(body.slackChannel);\n    const list = Array.isArray(body.leads) ? body.leads : Array.isArray(body) ? body : [body];\n    rawLeads.push(...list);\n  } else {\n    rawLeads.push(j);\n  }\n}\n\nconst seenKeys = new Set();\nconst deduped = [];\nlet duplicatesRemoved = 0;\n\nfor (const lead of rawLeads) {\n  const email = String(lead.email || lead.Email || lead.work_email || '').trim().toLowerCase();\n  const domain = String(lead.domain || lead.Domain || lead.company_domain || '').trim().toLowerCase();\n  const probeTarget = email || domain;\n  if (!probeTarget) continue;\n  if (seenKeys.has(probeTarget)) {\n    duplicatesRemoved += 1;\n    continue;\n  }\n  seenKeys.add(probeTarget);\n  deduped.push({\n    json: {\n      probeTarget,\n      email,\n      domain,\n      firstName: String(lead.firstName || lead.first_name || lead.FirstName || '').trim(),\n      lastName: String(lead.lastName || lead.last_name || lead.LastName || '').trim(),\n      company: String(lead.company || lead.Company || lead.company_name || '').trim(),\n      title: String(lead.title || lead.Title || lead.job_title || '').trim(),\n      linkedinUrl: String(lead.linkedinUrl || lead.linkedin_url || '').trim(),\n      leadSource: fromWebhook ? 'webhook' : 'google_sheets',\n      fromWebhook,\n      duplicatesRemoved,\n      totalInputRows: rawLeads.length,\n      spreadsheetId: cfg.spreadsheetId,\n      linkedinQueueSheetName: cfg.linkedinQueueSheetName,\n      suppressionSheetName: cfg.suppressionSheetName,\n      smartleadCampaignId: cfg.smartleadCampaignId,\n      slackChannel: cfg.slackChannel,\n    },\n  });\n}\n\nif (deduped.length === 0) {\n  return [{\n    json: {\n      hasValidLeads: false,\n      fromWebhook,\n      duplicatesRemoved,\n      totalInputRows: rawLeads.length,\n      slackChannel: cfg.slackChannel,\n    },\n  }];\n}\n\nreturn deduped.map((item) => ({\n  json: {\n    ...item.json,\n    hasValidLeads: true,\n    uniqueLeadCount: deduped.length,\n    duplicatesRemoved,\n  },\n}));"
+      },
+      "id": "oa-code-dedupe-005",
+      "name": "Normalize & Batch-Dedupe Leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [980, 500]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "oa-cond-has-leads",
+              "leftValue": "={{ $json.hasValidLeads }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "oa-if-valid-006",
+      "name": "IF — Valid Leads Remaining?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1260, 500]
+    },
+    {
+      "parameters": {
+        "batchSize": 50,
+        "options": {}
+      },
+      "id": "oa-batch-007",
+      "name": "SplitInBatches — 50 Leads Per API Call",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [1540, 500]
+    },
+    {
+      "parameters": {
+        "jsCode": "const batchItems = $input.all().map((i) => i.json);\nconst leadLookup = {};\nconst emails = [];\n\nfor (const item of batchItems) {\n  const key = String(item.probeTarget || '').trim().toLowerCase();\n  if (!key) continue;\n  emails.push(key);\n  leadLookup[key] = item;\n}\n\nreturn [{\n  json: {\n    emails,\n    batchSize: emails.length,\n    leadLookup,\n    fromWebhook: Boolean(batchItems[0]?.fromWebhook),\n    totalInputRows: Number(batchItems[0]?.totalInputRows || emails.length),\n    duplicatesRemoved: Number(batchItems[0]?.duplicatesRemoved || 0),\n    spreadsheetId: batchItems[0]?.spreadsheetId || 'REPLACE_WITH_YOUR_GOOGLE_SHEET_ID',\n    linkedinQueueSheetName: batchItems[0]?.linkedinQueueSheetName || 'LinkedIn_SEG_Enrichment_Queue',\n    suppressionSheetName: batchItems[0]?.suppressionSheetName || 'Suppression_List',\n    smartleadCampaignId: batchItems[0]?.smartleadCampaignId || 'REPLACE_WITH_CAMPAIGN_ID',\n    slackChannel: batchItems[0]?.slackChannel || '#revops-outbound-firewall',\n  },\n}];"
+      },
+      "id": "oa-code-payload-008",
+      "name": "Build OutboundArmor Bulk Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1820, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://recallradar-hq--outbound-armor-domain-kyb-probe.apify.actor/api/v1/probe-batch",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ emails: $json.emails, probeHomepage64kb: false, includeRdap: true, includeTls: true, onlySafeToSequence: false }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "oa-http-probe-009",
+      "name": "OutboundArmor v1.2.2 — Bulk Email & SEG Check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2100, 320],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "const reqCtx = $('Build OutboundArmor Bulk Request').first().json;\nconst response = $input.first().json || {};\nconst results = Array.isArray(response.results) ? response.results : [];\nconst batchSavingsUsd = Number(response.summary?.estimated_downstream_enrichment_savings_usd || 0);\n\nreturn results.map((r) => {\n  const key = String(r.input_raw || r.email || r.domain || '').trim().toLowerCase();\n  const lead = reqCtx.leadLookup?.[key] || {};\n  const isSafe = r.verification_status === 'SAFE_TO_SEND' && r.safe_to_send === true;\n  const isHighSeg = r.verification_status === 'RISKY_HIGH_SEG' || r.gateway_risk === 'HIGH_SEG_FILTER';\n  const routeBucket = isSafe ? 'SAFE_TO_SEND' : isHighSeg ? 'RISKY_HIGH_SEG' : 'INVALID_OR_DISPOSABLE';\n\n  return {\n    json: {\n      isVerifiedRecord: true,\n      route_bucket: routeBucket,\n      email: r.email || lead.email || '',\n      domain: r.domain || lead.domain || '',\n      firstName: lead.firstName || '',\n      lastName: lead.lastName || '',\n      company: lead.company || r.verified_ov_org || '',\n      title: lead.title || '',\n      linkedinUrl: lead.linkedinUrl || '',\n      leadSource: lead.leadSource || 'unknown',\n      verification_status: r.verification_status,\n      safe_to_send: Boolean(r.safe_to_send),\n      deliverability_score: Number(r.deliverability_score ?? 0),\n      deliverability_risk_score: Number(r.deliverability_risk_score ?? 100),\n      outbound_action: r.outbound_action,\n      gateway_risk: r.gateway_risk,\n      mail_provider: r.mail_provider || 'UNKNOWN',\n      seg_vendors: Array.isArray(r.seg_vendors) ? r.seg_vendors.join(', ') : '',\n      buying_power_score: Number(r.buying_power_score ?? 0),\n      buying_power_tier: r.buying_power_tier || 'LOW',\n      saas_stack_names: Array.isArray(r.saas_stack_names) ? r.saas_stack_names.join(', ') : '',\n      tls_cert_tier: r.tls_cert_tier || 'NONE',\n      verified_ov_org: r.verified_ov_org || '',\n      domain_age_days: r.domain_age_days ?? null,\n      email_syntax_valid: r.email_syntax_valid ?? null,\n      email_typo_suggestion: r.email_typo_suggestion || '',\n      mx_valid: Boolean(r.mx_valid),\n      is_null_mx: Boolean(r.is_null_mx),\n      is_disposable_email: Boolean(r.is_disposable_email),\n      is_parked_domain: Boolean(r.is_parked_domain),\n      is_role_email: Boolean(r.is_role_email),\n      should_skip_downstream_enrichment: Boolean(r.should_skip_downstream_enrichment),\n      risk_reasons: Array.isArray(r.risk_reasons) ? r.risk_reasons.join('; ') : '',\n      buying_signals: Array.isArray(r.buying_signals) ? r.buying_signals.join('; ') : '',\n      batch_savings_usd: batchSavingsUsd,\n      checked_at_utc: r.checked_at_utc || new Date().toISOString(),\n      fromWebhook: reqCtx.fromWebhook,\n      totalInputRows: reqCtx.totalInputRows,\n      duplicatesRemoved: reqCtx.duplicatesRemoved,\n      spreadsheetId: reqCtx.spreadsheetId,\n      linkedinQueueSheetName: reqCtx.linkedinQueueSheetName,\n      suppressionSheetName: reqCtx.suppressionSheetName,\n      smartleadCampaignId: reqCtx.smartleadCampaignId,\n      slackChannel: reqCtx.slackChannel,\n    },\n  };\n});"
+      },
+      "id": "oa-code-merge-010",
+      "name": "Merge Verification & Buying Power Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2380, 320]
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "seconds"
+      },
+      "id": "oa-wait-016",
+      "name": "Rate-Limit Guard (Wait 1s)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [2660, 320]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "oa-cond-safe-status",
+                    "leftValue": "={{ $json.verification_status }}",
+                    "rightValue": "SAFE_TO_SEND",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  },
+                  {
+                    "id": "oa-cond-safe-bool",
+                    "leftValue": "={{ $json.safe_to_send }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SAFE_TO_SEND"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "oa-cond-seg-status",
+                    "leftValue": "={{ $json.verification_status }}",
+                    "rightValue": "RISKY_HIGH_SEG",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  },
+                  {
+                    "id": "oa-cond-seg-gw",
+                    "leftValue": "={{ $json.gateway_risk }}",
+                    "rightValue": "HIGH_SEG_FILTER",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "or"
+              },
+              "renameOutput": true,
+              "outputKey": "RISKY_HIGH_SEG"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "INVALID_OR_DISPOSABLE"
+        }
+      },
+      "id": "oa-switch-011",
+      "name": "Route by Verification Status (3-Way Switch)",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [1820, 740]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://server.smartlead.ai/api/v1/campaigns/{{ $json.smartleadCampaignId }}/leads",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ lead_list: [{ email: $json.email, first_name: $json.firstName, last_name: $json.lastName, company_name: $json.company, custom_fields: { deliverability_score: String($json.deliverability_score), buying_power_tier: $json.buying_power_tier, mail_provider: $json.mail_provider, saas_stack: $json.saas_stack_names } }], settings: { ignore_global_block_list: false, ignore_unsubscribe_list: false } }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "oa-http-smartlead-012",
+      "name": "Smartlead / Instantly — Push Safe Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2140, 560],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "upsert",
+        "email": "={{ $('Route by Verification Status (3-Way Switch)').item.json.email }}",
+        "additionalFields": {
+          "firstName": "={{ $('Route by Verification Status (3-Way Switch)').item.json.firstName }}",
+          "lastName": "={{ $('Route by Verification Status (3-Way Switch)').item.json.lastName }}",
+          "companyName": "={{ $('Route by Verification Status (3-Way Switch)').item.json.company }}",
+          "jobTitle": "={{ $('Route by Verification Status (3-Way Switch)').item.json.title }}",
+          "message": "={{ 'OutboundArmor SAFE_TO_SEND | Score: ' + $('Route by Verification Status (3-Way Switch)').item.json.deliverability_score + ' | Tier: ' + $('Route by Verification Status (3-Way Switch)').item.json.buying_power_tier + ' | SaaS: ' + $('Route by Verification Status (3-Way Switch)').item.json.saas_stack_names }}"
+        },
+        "options": {}
+      },
+      "id": "oa-hubspot-013",
+      "name": "HubSpot — Upsert Verified Contact",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [2440, 560]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $json.linkedinQueueSheetName }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "checked_at_utc": "={{ $json.checked_at_utc }}",
+            "email": "={{ $json.email }}",
+            "domain": "={{ $json.domain }}",
+            "company": "={{ $json.company }}",
+            "linkedin_url": "={{ $json.linkedinUrl }}",
+            "seg_vendors": "={{ $json.seg_vendors }}",
+            "buying_power_score": "={{ $json.buying_power_score }}",
+            "buying_power_tier": "={{ $json.buying_power_tier }}",
+            "verified_ov_org": "={{ $json.verified_ov_org }}",
+            "recommended_action": "MANUAL_LINKEDIN_ENRICHMENT_OR_AGED_SEG_POOL"
+          }
+        },
+        "options": {}
+      },
+      "id": "oa-sheets-linkedin-014",
+      "name": "Google Sheets — Queue LinkedIn SEG Enrichment",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [2140, 740]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $json.suppressionSheetName }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "checked_at_utc": "={{ $json.checked_at_utc }}",
+            "email": "={{ $json.email }}",
+            "domain": "={{ $json.domain }}",
+            "verification_status": "={{ $json.verification_status }}",
+            "outbound_action": "={{ $json.outbound_action }}",
+            "email_typo_suggestion": "={{ $json.email_typo_suggestion }}",
+            "is_disposable_email": "={{ $json.is_disposable_email }}",
+            "is_parked_domain": "={{ $json.is_parked_domain }}",
+            "is_null_mx": "={{ $json.is_null_mx }}",
+            "risk_reasons": "={{ $json.risk_reasons }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "oa-sheets-suppress-015",
+      "name": "Google Sheets — Append Suppression List",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [2140, 920]
+    },
+    {
+      "parameters": {
+        "jsCode": "const incoming = $input.all().map((i) => i.json || {});\nconst verifiedItems = incoming.filter((r) => r.isVerifiedRecord === true);\nconst meta = verifiedItems[0] || incoming[0] || {};\n\nconst safeCount = verifiedItems.filter((r) => r.route_bucket === 'SAFE_TO_SEND').length;\nconst segCount = verifiedItems.filter((r) => r.route_bucket === 'RISKY_HIGH_SEG').length;\nconst suppressedCount = verifiedItems.filter((r) => r.route_bucket === 'INVALID_OR_DISPOSABLE').length;\nconst skippedEnrichment = verifiedItems.filter((r) => r.should_skip_downstream_enrichment).length;\nconst estimatedSavingsUsd = Number((skippedEnrichment * 0.05).toFixed(2));\nconst slackChannel = meta.slackChannel || '#revops-outbound-firewall';\nconst fromWebhook = Boolean(meta.fromWebhook);\nconst totalInputRows = Number(meta.totalInputRows ?? verifiedItems.length);\nconst duplicatesRemoved = Number(meta.duplicatesRemoved ?? 0);\n\nconst escSlack = (s) => String(s || '')\n  .replace(/&/g, '&amp;')\n  .replace(/</g, '&lt;')\n  .replace(/>/g, '&gt;')\n  .replace(/<!(?:channel|here|everyone|subteam[^>]*)>/gi, '[mention-blocked]');\n\nconst summaryText = [\n  `:shield: *OutboundArmor v1.2.2 Cold-Email Firewall Summary*`,\n  `• Input Rows: *${totalInputRows}* (Duplicates Stripped: *${duplicatesRemoved}*)`,\n  `• *SAFE_TO_SEND* -> Smartlead + HubSpot: *${safeCount}*`,\n  `• *RISKY_HIGH_SEG* (Mimecast/Proofpoint) -> LinkedIn Queue: *${segCount}*`,\n  `• *INVALID / DISPOSABLE* -> Suppression Sheet: *${suppressedCount}*`,\n  `• Estimated Downstream Enrichment Credits Saved: *$${estimatedSavingsUsd.toFixed(2)}*`,\n  `_Powered by OutboundArmor L1 Zero-WAF Protocol Probe (probeHomepage64kb: false)_`,\n].map(escSlack).join('\\n');\n\nreturn [{\n  json: {\n    status: 'WATERFALL_COMPLETE',\n    completed_at_utc: new Date().toISOString(),\n    fromWebhook,\n    slackChannel,\n    totals: {\n      input_rows: totalInputRows,\n      duplicates_removed: duplicatesRemoved,\n      verified_unique_leads: verifiedItems.length,\n      safe_to_send: safeCount,\n      risky_high_seg: segCount,\n      invalid_or_disposable_suppressed: suppressedCount,\n      estimated_savings_usd: estimatedSavingsUsd,\n    },\n    slackSummaryText: summaryText,\n  },\n}];"
+      },
+      "id": "oa-code-summary-017",
+      "name": "Compile Waterfall Summary & Cost Savings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1820, 1120]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $json.slackChannel }}",
+          "mode": "name"
+        },
+        "text": "={{ $json.slackSummaryText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "oa-slack-summary-018",
+      "name": "Slack — Post Outbound Firewall Summary",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [2140, 1120],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "oa-cond-webhook",
+              "leftValue": "={{ $('Compile Waterfall Summary & Cost Savings').item.json.fromWebhook }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "oa-if-webhook-019",
+      "name": "IF — Triggered Via Webhook?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [2440, 1120]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: $('Compile Waterfall Summary & Cost Savings').item.json.status, completed_at_utc: $('Compile Waterfall Summary & Cost Savings').item.json.completed_at_utc, totals: $('Compile Waterfall Summary & Cost Savings').item.json.totals }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "oa-respond-020",
+      "name": "Respond to Webhook — Return Waterfall Receipt",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [2740, 1120]
+    },
+    {
+      "parameters": {},
+      "id": "oa-error-trigger-021",
+      "name": "Error Trigger — Catch Firewall Failures",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [140, 1260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const err = $input.first().json || {};\nconst escSlack = (s) => String(s || '')\n  .replace(/&/g, '&amp;')\n  .replace(/</g, '&lt;')\n  .replace(/>/g, '&gt;')\n  .replace(/<!(?:channel|here|everyone|subteam[^>]*)>/gi, '[mention-blocked]');\n\nconst workflowName = escSlack(err.workflow?.name || 'B2B Cold-Email Firewall Waterfall');\nconst failedNode = escSlack(err.execution?.lastNodeExecuted || 'Unknown Node');\nconst errorMessage = escSlack(err.execution?.error?.message || 'Unhandled workflow exception').slice(0, 400);\nconst executionId = escSlack(err.execution?.id || 'n/a');\n\nreturn [{\n  json: {\n    errorSlackChannel: '#revops-alerts',\n    slackErrorText: `:x: *OutboundArmor Firewall Failure*\\n• Workflow: *${workflowName}*\\n• Failed Node: \\`${failedNode}\\`\\n• Execution ID: \\`${executionId}\\`\\n• Error: ${errorMessage}\\n• Action: Check Apify credit cap (HTTP 402), HubSpot/Smartlead credentials, or Google Sheet tab names.`,\n  },\n}];"
+      },
+      "id": "oa-code-error-022",
+      "name": "Format Firewall Error Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [420, 1260]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $json.errorSlackChannel }}",
+          "mode": "name"
+        },
+        "text": "={{ $json.slackErrorText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": true
+        }
+      },
+      "id": "oa-slack-error-023",
+      "name": "Slack — Notify Ops Error Channel",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [700, 1260]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook — Ingest B2B Leads": {
+      "main": [
+        [
+          {
+            "node": "Normalize & Batch-Dedupe Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger — Run Sheet Waterfall": {
+      "main": [
+        [
+          {
+            "node": "Set Waterfall Config & Targets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Waterfall Config & Targets": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets — Load Lead Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets — Load Lead Queue": {
+      "main": [
+        [
+          {
+            "node": "Normalize & Batch-Dedupe Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize & Batch-Dedupe Leads": {
+      "main": [
+        [
+          {
+            "node": "IF — Valid Leads Remaining?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF — Valid Leads Remaining?": {
+      "main": [
+        [
+          {
+            "node": "SplitInBatches — 50 Leads Per API Call",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Compile Waterfall Summary & Cost Savings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SplitInBatches — 50 Leads Per API Call": {
+      "main": [
+        [
+          {
+            "node": "Route by Verification Status (3-Way Switch)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Compile Waterfall Summary & Cost Savings",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build OutboundArmor Bulk Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build OutboundArmor Bulk Request": {
+      "main": [
+        [
+          {
+            "node": "OutboundArmor v1.2.2 — Bulk Email & SEG Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OutboundArmor v1.2.2 — Bulk Email & SEG Check": {
+      "main": [
+        [
+          {
+            "node": "Merge Verification & Buying Power Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Verification & Buying Power Signals": {
+      "main": [
+        [
+          {
+            "node": "Rate-Limit Guard (Wait 1s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rate-Limit Guard (Wait 1s)": {
+      "main": [
+        [
+          {
+            "node": "SplitInBatches — 50 Leads Per API Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Verification Status (3-Way Switch)": {
+      "main": [
+        [
+          {
+            "node": "Smartlead / Instantly — Push Safe Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets — Queue LinkedIn SEG Enrichment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets — Append Suppression List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Smartlead / Instantly — Push Safe Lead": {
+      "main": [
+        [
+          {
+            "node": "HubSpot — Upsert Verified Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compile Waterfall Summary & Cost Savings": {
+      "main": [
+        [
+          {
+            "node": "Slack — Post Outbound Firewall Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack — Post Outbound Firewall Summary": {
+      "main": [
+        [
+          {
+            "node": "IF — Triggered Via Webhook?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF — Triggered Via Webhook?": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook — Return Waterfall Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Error Trigger — Catch Firewall Failures": {
+      "main": [
+        [
+          {
+            "node": "Format Firewall Error Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Firewall Error Payload": {
+      "main": [
+        [
+          {
+            "node": "Slack — Notify Ops Error Channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York"
+  },
+  "versionId": "1.2.2",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "outbound-armor-enterprise-firewall-v1-2-2"
+  },
+  "tags": [
+    { "name": "Cold Email" },
+    { "name": "Lead Verification" },
+    { "name": "OutboundArmor" },
+    { "name": "Smartlead" },
+    { "name": "HubSpot" },
+    { "name": "Apify" }
+  ]
+}
