@@ -36,3 +36,17 @@ See [`mcp-client-configs/claude-and-cursor.json`](./mcp-client-configs/claude-an
 2. **[Smartlead & Instantly Cold-Email Pre-Filter Gateway](./n8n-templates/smartlead-instantly-cold-email-pre-filter-gateway.json)** — routes leads into Safe / Isolate High-SEG / Drop.
 3. **[B2B High-Budget Buyer Qualification](./n8n-templates/b2b-lead-scoring-hubspot-stripe-ad-pixels.json)** — filters HubSpot / Stripe / Salesforce + paid ad pixels.
 4. **[AI SDR Domain KYB Agent via MCP](./n8n-templates/ai-sdr-domain-kyb-agent-mcp.json)** — live MCP calls straight from n8n.
+
+## Free Live Browser Tools Suite (GitHub Pages)
+
+Explore all zero-login, client-side tools hosted on our live **[Free Tools Hub](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/)**:
+
+| Live Tool (Zero Login, HTTPS) | Focus |
+| :--- | :--- |
+| **[OutboundArmor Email Gateway (SEG) Checker](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/)** | Live browser DoH checker for Mimecast, Proofpoint, Null MX, SPF/DMARC/BIMI |
+| **[Polymarket vs. Kalshi Arbitrage & Fee Calculator](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/polymarket-kalshi-arbitrage/)** | Exact Kalshi `0.07·P·(1−P)` fee curve, executable pair cost, breakeven & free n8n alert JSON |
+| **[GEO, AEO & `llms.txt` AI Search Readiness Auditor](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/geo-aeo-llms-auditor/)** | 10-bot AI crawler matrix, `/llms.txt` validator & 1-click generator, SSR vs CSR check |
+| **[2026–2027 LLM API & GPU Cloud Cost Calculator](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/llm-gpu-cost-calculator/)** | 21 live Dec-2026 OpenRouter models, GPU break-even curve & Voice/TTS agent estimator |
+| **[InlineTrace, FormBolt & ContextPack Dev Tools Hub](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/dev-tools-hub/)** | Zero-subscription local tools for VS Code/Cursor, Edge/Firefox MV3 & Obsidian |
+| **[SupplyGuard Agentic Mesh](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/supplyguard-mesh/)** | Browser-native Open Agentic Web MVP 0.3 5-agent supply-chain triage demo |
+| **[Solana Agent Inspector](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/solana-agent-inspector/)** | Read-only Mainnet RPC latency benchmarker & 8-rule AI Tx pre-flight guard |

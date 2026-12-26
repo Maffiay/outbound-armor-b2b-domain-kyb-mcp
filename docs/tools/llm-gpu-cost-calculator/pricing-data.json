@@ -1,0 +1,749 @@
+{
+  "schemaVersion": "2026.12.1",
+  "syncedAt": "2026-12-26T08:26:35.739Z",
+  "syncedDateUtc": "2026-12-26",
+  "sources": {
+    "openrouterApi": "https://openrouter.ai/api/v1/models",
+    "openrouterTotalModels": 491,
+    "novitaApi": "https://api.novita.ai/v3/openai/models",
+    "novitaLiveCatalogCount": 43,
+    "runpodPricing": "https://www.runpod.io/pricing",
+    "digitalOceanGpuPricing": "https://www.digitalocean.com/pricing/gpu-droplets",
+    "elevenLabsApiPricing": "https://elevenlabs.io/pricing/api",
+    "openAiPricing": "https://openai.com/api/pricing/"
+  },
+  "llmModels": [
+    {
+      "id": "tencent/hy4.1-flash",
+      "name": "Hy4.1 flash",
+      "fullName": "Tencent: Hy4.1 flash",
+      "lab": "Tencent",
+      "tier": "ultra-budget",
+      "openWeight": true,
+      "contextLength": 1048576,
+      "inputPerM": 0.035,
+      "outputPerM": 0.1405,
+      "cacheReadPerM": 0.0015,
+      "note": "1M ctx ultra-low-cost flash model",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "fullName": "DeepSeek: DeepSeek V4.1 Flash 1214",
+      "lab": "DeepSeek",
+      "tier": "ultra-budget",
+      "openWeight": true,
+      "contextLength": 1048576,
+      "inputPerM": 0.02,
+      "outputPerM": 0.1,
+      "cacheReadPerM": 0.018,
+      "note": "1M ctx open-weight flash & agent model",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "qwen/qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "fullName": "Qwen: Qwen4 35B A3B",
+      "lab": "Qwen",
+      "tier": "ultra-budget",
+      "openWeight": true,
+      "contextLength": 1048576,
+      "inputPerM": 0.02,
+      "outputPerM": 0.15,
+      "cacheReadPerM": null,
+      "note": "Sparse MoE 35B-A3B high-throughput",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "mistralai/mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "fullName": "Mistral: Mistral 5 Flash",
+      "lab": "Mistral",
+      "tier": "ultra-budget",
+      "openWeight": false,
+      "contextLength": 1048576,
+      "inputPerM": 0.084,
+      "outputPerM": 0.24,
+      "cacheReadPerM": 0.01,
+      "note": "Fast European flash tier, 1M ctx",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "meta-llama/llama-4-scout",
+      "name": "Llama 4 Scout",
+      "fullName": "Meta: Llama 4 Scout",
+      "lab": "Meta",
+      "tier": "ultra-budget",
+      "openWeight": true,
+      "contextLength": 1310720,
+      "inputPerM": 0.1,
+      "outputPerM": 0.3,
+      "cacheReadPerM": null,
+      "note": "Open-weight Llama 4 Scout MoE",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "anthropic/claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "fullName": "Anthropic: Claude Haiku 5.5",
+      "lab": "Anthropic",
+      "tier": "budget",
+      "openWeight": false,
+      "contextLength": 1000000,
+      "inputPerM": 0.1,
+      "outputPerM": 0.5,
+      "cacheReadPerM": 0.01,
+      "note": "Low-latency Claude tier, 1M ctx",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "openai/gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "fullName": "OpenAI: GPT-6 Luna",
+      "lab": "OpenAI",
+      "tier": "budget",
+      "openWeight": false,
+      "contextLength": 1050000,
+      "inputPerM": 0.1,
+      "outputPerM": 0.5,
+      "cacheReadPerM": 0.01,
+      "note": "High-speed GPT-6 entry tier",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "moonshotai/kimi-k3.2-flash",
+      "name": "Kimi K3.2 Flash",
+      "fullName": "MoonshotAI: Kimi K3.2 Flash",
+      "lab": "Moonshot",
+      "tier": "budget",
+      "openWeight": true,
+      "contextLength": 1048576,
+      "inputPerM": 0.3,
+      "outputPerM": 1.2,
+      "cacheReadPerM": 0.006,
+      "note": "Long-context agentic flash model",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick",
+      "fullName": "Meta: Llama 4 Maverick",
+      "lab": "Meta",
+      "tier": "mid-tier",
+      "openWeight": true,
+      "contextLength": 524288,
+      "inputPerM": 0.35,
+      "outputPerM": 1,
+      "cacheReadPerM": 0.17,
+      "note": "Open-weight Llama 4 Maverick flagship",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro 0423",
+      "fullName": "DeepSeek: DeepSeek V4 Pro 0423",
+      "lab": "DeepSeek",
+      "tier": "mid-tier",
+      "openWeight": true,
+      "contextLength": 1048576,
+      "inputPerM": 0.89,
+      "outputPerM": 1.5069,
+      "cacheReadPerM": 0.2,
+      "note": "Open-weight reasoning & coding flagship",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "openai/gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "fullName": "OpenAI: GPT-6.1 Terra",
+      "lab": "OpenAI",
+      "tier": "mid-tier",
+      "openWeight": false,
+      "contextLength": 1050000,
+      "inputPerM": 1,
+      "outputPerM": 5,
+      "cacheReadPerM": 0.05,
+      "note": "Balanced production GPT-6.1 tier",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "z-ai/glm-5.4",
+      "name": "GLM 5.4",
+      "fullName": "Z.ai: GLM 5.4",
+      "lab": "Z.ai",
+      "tier": "mid-tier",
+      "openWeight": true,
+      "contextLength": 1048576,
+      "inputPerM": 1.4,
+      "outputPerM": 4.4,
+      "cacheReadPerM": 0.26,
+      "note": "Multilingual & agentic GLM-5.4",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "name": "Qwen4 Max",
+      "fullName": "Qwen: Qwen4 Max",
+      "lab": "Qwen",
+      "tier": "mid-tier",
+      "openWeight": false,
+      "contextLength": 1000000,
+      "inputPerM": 1.425,
+      "outputPerM": 4.275,
+      "cacheReadPerM": 0.0713,
+      "note": "Alibaba Qwen 4 Max 1M ctx",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "google/gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "fullName": "Google: Gemini 4 Hydrogen",
+      "lab": "Google",
+      "tier": "mid-tier",
+      "openWeight": false,
+      "contextLength": 1048576,
+      "inputPerM": 1.5,
+      "outputPerM": 7.5,
+      "cacheReadPerM": 0.075,
+      "note": "Gemini 4 balanced speed/reasoning",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "name": "Grok 4.7",
+      "fullName": "SpaceXSI: Grok 4.7",
+      "lab": "xAI",
+      "tier": "frontier",
+      "openWeight": false,
+      "contextLength": 500000,
+      "inputPerM": 2,
+      "outputPerM": 6,
+      "cacheReadPerM": 0.5,
+      "note": "xAI Grok 4.7 frontier reasoning",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.6",
+      "name": "Claude Sonnet 5.6",
+      "fullName": "Anthropic: Claude Sonnet 5.6",
+      "lab": "Anthropic",
+      "tier": "frontier",
+      "openWeight": false,
+      "contextLength": 1000000,
+      "inputPerM": 2,
+      "outputPerM": 10,
+      "cacheReadPerM": 0.1,
+      "note": "Production coding & agent standard",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "fullName": "OpenAI: GPT-6.2 Sol",
+      "lab": "OpenAI",
+      "tier": "frontier",
+      "openWeight": false,
+      "contextLength": 1050000,
+      "inputPerM": 2,
+      "outputPerM": 10,
+      "cacheReadPerM": 0.1,
+      "note": "Flagship general reasoning & tool use",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "fullName": "Google: Gemini 4 Neon",
+      "lab": "Google",
+      "tier": "frontier",
+      "openWeight": false,
+      "contextLength": 1048576,
+      "inputPerM": 3,
+      "outputPerM": 15,
+      "cacheReadPerM": 0.15,
+      "note": "Gemini 4 Neon high-reasoning tier",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "anthropic/claude-opus-5.6",
+      "name": "Claude Opus 5.6",
+      "fullName": "Anthropic: Claude Opus 5.6",
+      "lab": "Anthropic",
+      "tier": "frontier",
+      "openWeight": false,
+      "contextLength": 1000000,
+      "inputPerM": 4,
+      "outputPerM": 20,
+      "cacheReadPerM": 0.2,
+      "note": "Top-tier Claude Opus 5.6 reasoning",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "google/gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "fullName": "Google: Gemini 4 Carbon",
+      "lab": "Google",
+      "tier": "frontier",
+      "openWeight": false,
+      "contextLength": 1048576,
+      "inputPerM": 4,
+      "outputPerM": 20,
+      "cacheReadPerM": 0.2,
+      "note": "Gemini 4 Carbon deep frontier tier",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    },
+    {
+      "id": "openai/gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "fullName": "OpenAI: GPT-6.3 Astra",
+      "lab": "OpenAI",
+      "tier": "frontier",
+      "openWeight": false,
+      "contextLength": 1050000,
+      "inputPerM": 8,
+      "outputPerM": 40,
+      "cacheReadPerM": 0.4,
+      "note": "Maximum-intelligence Astra flagship",
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    }
+  ],
+  "novitaLiveSample": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "inputPerM": 0.3,
+      "outputPerM": 1.2,
+      "cacheReadPerM": 0.006,
+      "contextLength": 1048576
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "inputPerM": 0.3,
+      "outputPerM": 1.2,
+      "cacheReadPerM": 0.006,
+      "contextLength": 1048576
+    },
+    {
+      "id": "tencent/hy4",
+      "name": "Hy4",
+      "inputPerM": 0.417,
+      "outputPerM": 1.2505,
+      "cacheReadPerM": 0.021,
+      "contextLength": 1000000
+    },
+    {
+      "id": "tencent/hy4-flash",
+      "name": "Hy4 Flash",
+      "inputPerM": 0.07,
+      "outputPerM": 0.281,
+      "cacheReadPerM": 0.003,
+      "contextLength": 1000000
+    },
+    {
+      "id": "zai-org/glm-5.3-flash-z-ai",
+      "name": "GLM 5.3 Flash Z Ai",
+      "inputPerM": 0.15,
+      "outputPerM": 0.5,
+      "cacheReadPerM": 0.03,
+      "contextLength": 1048576
+    },
+    {
+      "id": "zai-org/glm-5.4",
+      "name": "GLM 5.4",
+      "inputPerM": 1.4,
+      "outputPerM": 4.4,
+      "cacheReadPerM": 0.26,
+      "contextLength": 1048576
+    },
+    {
+      "id": "zai-org/glm-5.3-flashX",
+      "name": "GLM 5.3 FlashX",
+      "inputPerM": 0.37,
+      "outputPerM": 1.25,
+      "cacheReadPerM": 0.075,
+      "contextLength": 1048576
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro-highspeed",
+      "name": "Kimi K3.1 Pro Highspeed",
+      "inputPerM": 4,
+      "outputPerM": 20,
+      "cacheReadPerM": 0.2,
+      "contextLength": 1048576
+    }
+  ],
+  "gpu": {
+    "verifiedAt": "2026-12-26T08:26:35.739Z",
+    "gpuTiers": [
+      {
+        "id": "rtx-4090",
+        "name": "NVIDIA RTX 4090 (24 GB VRAM)",
+        "shortName": "RTX 4090 24GB",
+        "vramGb": 24,
+        "bestFor": "7B–32B quantized LLMs (FP8/AWQ), Kokoro/Fish Speech TTS, LoRA inference",
+        "defaultTokensPerSec": 180,
+        "providers": [
+          {
+            "providerId": "novita",
+            "providerName": "Novita AI",
+            "tierLabel": "On-Demand (Spot from $0.17/hr)",
+            "hourlyUsd": 0.33,
+            "verifiedMethod": "verified-public-rate-card",
+            "sourceUrl": "https://docs.novita.ai/guides/introduction",
+            "affiliateSlot": "novita",
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          },
+          {
+            "providerId": "vast",
+            "providerName": "Vast.ai",
+            "tierLabel": "Verified Datacenter Median",
+            "hourlyUsd": 0.45,
+            "verifiedMethod": "verified-public-rate-card",
+            "sourceUrl": "https://vast.ai/pricing",
+            "affiliateSlot": null,
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          },
+          {
+            "providerId": "runpod",
+            "providerName": "RunPod",
+            "tierLabel": "Secure Cloud (Per-Second)",
+            "hourlyUsd": 0.89,
+            "verifiedMethod": "live-html-parse",
+            "sourceUrl": "https://www.runpod.io/pricing",
+            "affiliateSlot": null,
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          }
+        ]
+      },
+      {
+        "id": "a100-80gb",
+        "name": "NVIDIA A100 (80 GB VRAM)",
+        "shortName": "A100 80GB",
+        "vramGb": 80,
+        "bestFor": "70B INT4/FP8 models (Llama 4 Scout / Qwen4-35B-A3B), continuous batching vLLM",
+        "defaultTokensPerSec": 520,
+        "providers": [
+          {
+            "providerId": "vast",
+            "providerName": "Vast.ai",
+            "tierLabel": "Verified Host Median (80GB)",
+            "hourlyUsd": 1.41,
+            "verifiedMethod": "verified-public-rate-card",
+            "sourceUrl": "https://vast.ai/pricing",
+            "affiliateSlot": null,
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          },
+          {
+            "providerId": "runpod",
+            "providerName": "RunPod",
+            "tierLabel": "Secure Cloud PCIe 80GB",
+            "hourlyUsd": 2.09,
+            "verifiedMethod": "live-html-parse",
+            "sourceUrl": "https://www.runpod.io/pricing",
+            "affiliateSlot": null,
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          },
+          {
+            "providerId": "runpod-sxm",
+            "providerName": "RunPod (SXM)",
+            "tierLabel": "Secure Cloud SXM 80GB",
+            "hourlyUsd": 2.19,
+            "verifiedMethod": "live-html-parse",
+            "sourceUrl": "https://www.runpod.io/pricing",
+            "affiliateSlot": null,
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          },
+          {
+            "providerId": "lambda",
+            "providerName": "Lambda Labs",
+            "tierLabel": "On-Demand 8-GPU Node (per GPU)",
+            "hourlyUsd": 2.79,
+            "verifiedMethod": "verified-public-rate-card",
+            "sourceUrl": "https://lambda.ai/pricing",
+            "affiliateSlot": null,
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          },
+          {
+            "providerId": "digitalocean",
+            "providerName": "DigitalOcean (RTX 6000 Ada 48GB alt)",
+            "tierLabel": "On-Demand GPU Droplet",
+            "hourlyUsd": 1.57,
+            "verifiedMethod": "live-html-parse",
+            "sourceUrl": "https://www.digitalocean.com/pricing/gpu-droplets",
+            "affiliateSlot": "digitalocean",
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          }
+        ]
+      },
+      {
+        "id": "h100-80gb",
+        "name": "NVIDIA H100 (80 GB HBM3)",
+        "shortName": "H100 80GB",
+        "vramGb": 80,
+        "bestFor": "High-concurrency FP8 serving (vLLM / SGLang), 70B–405B MoE & enterprise SLA",
+        "defaultTokensPerSec": 1400,
+        "providers": [
+          {
+            "providerId": "vast",
+            "providerName": "Vast.ai",
+            "tierLabel": "Verified SXM Median",
+            "hourlyUsd": 2.85,
+            "verifiedMethod": "verified-public-rate-card",
+            "sourceUrl": "https://vast.ai/pricing",
+            "affiliateSlot": null,
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          },
+          {
+            "providerId": "runpod-pcie",
+            "providerName": "RunPod (PCIe)",
+            "tierLabel": "Secure Cloud PCIe 80GB",
+            "hourlyUsd": 2.89,
+            "verifiedMethod": "live-html-parse",
+            "sourceUrl": "https://www.runpod.io/pricing",
+            "affiliateSlot": null,
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          },
+          {
+            "providerId": "novita",
+            "providerName": "Novita AI",
+            "tierLabel": "On-Demand SXM (Spot $1.70/hr)",
+            "hourlyUsd": 3.39,
+            "verifiedMethod": "verified-public-rate-card",
+            "sourceUrl": "https://docs.novita.ai/guides/introduction",
+            "affiliateSlot": "novita",
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          },
+          {
+            "providerId": "lambda",
+            "providerName": "Lambda Labs",
+            "tierLabel": "On-Demand PCIe ($4.29 SXM)",
+            "hourlyUsd": 3.29,
+            "verifiedMethod": "verified-public-rate-card",
+            "sourceUrl": "https://lambda.ai/pricing",
+            "affiliateSlot": null,
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          },
+          {
+            "providerId": "runpod-sxm",
+            "providerName": "RunPod (SXM)",
+            "tierLabel": "Secure Cloud SXM 80GB",
+            "hourlyUsd": 4.39,
+            "verifiedMethod": "live-html-parse",
+            "sourceUrl": "https://www.runpod.io/pricing",
+            "affiliateSlot": null,
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          },
+          {
+            "providerId": "digitalocean",
+            "providerName": "DigitalOcean",
+            "tierLabel": "HGX H100 On-Demand ($3.26 12mo)",
+            "hourlyUsd": 4.41,
+            "verifiedMethod": "live-html-parse",
+            "sourceUrl": "https://www.digitalocean.com/pricing/gpu-droplets",
+            "affiliateSlot": "digitalocean",
+            "verifiedAt": "2026-12-26T08:26:35.739Z"
+          }
+        ]
+      }
+    ],
+    "extraVerifiedReferences": {
+      "digitalOceanRtx4000AdaHourlyUsd": 0.76,
+      "runpodLiveParseSuccess": true,
+      "digitalOceanLiveParseSuccess": true
+    }
+  },
+  "tts": {
+    "verifiedAt": "2026-12-26T08:26:35.739Z",
+    "liveParseSuccess": true,
+    "sttReference": {
+      "provider": "ElevenLabs Scribe v3 Live",
+      "usdPerHour": 0.22,
+      "sourceUrl": "https://elevenlabs.io/pricing/api"
+    },
+    "elevenLabsAgentEnginePerMinUsd": 0.08,
+    "providers": [
+      {
+        "id": "elevenlabs-v4",
+        "name": "ElevenLabs Eleven v4 / v3 / Multilingual v2",
+        "vendor": "ElevenLabs",
+        "type": "commercial-api",
+        "pricePer1kChars": 0.08,
+        "latencyLabel": "~250–400ms",
+        "qualityNote": "Highest studio expressiveness, 90+ languages, audio tags",
+        "statusNote": "Active Flagship",
+        "deprecationWarning": null,
+        "affiliateSlot": "elevenlabs",
+        "sourceUrl": "https://elevenlabs.io/pricing/api",
+        "verifiedMethod": "live-html-parse"
+      },
+      {
+        "id": "elevenlabs-turbo",
+        "name": "ElevenLabs v4 Turbo / Flash v2.5",
+        "vendor": "ElevenLabs",
+        "type": "commercial-api",
+        "pricePer1kChars": 0.04,
+        "latencyLabel": "~75–100ms",
+        "qualityNote": "Ultra-low latency built for real-time voice agents",
+        "statusNote": "Active Recommended (Agents)",
+        "deprecationWarning": null,
+        "affiliateSlot": "elevenlabs",
+        "sourceUrl": "https://elevenlabs.io/pricing/api",
+        "verifiedMethod": "live-html-parse"
+      },
+      {
+        "id": "openai-tts-1",
+        "name": "OpenAI tts-1 (Standard)",
+        "vendor": "OpenAI",
+        "type": "commercial-api",
+        "pricePer1kChars": 0.015,
+        "latencyLabel": "~250ms",
+        "qualityNote": "$15.00 / 1M chars standard API",
+        "statusNote": "Sunset Jan 6, 2027",
+        "deprecationWarning": "OpenAI scheduled legacy tts-1 / tts-1-hd / gpt-4o-mini-tts shutdown for Jan 6, 2027; plan migration to Realtime API or alternatives.",
+        "affiliateSlot": null,
+        "sourceUrl": "https://openai.com/api/pricing/",
+        "verifiedMethod": "verified-public-rate-card"
+      },
+      {
+        "id": "openai-tts-1-hd",
+        "name": "OpenAI tts-1-hd (High Definition)",
+        "vendor": "OpenAI",
+        "type": "commercial-api",
+        "pricePer1kChars": 0.03,
+        "latencyLabel": "~450ms",
+        "qualityNote": "$30.00 / 1M chars higher fidelity",
+        "statusNote": "Sunset Jan 6, 2027",
+        "deprecationWarning": "OpenAI scheduled legacy tts-1-hd shutdown for Jan 6, 2027.",
+        "affiliateSlot": null,
+        "sourceUrl": "https://openai.com/api/pricing/",
+        "verifiedMethod": "verified-public-rate-card"
+      },
+      {
+        "id": "openai-realtime-mini",
+        "name": "OpenAI gpt-realtime-2.1-mini (Audio Est.)",
+        "vendor": "OpenAI",
+        "type": "commercial-api",
+        "pricePer1kChars": 0.025,
+        "latencyLabel": "~150ms",
+        "qualityNote": "Token-billed replacement (~$0.60/1M text in + $20/1M audio out)",
+        "statusNote": "Active Replacement",
+        "deprecationWarning": null,
+        "affiliateSlot": null,
+        "sourceUrl": "https://openai.com/api/pricing/",
+        "verifiedMethod": "verified-public-rate-card"
+      },
+      {
+        "id": "selfhost-kokoro-82m",
+        "name": "Kokoro-82M (Self-Hosted on RTX 4090)",
+        "vendor": "Open-Weight (Apache-2.0)",
+        "type": "self-hosted-gpu",
+        "charsPerSecOn4090": 3500,
+        "gpuHourlyUsd": 0.33,
+        "storageMonthlyUsd": 5,
+        "latencyLabel": "~40ms (local)",
+        "qualityNote": "Ultra-fast 82M ONNX/FP16 model (~0.03 RTF); ideal for high-volume English/multilingual",
+        "statusNote": "Open-Weight Self-Hosted",
+        "deprecationWarning": null,
+        "affiliateSlot": "novita",
+        "sourceUrl": "https://docs.novita.ai/guides/introduction",
+        "verifiedMethod": "gpu-benchmark-derived"
+      },
+      {
+        "id": "selfhost-fish-speech",
+        "name": "Fish Speech S2 (Self-Hosted on RTX 4090)",
+        "vendor": "Open-Weight",
+        "type": "self-hosted-gpu",
+        "charsPerSecOn4090": 600,
+        "gpuHourlyUsd": 0.33,
+        "storageMonthlyUsd": 8,
+        "latencyLabel": "~150ms (local)",
+        "qualityNote": "Zero-shot voice cloning & strong multilingual fidelity",
+        "statusNote": "Open-Weight Self-Hosted",
+        "deprecationWarning": null,
+        "affiliateSlot": "novita",
+        "sourceUrl": "https://docs.novita.ai/guides/introduction",
+        "verifiedMethod": "gpu-benchmark-derived"
+      },
+      {
+        "id": "selfhost-orpheus-3b",
+        "name": "Orpheus-3B (Self-Hosted on RTX 4090)",
+        "vendor": "Open-Weight (Apache-2.0)",
+        "type": "self-hosted-gpu",
+        "charsPerSecOn4090": 400,
+        "gpuHourlyUsd": 0.33,
+        "storageMonthlyUsd": 8,
+        "latencyLabel": "~200ms (streaming)",
+        "qualityNote": "Llama-3B expressive TTS with emotion tags (<laugh>, <sigh>)",
+        "statusNote": "Open-Weight Self-Hosted",
+        "deprecationWarning": null,
+        "affiliateSlot": "novita",
+        "sourceUrl": "https://docs.novita.ai/guides/introduction",
+        "verifiedMethod": "gpu-benchmark-derived"
+      }
+    ]
+  },
+  "affiliates": {
+    "verifiedAt": "2026-12-26T08:26:35.739Z",
+    "policy": "Strictly FTC-disclosed, verified open cash-payout B2B programs only. Credit-only and closed programs are rejected or marked neutral direct links.",
+    "approvedCashPrograms": [
+      {
+        "id": "elevenlabs",
+        "name": "ElevenLabs Affiliate Program",
+        "commission": "22% recurring cash (first 12 months; 11% Business tier)",
+        "payoutType": "Cash (PartnerStack: PayPal / Stripe)",
+        "signupUrl": "https://elevenlabs.io/affiliates",
+        "productUrl": "https://elevenlabs.io/pricing/api",
+        "status": "OPEN_CASH_VERIFIED"
+      },
+      {
+        "id": "novita",
+        "name": "Novita AI Affiliate Program",
+        "commission": "10% recurring cash on Model API & GPU spend (180 days, 60-day cookie)",
+        "payoutType": "Cash ($5 min threshold via PayPal / Bank)",
+        "signupUrl": "https://novitaai.tapfiliate.com/",
+        "productUrl": "https://docs.novita.ai/guides/introduction",
+        "status": "OPEN_CASH_VERIFIED"
+      },
+      {
+        "id": "digitalocean",
+        "name": "DigitalOcean Affiliate Program (CJ)",
+        "commission": "10% recurring cash every month for 12 months on new paying cloud & GPU spend",
+        "payoutType": "Cash (CJ Affiliate network — do NOT confuse with credit-only /referral-program)",
+        "signupUrl": "https://www.digitalocean.com/affiliates",
+        "productUrl": "https://www.digitalocean.com/pricing/gpu-droplets",
+        "status": "OPEN_CASH_VERIFIED"
+      },
+      {
+        "id": "cloudways",
+        "name": "Cloudways Affiliate Program (Hybrid / Slab)",
+        "commission": "$30 upfront + 7% lifetime recurring cash (Hybrid) or up to $125 CPA (90-day cookie)",
+        "payoutType": "Cash (PayPal / Wire)",
+        "signupUrl": "https://www.cloudways.com/en/affiliate.php",
+        "productUrl": "https://www.cloudways.com/",
+        "status": "OPEN_CASH_VERIFIED"
+      }
+    ],
+    "gatedOrExcludedPrograms": [
+      {
+        "name": "RunPod Referral / Affiliate",
+        "reason": "Standard tier pays credits only (3% Pod / 5% Serverless). 10% PartnerStack cash tier unlocks ONLY after referring 25 paying users.",
+        "sourceUrl": "https://docs.runpod.io/accounts-billing/referrals",
+        "status": "GATED_25_REFERRALS_NEUTRAL_LINK"
+      },
+      {
+        "name": "Vultr Affiliate",
+        "reason": "One-time flat CPA bounty (up to $100 after 30-day active window), non-recurring; kept secondary only.",
+        "sourceUrl": "https://www.vultr.com/affiliate/",
+        "status": "ONE_TIME_CPA_SECONDARY"
+      },
+      {
+        "name": "Vast.ai Referral",
+        "reason": "3% lifetime accrues as credits (75% cash-out = 2.25% effective cash); listed as objective GPU price benchmark only.",
+        "sourceUrl": "https://vast.ai/pricing",
+        "status": "LOW_RATE_NEUTRAL_LINK"
+      }
+    ]
+  }
+}

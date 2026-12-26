@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026–2027 LLM API &amp; GPU Cloud Real-Cost Calculator | OpenRouter vs Self-Hosted Break-Even</title>
+  <meta
+    name="description"
+    content="Free zero-login FinOps calculator comparing live Dec-2026 LLM API pricing (OpenRouter, Tencent Hy4.1 Flash, DeepSeek V4.1, Claude 5.6, GPT-6, Gemini 4, Qwen4, Llama 4), API vs self-hosted RTX 4090/A100/H100 GPU break-even volume, and ElevenLabs vs OpenAI vs open-weight TTS costs."
+  />
+  <meta
+    name="keywords"
+    content="LLM API cost calculator 2026, API vs self-hosted GPU break-even, OpenRouter pricing comparison, H100 vs API cost, RTX 4090 inference break-even, ElevenLabs vs OpenAI TTS cost calculator, Kokoro 82M self hosted cost"
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/llm-gpu-cost-calculator/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/llm-gpu-cost-calculator/" />
+  <meta property="og:title" content="2026–2027 LLM API &amp; GPU Cloud Real-Cost Calculator" />
+  <meta
+    property="og:description"
+    content="Compare live Dec-2026 LLM API bills across 21 models, compute exact API vs self-hosted GPU break-even points, and estimate AI Voice/TTS agent stack costs — instant shareable URL state."
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026–2027 LLM API &amp; GPU Cloud Real-Cost Calculator" />
+  <meta
+    name="twitter:description"
+    content="Live OpenRouter LLM API pricing, RTX 4090 / A100 / H100 self-hosting break-even math, and ElevenLabs vs OpenAI vs Kokoro TTS cost estimator."
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Structured Data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "2026–2027 LLM API & GPU Cloud Real-Cost Calculator",
+    "url": "https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/llm-gpu-cost-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Interactive client-side B2B FinOps calculator for LLM API monthly spend comparison across 21 live Dec-2026 models, API vs self-hosted GPU cloud break-even math (RTX 4090, A100, H100), and AI Voice/TTS agent workflow cost estimation.",
+    "featureList": [
+      "Live OpenRouter LLM API token & prompt-caching monthly bill comparator",
+      "API vs Self-Hosted Cloud GPU (RTX 4090, A100, H100) exact break-even calculator",
+      "ElevenLabs vs OpenAI TTS vs Open-Weight Self-Hosted Voice Agent estimator",
+      "Zero-backend instant URL-hash shareable scenarios and CSV export"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Prominent Top FTC Affiliate Disclosure -->
+  <div class="ftc-banner" role="region" aria-label="FTC Affiliate Disclosure">
+    <div class="container ftc-banner-inner">
+      <div>
+        <strong>FTC Disclosure:</strong>
+        <span id="ftc-short-text">
+          Some cloud &amp; API partner links on this calculator are affiliate links; we may earn a commission at no extra cost to you. Pricing data is pulled from public rate cards and ranked purely by math.
+        </span>
+      </div>
+      <a href="#ftc-disclosure">Full Disclosure &amp; Live Sources</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="12" width="4" height="8" rx="1"></rect>
+            <rect x="10" y="7" width="4" height="13" rx="1"></rect>
+            <rect x="17" y="3" width="4" height="17" rx="1"></rect>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1>2026–2027 LLM API &amp; GPU Cloud Real-Cost Calculator</h1>
+          <div class="brand-meta">
+            <span class="live-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="live-sync-badge">Loading live pricing...</span>
+            </span>
+            <span>Zero backend · Instant URL-hash sharing · Pure client-side math</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn" href="../" style="text-decoration:none;">&larr; Tools Hub</a>
+        <button type="button" class="btn btn-primary" id="btn-share-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Copy Shareable Link
+        </button>
+        <button type="button" class="btn" id="btn-export-csv">Export CSV</button>
+        <button type="button" class="btn" id="btn-reset">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Interactive App -->
+  <main class="container">
+    <nav class="tabs-wrapper" aria-label="Calculator Modes">
+      <div class="tab-list" role="tablist">
+        <button type="button" role="tab" id="tab-btn-llm" aria-selected="true" aria-controls="panel-llm" class="tab-btn" data-tab="llm">
+          <span class="tab-kicker">Tab 1 · OpenRouter Pricing Comparison</span>
+          <span class="tab-title">LLM API Monthly Bill Comparator</span>
+          <span class="tab-sub">21 live Dec-2026 models · Prompt caching &amp; savings</span>
+        </button>
+        <button type="button" role="tab" id="tab-btn-gpu" aria-selected="false" aria-controls="panel-gpu" class="tab-btn" data-tab="gpu">
+          <span class="tab-kicker">Tab 2 · Build vs Buy FinOps</span>
+          <span class="tab-title">API vs Self-Hosted GPU Break-Even</span>
+          <span class="tab-sub">RTX 4090 / A100 / H100 crossover curve &amp; utilization</span>
+        </button>
+        <button type="button" role="tab" id="tab-btn-tts" aria-selected="false" aria-controls="panel-tts" class="tab-btn" data-tab="tts">
+          <span class="tab-kicker">Tab 3 · Audio &amp; Voice Agents</span>
+          <span class="tab-title">AI Voice / TTS &amp; Agent Cost Estimator</span>
+          <span class="tab-sub">ElevenLabs vs OpenAI vs Open-Weight Self-Hosted</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== TAB 1: LLM API MONTHLY BILL COMPARATOR ==================== -->
+    <section id="panel-llm" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-llm">
+      <div class="studio-grid">
+        <aside class="card controls-card" aria-label="LLM Workload Parameters">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Workload Parameters</h2>
+              <p class="card-subtitle">Adjust volume &amp; caching — recalculates live</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="llm-daily-req">Daily API Requests</label>
+              <span class="field-value-pill" id="llm-monthly-req-label">750K / mo</span>
+            </div>
+            <input type="number" id="llm-daily-req" class="input-text num" min="0" max="50000000" step="500" value="25000" />
+            <input type="range" id="llm-daily-req-range" class="input-range" min="500" max="500000" step="500" value="25000" aria-label="Daily API Requests Slider" />
+            <div class="preset-row">
+              <button type="button" class="preset-chip" data-llm-preset="startup">Startup (5K/d)</button>
+              <button type="button" class="preset-chip" data-llm-preset="growth">SaaS (25K/d)</button>
+              <button type="button" class="preset-chip" data-llm-preset="scale">Scale (250K/d)</button>
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="llm-in-tok">Avg Input Tokens</label>
+              </div>
+              <input type="number" id="llm-in-tok" class="input-text num" min="0" max="1000000" step="100" value="1800" />
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="llm-out-tok">Avg Output Tokens</label>
+              </div>
+              <input type="number" id="llm-out-tok" class="input-text num" min="0" max="500000" step="50" value="600" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="llm-cache-ratio">Prompt Cache Hit Ratio</label>
+              <span class="field-value-pill" id="llm-cache-label">40%</span>
+            </div>
+            <input type="range" id="llm-cache-ratio" class="input-range" min="0" max="95" step="5" value="40" />
+            <div class="field-hint">Applies live <code>input_cache_read</code> discount where supported by the model.</div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="llm-baseline-model">Current / Baseline Model</label>
+            </div>
+            <select id="llm-baseline-model" class="input-select"></select>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="llm-tier-filter">Model Tier Filter</label>
+            </div>
+            <select id="llm-tier-filter" class="input-select">
+              <option value="all">All 21 Live Dec-2026 Models</option>
+              <option value="frontier">Frontier Flagships Only</option>
+              <option value="mid-tier">Mid-Tier Production Models</option>
+              <option value="budget">Fast Budget Models</option>
+              <option value="ultra-budget">Ultra-Low-Cost Flash (&lt;$0.15/1M in)</option>
+              <option value="open-weight">Open-Weight / Self-Hostable Models</option>
+            </select>
+          </div>
+        </aside>
+
+        <div>
+          <!-- KPI Strip -->
+          <div class="kpi-grid" aria-live="polite">
+            <div class="kpi-card highlight-indigo">
+              <div class="kpi-label">Baseline Monthly Bill</div>
+              <div class="kpi-value" id="kpi-llm-baseline">$0</div>
+              <div class="kpi-sub" id="kpi-llm-baseline-name">—</div>
+            </div>
+            <div class="kpi-card highlight-emerald">
+              <div class="kpi-label">Lowest Monthly Cost</div>
+              <div class="kpi-value" id="kpi-llm-cheapest">$0</div>
+              <div class="kpi-sub" id="kpi-llm-cheapest-name">—</div>
+            </div>
+            <div class="kpi-card highlight-emerald">
+              <div class="kpi-label">Max Monthly Savings</div>
+              <div class="kpi-value" id="kpi-llm-savings">$0</div>
+              <div class="kpi-sub" id="kpi-llm-savings-sub">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Monthly Token Volume</div>
+              <div class="kpi-value" id="kpi-llm-tokens">0M</div>
+              <div class="kpi-sub" id="kpi-llm-tokens-sub">—</div>
+            </div>
+          </div>
+
+          <!-- Bar Chart -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Live Monthly API Spend Comparison (Sorted Cheapest First)</h2>
+                <p class="card-subtitle">Real Dec-2026 OpenRouter token &amp; cache rates · Green = Lowest · Indigo = Selected Baseline</p>
+              </div>
+              <span class="badge badge-indigo" id="llm-visible-count">21 models</span>
+            </div>
+            <div id="llm-bar-chart" class="bar-chart-list"></div>
+          </div>
+
+          <!-- Full Pricing Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Detailed Token Rate Card &amp; Savings Ledger</h2>
+                <p class="card-subtitle">Exact per-1M token pricing synced live from OpenRouter API</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Tier</th>
+                    <th class="num">Input /1M</th>
+                    <th class="num">Output /1M</th>
+                    <th class="num">Cache /1M</th>
+                    <th class="num">$/1K Req</th>
+                    <th class="num">Monthly Bill</th>
+                    <th class="num">vs Baseline</th>
+                  </tr>
+                </thead>
+                <tbody id="llm-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Partner Cards -->
+          <div id="llm-partner-grid" class="partner-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: API VS SELF-HOSTED GPU BREAK-EVEN ==================== -->
+    <section id="panel-gpu" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-gpu">
+      <div class="studio-grid">
+        <aside class="card controls-card" aria-label="GPU Break-Even Parameters">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">GPU vs API Assumptions</h2>
+              <p class="card-subtitle">Model real-world utilization &amp; vLLM throughput</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="gpu-tier-select">GPU Hardware Tier</label>
+            </div>
+            <select id="gpu-tier-select" class="input-select"></select>
+            <div class="field-hint" id="gpu-tier-hint">—</div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="gpu-provider-select">Cloud GPU Provider Rate Preset</label>
+            </div>
+            <select id="gpu-provider-select" class="input-select"></select>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="gpu-hourly-rate">Hourly Rate ($/GPU)</label>
+              </div>
+              <input type="number" id="gpu-hourly-rate" class="input-text num" min="0.05" max="200" step="0.01" value="3.39" />
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="gpu-count">GPU Count</label>
+              </div>
+              <input type="number" id="gpu-count" class="input-text num" min="1" max="128" step="1" value="1" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="gpu-tps">Cluster Decode Speed (tok/s / GPU)</label>
+              <span class="field-value-pill" id="gpu-tps-label">1,400 tok/s</span>
+            </div>
+            <input type="number" id="gpu-tps" class="input-text num" min="10" max="50000" step="20" value="1400" />
+            <input type="range" id="gpu-tps-range" class="input-range" min="50" max="4000" step="50" value="1400" aria-label="GPU Throughput Slider" />
+            <div class="field-hint">Batched vLLM/SGLang output tokens/sec per GPU (FP8/AWQ).</div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="gpu-util">Average GPU Utilization %</label>
+              <span class="field-value-pill" id="gpu-util-label">35%</span>
+            </div>
+            <input type="range" id="gpu-util" class="input-range" min="5" max="95" step="5" value="35" />
+            <div class="field-hint">Real diurnal traffic rarely sustains &gt;45% average 24/7 utilization.</div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="gpu-compare-model">Compare Against API Model</label>
+            </div>
+            <select id="gpu-compare-model" class="input-select"></select>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="gpu-current-req">Your Daily Requests</label>
+              <span class="field-value-pill" id="gpu-current-req-label">1.5M / mo</span>
+            </div>
+            <input type="number" id="gpu-current-req" class="input-text num" min="0" max="50000000" step="1000" value="50000" />
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="gpu-in-tok">Avg In Tokens</label>
+              </div>
+              <input type="number" id="gpu-in-tok" class="input-text num" min="0" max="1000000" step="100" value="1800" />
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="gpu-out-tok">Avg Out Tokens</label>
+              </div>
+              <input type="number" id="gpu-out-tok" class="input-text num" min="1" max="500000" step="50" value="600" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="gpu-overhead">Monthly Storage / Egress Overhead ($)</label>
+            </div>
+            <input type="number" id="gpu-overhead" class="input-text num" min="0" max="50000" step="10" value="40" />
+          </div>
+        </aside>
+
+        <div>
+          <!-- Verdict Callout -->
+          <div id="gpu-verdict-banner" class="verdict-banner api-wins" aria-live="polite">
+            <div>
+              <h3 class="verdict-title" id="gpu-verdict-title">Calculating break-even...</h3>
+              <p class="verdict-desc" id="gpu-verdict-desc">—</p>
+            </div>
+            <span class="badge badge-indigo" id="gpu-verdict-badge">Break-Even Analysis</span>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="kpi-grid">
+            <div class="kpi-card highlight-indigo">
+              <div class="kpi-label">Break-Even Daily Req</div>
+              <div class="kpi-value" id="kpi-gpu-be-daily">0</div>
+              <div class="kpi-sub" id="kpi-gpu-be-monthly">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">GPU Monthly Fixed Cost</div>
+              <div class="kpi-value" id="kpi-gpu-fixed">$0</div>
+              <div class="kpi-sub" id="kpi-gpu-fixed-sub">730 hrs + overhead</div>
+            </div>
+            <div class="kpi-card highlight-emerald">
+              <div class="kpi-label">Effective Self-Host $/1M Out</div>
+              <div class="kpi-value" id="kpi-gpu-eff-tok">$0</div>
+              <div class="kpi-sub" id="kpi-gpu-eff-sub">vs API output rate</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Utilization Needed</div>
+              <div class="kpi-value" id="kpi-gpu-req-util">0%</div>
+              <div class="kpi-sub" id="kpi-gpu-capacity-sub">of cluster max throughput</div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Break-Even Crossover Graph -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">API vs Self-Hosted GPU Cost Crossover Curve</h2>
+                <p class="card-subtitle">Exact monthly spend intersection as daily request volume scales</p>
+              </div>
+              <span class="badge badge-slate" id="gpu-chart-meta">730 hrs/mo continuous</span>
+            </div>
+            <div class="svg-chart-wrap" id="gpu-svg-container"></div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:#4f46e5;"></span>Pay-per-Token API Spend</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#059669;"></span>Dedicated Self-Hosted GPU Fixed Cost</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>Your Current Workload</span>
+            </div>
+          </div>
+
+          <!-- Live GPU Cloud Provider Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Live-Verified GPU Cloud Hourly Rates (<span id="gpu-provider-tier-name">H100 80GB</span>)</h2>
+                <p class="card-subtitle">Click any provider row to apply its live hourly rate to the break-even model</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Provider</th>
+                    <th>Tier / Instance</th>
+                    <th class="num">Hourly Rate</th>
+                    <th class="num">Monthly (730h)</th>
+                    <th>Verification</th>
+                    <th class="num">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="gpu-providers-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Partner Cards -->
+          <div id="gpu-partner-grid" class="partner-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: AI VOICE / TTS & AGENT WORKFLOW ==================== -->
+    <section id="panel-tts" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-tts">
+      <div class="studio-grid">
+        <aside class="card controls-card" aria-label="Voice & TTS Parameters">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Voice &amp; Agent Workload</h2>
+              <p class="card-subtitle">Compare ElevenLabs, OpenAI &amp; open-weight GPU TTS</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="tts-chars">Monthly Characters Synthesized</label>
+              <span class="field-value-pill" id="tts-hours-label">46.3 audio hrs</span>
+            </div>
+            <input type="number" id="tts-chars" class="input-text num" min="0" max="1000000000" step="50000" value="2500000" />
+            <input type="range" id="tts-chars-range" class="input-range" min="100000" max="25000000" step="100000" value="2500000" aria-label="Monthly Characters Slider" />
+            <div class="preset-row">
+              <button type="button" class="preset-chip" data-tts-preset="pod">Podcast (500K)</button>
+              <button type="button" class="preset-chip" data-tts-preset="saas">SaaS App (2.5M)</button>
+              <button type="button" class="preset-chip" data-tts-preset="callcenter">Call Center (20M)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label">Self-Hosted Open-Weight GPU Mode</label>
+            </div>
+            <div class="segmented" role="group" aria-label="Self-hosted TTS mode">
+              <button type="button" class="segmented-btn active" id="tts-mode-batch" data-tts-mode="batch">On-Demand Batch</button>
+              <button type="button" class="segmented-btn" id="tts-mode-dedicated" data-tts-mode="dedicated">24/7 Always-On</button>
+            </div>
+            <div class="field-hint">24/7 Dedicated holds an RTX 4090 warm for &lt;100ms real-time voice agents.</div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="tts-gpu-rate">RTX 4090 Hourly Rate ($/hr)</label>
+              <span class="field-value-pill">Novita $0.33 / RunPod $0.89</span>
+            </div>
+            <input type="number" id="tts-gpu-rate" class="input-text num" min="0.10" max="10" step="0.01" value="0.33" />
+          </div>
+
+          <div class="field-group" style="padding-top:10px;border-top:1px solid var(--border-subtle);">
+            <label class="checkbox-row">
+              <input type="checkbox" id="tts-include-agent" checked />
+              Include Full Voice Agent Stack (STT + LLM + TTS)
+            </label>
+          </div>
+
+          <div id="tts-agent-controls">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="tts-voice-select">Agent Voice Engine</label>
+              </div>
+              <select id="tts-voice-select" class="input-select"></select>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="tts-llm-select">Agent LLM Brain (Live OpenRouter)</label>
+              </div>
+              <select id="tts-llm-select" class="input-select"></select>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="tts-turns-min">LLM Turns per Audio Minute</label>
+                <span class="field-value-pill" id="tts-turns-label">4 turns/min</span>
+              </div>
+              <input type="range" id="tts-turns-min" class="input-range" min="1" max="12" step="1" value="4" />
+            </div>
+          </div>
+        </aside>
+
+        <div>
+          <!-- OpenAI Jan 2027 Sunset Notice -->
+          <div class="verdict-banner capacity-warn">
+            <div>
+              <h3 class="verdict-title">2027 Migration Alert: OpenAI Legacy TTS Sunset Scheduled Jan 6, 2027</h3>
+              <p class="verdict-desc">
+                OpenAI scheduled shutdown of legacy <code>tts-1</code>, <code>tts-1-hd</code>, and <code>gpt-4o-mini-tts</code> on Jan 6, 2027. Compare live ElevenLabs v4 Turbo ($0.04/1K chars), OpenAI Realtime replacement (~$0.025/1K equiv.), and open-weight Kokoro-82M / Fish Speech below.
+              </p>
+            </div>
+            <span class="badge badge-amber">Verified Dec-2026</span>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="kpi-grid">
+            <div class="kpi-card highlight-indigo">
+              <div class="kpi-label">ElevenLabs v4 Turbo</div>
+              <div class="kpi-value" id="kpi-tts-el-turbo">$0</div>
+              <div class="kpi-sub">$0.04 / 1K chars · ~100ms</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">ElevenLabs v4 Studio</div>
+              <div class="kpi-value" id="kpi-tts-el-v4">$0</div>
+              <div class="kpi-sub">$0.08 / 1K chars · 90+ langs</div>
+            </div>
+            <div class="kpi-card highlight-emerald">
+              <div class="kpi-label">Self-Hosted Kokoro-82M</div>
+              <div class="kpi-value" id="kpi-tts-kokoro">$0</div>
+              <div class="kpi-sub" id="kpi-tts-kokoro-sub">RTX 4090 batch/dedicated</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Full Voice Agent / Min</div>
+              <div class="kpi-value" id="kpi-tts-agent-min">$0.000</div>
+              <div class="kpi-sub" id="kpi-tts-agent-sub">STT + LLM + TTS total</div>
+            </div>
+          </div>
+
+          <!-- Voice Agent Stack Card -->
+          <div class="card" id="tts-agent-stack-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">End-to-End Voice Agent Workflow Cost Breakdown</h2>
+                <p class="card-subtitle">Real-time STT (ElevenLabs Scribe v3 Live $0.22/hr) + Live LLM Brain + Selected TTS</p>
+              </div>
+              <span class="badge badge-emerald" id="tts-agent-total-badge">$0 / mo</span>
+            </div>
+            <div class="stack-bar" aria-label="Voice Agent Cost Share">
+              <div id="stack-seg-stt" class="stack-seg-stt" style="width:20%;"></div>
+              <div id="stack-seg-llm" class="stack-seg-llm" style="width:25%;"></div>
+              <div id="stack-seg-tts" class="stack-seg-tts" style="width:55%;"></div>
+            </div>
+            <div class="stack-metrics">
+              <div class="stack-metric-box">
+                <span>STT (Scribe v3 Live)</span>
+                <strong id="stack-val-stt">$0</strong>
+              </div>
+              <div class="stack-metric-box">
+                <span id="stack-lbl-llm">LLM Brain</span>
+                <strong id="stack-val-llm">$0</strong>
+              </div>
+              <div class="stack-metric-box">
+                <span id="stack-lbl-tts">TTS Voice</span>
+                <strong id="stack-val-tts">$0</strong>
+              </div>
+              <div class="stack-metric-box">
+                <span>Blended Cost / Min</span>
+                <strong id="stack-val-min">$0.000</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- TTS Bar Chart & Comparison Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Monthly TTS Provider Comparison</h2>
+                <p class="card-subtitle">Sorted lowest monthly spend first · Includes OpenAI Jan-2027 deprecation markers</p>
+              </div>
+            </div>
+            <div id="tts-bar-chart" class="bar-chart-list" style="margin-bottom:20px;"></div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Voice Engine</th>
+                    <th>Mode / Status</th>
+                    <th>Latency</th>
+                    <th class="num">Eff. $/1K Chars</th>
+                    <th class="num">$/Audio Hr</th>
+                    <th class="num">Monthly Total</th>
+                  </tr>
+                </thead>
+                <tbody id="tts-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Partner Cards -->
+          <div id="tts-partner-grid" class="partner-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Methodology, Live Sources & Full FTC Disclosure -->
+  <footer class="methodology-section" id="ftc-disclosure">
+    <div class="container">
+      <h2 class="card-title" style="font-size:18px;">Live Pricing Methodology, Verification Sources &amp; FTC Disclosure</h2>
+      <p class="card-subtitle">
+        Every calculation runs 100% locally in your browser with zero tracking cookies, zero login wall, and open auditable formulas.
+      </p>
+
+      <div class="method-grid">
+        <div class="method-box">
+          <h3>Live Data Sources (<span id="footer-sync-date">2026-12-26</span>)</h3>
+          <ul id="footer-source-links">
+            <li><a href="https://openrouter.ai/api/v1/models" target="_blank" rel="noopener noreferrer">OpenRouter Public Models API (Live JSON)</a></li>
+            <li><a href="https://api.novita.ai/v3/openai/models" target="_blank" rel="noopener noreferrer">Novita AI Serverless Models API (Live JSON)</a></li>
+            <li><a href="https://www.runpod.io/pricing" target="_blank" rel="noopener noreferrer">RunPod Per-Second GPU Pricing</a></li>
+            <li><a href="https://www.digitalocean.com/pricing/gpu-droplets" target="_blank" rel="noopener noreferrer">DigitalOcean GPU Droplets Pricing</a></li>
+            <li><a href="https://elevenlabs.io/pricing/api" target="_blank" rel="noopener noreferrer">ElevenLabs ElevenAPI Pricing</a></li>
+            <li><a href="https://openai.com/api/pricing/" target="_blank" rel="noopener noreferrer">OpenAI API Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="method-box">
+          <h3>Core Formulas</h3>
+          <ul>
+            <li><strong>LLM Monthly Bill:</strong> <code>30d × DailyReq × [((1 − Cache%) × In + Cache% × CacheRate) + Out]</code></li>
+            <li><strong>GPU Break-Even Requests:</strong> <code>(GPUs × Hourly × 730h + Overhead) ÷ API Cost/Req</code></li>
+            <li><strong>Self-Hosted TTS Batch:</strong> <code>max(0.5h, Chars ÷ (Chars/s × 3600) × 1.25 cold-start) × RTX4090$/h + Storage</code></li>
+          </ul>
+        </div>
+
+        <div class="method-box">
+          <h3>Verified Cash B2B Affiliate Policy</h3>
+          <p>
+            We only integrate open, cash-paying recurring B2B developer programs (Novita AI 10% cash, ElevenLabs 22% recurring cash, DigitalOcean 10% recurring cash, Cloudways Hybrid). Credit-only or referral-gated programs (such as RunPod's 25-referral gate) remain neutral direct benchmarks.
+          </p>
+        </div>
+      </div>
+
+      <div class="ftc-footer-box" id="ftc-full-text">
+        Transparency &amp; FTC Affiliate Disclosure: This calculator is independently maintained and funded by verified B2B software &amp; cloud infrastructure affiliate partnerships. We never accept payment to alter pricing formulas or rankings.
+      </div>
+      <div style="margin-top:16px;font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../">Free Tools Hub</a>
+        <a href="../../">OutboundArmor SEG Checker</a>
+        <a href="../polymarket-kalshi-arbitrage/">Polymarket vs Kalshi Calculator</a>
+        <a href="../geo-aeo-llms-auditor/">GEO / AEO Auditor</a>
+        <a href="../dev-tools-hub/">Local Dev Tools Hub</a>
+        <a href="https://apify.com/recallradar-hq?utm_source=github_pages&amp;utm_medium=llm_calc&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer">Apify MCP Storefront</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./calculator.js"></script>
+</body>
+</html>

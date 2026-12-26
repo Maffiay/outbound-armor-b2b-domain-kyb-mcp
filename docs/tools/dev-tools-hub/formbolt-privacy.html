@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormBolt Local Autofill — Privacy Policy</title>
+  <meta name="description" content="Official privacy policy for FormBolt Local Autofill (Microsoft Edge &amp; Mozilla Firefox MV3 Browser Extension). 100% offline processing, zero data collection, minimal 3-permission footprint." />
+  <link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/dev-tools-hub/formbolt-privacy.html" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --border: #253047;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 28px;
+    }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+    h2 { margin: 24px 0 8px; font-size: 18px; color: #f8fafc; }
+    p, li { font-size: 14.5px; color: #cbd5e1; }
+    ul, ol { padding-left: 20px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #0a0e16; border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px;
+      font-size: 13px; color: #7dd3fc;
+    }
+    .nav-back { margin-bottom: 16px; font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-back">
+      <a href="./">&larr; Back to Dev Tools Hub</a> &middot; <a href="../">All Free Tools</a>
+    </div>
+    <article class="card">
+      <div class="badge">Zero Data Collection &bull; 100% Local Processing</div>
+      <h1>FormBolt Local Autofill &mdash; Privacy Policy</h1>
+      <div class="meta">
+        <strong>Effective Date:</strong> December 26, 2026 &middot;
+        <strong>Product:</strong> FormBolt Local Autofill (Microsoft Edge &amp; Mozilla Firefox MV3 Browser Extension)
+      </div>
+
+      <h2>1. Zero Data Collection &amp; 100% Local Processing</h2>
+      <p>FormBolt Local Autofill operates <strong>100% locally inside your browser</strong>.</p>
+      <ul>
+        <li>We do <strong>NOT</strong> collect, transmit, sell, or store any personal data, browsing history, form inputs, profiles, rules, CSV files, or passphrases on any external server.</li>
+        <li>FormBolt contains <strong>zero analytics, zero telemetry, zero crash-reporting SDKs, zero third-party scripts, and zero remote API calls</strong>.</li>
+        <li>All autofill rules, profiles, CSV batch datasets, and preferences are saved strictly in your browser's local extension storage (<code>storage.local</code>).</li>
+      </ul>
+
+      <h2>2. Minimal Permissions Explained</h2>
+      <p>FormBolt requests only three Manifest V3 permissions:</p>
+      <ol>
+        <li><code>storage</code>: Saves your local autofill profiles, rules, and optional offline Pro license token on your own device.</li>
+        <li><code>activeTab</code>: Grants temporary access to the currently active tab <em>only</em> when you explicitly click <strong>Fill Active Form</strong>, <strong>Capture Fields</strong>, or press your configured keyboard shortcut (<code>Alt+Shift+F</code> / <code>Alt+Shift+N</code>). FormBolt never requests <code>&lt;all_urls&gt;</code> and never inspects pages in the background.</li>
+        <li><code>scripting</code>: Injects the local, self-contained autofill script (<code>content-runner.js</code>) into the active tab solely on your explicit trigger to populate matched form controls.</li>
+      </ol>
+
+      <h2>3. Optional Offline Pro License &amp; Encrypted Vault</h2>
+      <ul>
+        <li>Optional Pro license keys (<code>FBPRO-1...</code>) are verified <strong>100% offline</strong> using standard Web Crypto ECDSA P-256 (<code>ES256</code>) public-key cryptography embedded in the extension. No license server is contacted.</li>
+        <li>Optional Encrypted Profile Vault exports use client-side <strong>PBKDF2-SHA256 (210,000 iterations) + AES-256-GCM</strong> encryption inside your browser. Your passphrase never leaves your device and cannot be recovered by the developer.</li>
+      </ul>
+
+      <h2>4. Imported Rules Security</h2>
+      <p>
+        When migrating rules from CSV or JSON files, FormBolt automatically skips executable JavaScript rules and blocks unsafe regular expressions via its built-in ReDoS guard.
+      </p>
+
+      <h2>5. Contact &amp; Deletion</h2>
+      <p>
+        Uninstalling the extension or clearing extension storage removes all locally stored profiles and rules immediately.
+        For support questions, contact the publisher support channel listed on the Microsoft Edge Add-ons or Mozilla Firefox Add-ons store listing.
+      </p>
+    </article>
+  </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "supplyguard_mesh",
+      "front_man": "supplyguard_coordinator",
+      "aliases": [
+        "supplyguard_mesh",
+        "supplyguard_coordinator"
+      ],
+      "url": "supplyguard_mesh"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Polymarket vs. Kalshi Arbitrage &amp; Fee Calculator (0.07·P·(1−P)) | MCP &amp; API</title>
+  <meta name="description" content="Free browser-based Polymarket vs. Kalshi cross-venue arbitrage &amp; fee calculator. Compute gross spread_bps, Kalshi's exact 0.07*P*(1-P) quadratic fee curve, best_executable_pair_cost, net_edge_after_fees_est, breakeven price, and ROI — plus live Apify Standby REST API &amp; MCP Server." />
+  <meta name="keywords" content="polymarket kalshi arbitrage calculator, kalshi fee calculator, prediction market spread calculator, polymarket api mcp, kalshi trade api v2, prediction market arbitrage, cross venue implied probability" />
+  <link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/polymarket-kalshi-arbitrage/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Polymarket vs. Kalshi Arbitrage &amp; Fee Curve Calculator — Free Quant Terminal" />
+  <meta property="og:description" content="Calculate cross-venue Polymarket vs. Kalshi spreads, exact Kalshi 0.07*P*(1-P) taker fees, executable pair cost, breakeven, and ROI instantly in your browser. Zero login." />
+  <meta property="og:url" content="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/polymarket-kalshi-arbitrage/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Polymarket vs. Kalshi Arbitrage &amp; Fee Calculator (Zero Login)" />
+  <meta name="twitter:description" content="Exact Kalshi 0.07*P*(1-P) quadratic fee curve, cross-venue YES/NO pair cost, breakeven price, and verified 2026-12-26 live spread snapshots." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='800' font-size='14' fill='%2304101c'%3EPK%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Polymarket vs. Kalshi Arbitrage & Fee Curve Calculator",
+    "url": "https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/polymarket-kalshi-arbitrage/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser (Any OS)",
+    "softwareVersion": "1.0.1",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "RecallRadar HQ",
+      "url": "https://apify.com/recallradar-hq"
+    },
+    "description": "Free interactive Polymarket vs. Kalshi cross-venue implied-probability spread and fee calculator modeling Kalshi's 0.07*P*(1-P) fee curve, Polymarket friction bps, best_executable_pair_cost, net_edge_after_fees_est, breakeven thresholds, and ROI. Companion to the live Apify Standby REST API & MCP Server."
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">PK</div>
+        <div>
+          <div class="brand-title">Polymarket &times; Kalshi Quant Terminal</div>
+          <span class="brand-sub">Free Cross-Venue Arbitrage, Fee Curve &amp; Breakeven Calculator &bull; Apify Standby API &amp; MCP</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <span class="live-pill"><span class="live-dot"></span>Live Quant Calc &bull; Zero-Auth Public APIs</span>
+        <a class="btn" href="../">&larr; Tools Hub</a>
+        <a class="btn" href="./polymarket-kalshi-arbitrage-alert.json" download>n8n Alert JSON</a>
+        <a class="btn btn-primary" href="https://apify.com/recallradar-hq?utm_source=github_pages&amp;utm_medium=arb_calc&amp;utm_campaign=header_cta" target="_blank" rel="noopener noreferrer">Apify MCP Storefront &rarr;</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">100% Free &bull; Zero Login &bull; Exact Kalshi 0.07 &times; P &times; (1 &minus; P) Fee Curve</div>
+        <h1>Polymarket vs. Kalshi Arbitrage &amp; Net-Edge Calculator</h1>
+        <p>
+          Model exact cross-venue <strong>spread_bps</strong>, Kalshi's dynamic quadratic fee curve, Polymarket friction allowance,
+          <strong>best_executable_pair_cost</strong>, <strong>net_edge_after_fees_est</strong>, breakeven leg prices, and capital ROI before executing or automating alerts.
+        </p>
+      </div>
+      <div class="hero-badges">
+        <span class="meta-chip">Snapshot: <strong>2026-12-26</strong></span>
+        <span class="meta-chip">Live API: <strong>$2.00 / 1k records</strong></span>
+        <span class="meta-chip">Hosted MCP: <strong>$0.01 / query</strong></span>
+      </div>
+    </section>
+
+    <main class="workbench-grid" aria-label="Interactive Arbitrage Calculator">
+      <!-- Left: Inputs -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Quote &amp; Fee Parameters</h2>
+          <span class="card-tag">1:1 Actor Parity</span>
+        </div>
+
+        <div id="presetStrip" class="preset-strip" aria-label="Verified 2026-12-26 Snapshot Presets"></div>
+
+        <div class="venue-box">
+          <div class="venue-head">
+            <span class="venue-label"><span class="venue-dot pm"></span>Polymarket (Gamma / CLOB)</span>
+            <label class="toggle-inline" for="syncNoToggle">
+              <input id="syncNoToggle" type="checkbox" />
+              <span>Sync NO = 1 &minus; YES</span>
+            </label>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pmYesInput">YES Price ($) <span id="pmYesPct" class="pct-hint">6.35%</span></label>
+              <input id="pmYesInput" class="input-control" type="number" min="0.001" max="0.999" step="0.0005" value="0.0635" />
+            </div>
+            <div class="field">
+              <label for="pmNoInput">NO Ask ($) <span id="pmNoPct" class="pct-hint">93.65%</span></label>
+              <input id="pmNoInput" class="input-control" type="number" min="0.001" max="0.999" step="0.0005" value="0.9365" />
+            </div>
+          </div>
+        </div>
+
+        <div class="venue-box">
+          <div class="venue-head">
+            <span class="venue-label"><span class="venue-dot kalshi"></span>Kalshi (Trade API v2)</span>
+            <span class="card-tag">Quadratic Fee Venue</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="kalshiYesInput">YES Price ($) <span id="kalshiYesPct" class="pct-hint">8.45%</span></label>
+              <input id="kalshiYesInput" class="input-control" type="number" min="0.001" max="0.999" step="0.0005" value="0.0845" />
+            </div>
+            <div class="field">
+              <label for="kalshiNoInput">NO Ask ($) <span id="kalshiNoPct" class="pct-hint">91.65%</span></label>
+              <input id="kalshiNoInput" class="input-control" type="number" min="0.001" max="0.999" step="0.0005" value="0.9165" />
+            </div>
+          </div>
+        </div>
+
+        <div class="venue-box" style="margin-bottom: 0;">
+          <div class="venue-head">
+            <span class="venue-label">Position Size &amp; Venue Fee Tiers</span>
+          </div>
+          <div class="field-row" style="margin-bottom: 8px;">
+            <div class="field">
+              <label for="positionSizeInput">Capital Deployed ($ USD)</label>
+              <input id="positionSizeInput" class="input-control" type="number" min="0" max="10000000" step="50" value="1000" />
+            </div>
+            <div class="field">
+              <label for="pmFeeBpsInput">Polymarket Friction (bps)</label>
+              <input id="pmFeeBpsInput" class="input-control" type="number" min="0" max="500" step="5" value="20" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="kalshiTierSelect">Kalshi Fee Schedule Tier</label>
+            <select id="kalshiTierSelect" class="select-control">
+              <option value="taker_standard" selected>Taker Standard · 0.07·P·(1−P) [Default]</option>
+              <option value="maker_resting">Resting Maker · 0.0175·P·(1−P)</option>
+              <option value="maker_zero">Zero-Fee / Rebate Maker · 0 bps</option>
+            </select>
+          </div>
+          <div class="size-chips" aria-label="Quick Capital Presets">
+            <button type="button" class="size-chip" data-size="250">$250</button>
+            <button type="button" class="size-chip" data-size="1000">$1,000</button>
+            <button type="button" class="size-chip" data-size="5000">$5,000</button>
+            <button type="button" class="size-chip" data-size="25000">$25,000</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Live Readout -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Cross-Venue Edge &amp; Execution Breakdown</h2>
+          <span id="statusToast" class="status-toast" aria-live="polite"></span>
+        </div>
+
+        <div id="verdictBar" class="verdict-bar positive">
+          <span id="verdictSignal" class="verdict-signal">POSITIVE_NET_EDGE_RESEARCH</span>
+          <span id="verdictDir" class="verdict-dir">LEG: BUY POLYMARKET YES + KALSHI NO</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Gross Spread (bps)</div>
+            <div id="kpiSpread" class="kpi-val">210 bps</div>
+            <div id="kpiSpreadSub" class="kpi-sub">2.10 pp raw YES diff</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net Edge After Fees</div>
+            <div id="kpiNetEdge" class="kpi-val pos">+135 bps</div>
+            <div id="kpiNetEdgeSub" class="kpi-sub">net_edge_after_fees_est: 0.0135</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Best Executable Pair Cost</div>
+            <div id="kpiPairCost" class="kpi-val cyan">$0.9800</div>
+            <div id="kpiPairCostSub" class="kpi-sub">Exec gross: +200 bps | net: +125 bps</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Estimated Total Fees</div>
+            <div id="kpiTotalFees" class="kpi-val warn">75 bps</div>
+            <div id="kpiTotalFeesSub" class="kpi-sub">Kalshi 55 bps + PM 20 bps</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Breakeven Pair Cost</div>
+            <div id="kpiBreakeven" class="kpi-val">$0.9925</div>
+            <div id="kpiBreakevenSub" class="kpi-sub">Max PM YES: $0.0760 (75 bps min)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Hypothetical Net ROI</div>
+            <div id="kpiRoi" class="kpi-val pos">+1.27%</div>
+            <div id="kpiRoiSub" class="kpi-sub">Hypoth. P&amp;L: +$12.66 on $1,000.00</div>
+          </div>
+        </div>
+
+        <div class="analytics-row">
+          <div class="mini-panel">
+            <div class="mini-panel-head">
+              <span>Kalshi Quadratic Fee Curve</span>
+              <code id="feeCurveNote">P=0.0845 -&gt; 55 bps</code>
+            </div>
+            <svg id="feeCurveSvg" class="fee-svg" viewBox="0 0 340 92" role="img" aria-label="Kalshi 0.07 * P * (1-P) quadratic fee curve"></svg>
+          </div>
+
+          <div class="mini-panel">
+            <div class="mini-panel-head">
+              <span>Capital &amp; Fee Allocation</span>
+              <code>$1.00 Settlement</code>
+            </div>
+            <div class="breakdown-list">
+              <div class="breakdown-row"><span class="bk-k">Est. Hedged Pairs</span><span id="bkContracts" class="bk-v">1,012.66 pairs</span></div>
+              <div class="breakdown-row"><span class="bk-k">Gross Pair Cost</span><span id="bkGrossCost" class="bk-v">$992.41</span></div>
+              <div class="breakdown-row"><span class="bk-k">Kalshi Fee Est.</span><span id="bkKalshiFee" class="bk-v">$5.57 (55 bps)</span></div>
+              <div class="breakdown-row"><span class="bk-k">Polymarket Friction</span><span id="bkPmFee" class="bk-v">$2.03 (20 bps)</span></div>
+              <div class="breakdown-row"><span class="bk-k">Settlement Payout</span><span id="bkPayout" class="bk-v">$1,012.66</span></div>
+              <div class="breakdown-row"><span class="bk-k">Hypothetical Net P&amp;L</span><span id="bkNetPnl" class="bk-v">+$12.66 (+1.27%)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Not Financial Advice &amp; Resolution-Risk Warning:</strong>
+          Informational public market data and mathematical probability comparison only. Cross-venue spreads do <strong>not</strong> guarantee executable profit;
+          Polymarket (UMA) and Kalshi use distinct settlement oracles, rule wording, expiration cutoffs, liquidity depth, and jurisdictional eligibility.
+          Always verify official contract rules on both venues before making any decision.
+        </div>
+      </section>
+    </main>
+
+    <!-- Verified Live Snapshot Table -->
+    <section class="card section-card" aria-label="Verified Live Snapshot Spreads">
+      <div class="snapshot-toolbar">
+        <div class="snapshot-meta">
+          <h2 class="card-title">Verified Live Cross-Venue Spreads</h2>
+          <span class="ts-badge">Snapshot: 2026-12-26 &bull; 08:31 UTC &bull; Run LJmJjur9S8afjB9rk (800 Markets)</span>
+        </div>
+        <div class="toolbar-btns">
+          <button id="loadTopBtn" type="button" class="btn btn-xs">Load Top Spread (210 bps)</button>
+          <button id="exportJsonBtn" type="button" class="btn btn-xs">Export JSON</button>
+          <button id="exportCsvBtn" type="button" class="btn btn-xs">Export CSV</button>
+          <a class="btn btn-xs btn-emerald" href="https://apify.com/recallradar-hq?utm_source=github_pages&amp;utm_medium=snapshot_table&amp;utm_campaign=live_scan" target="_blank" rel="noopener noreferrer">Scan Live 24/7 on Apify &rarr;</a>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Matched Contract &amp; Outcome</th>
+              <th>PM YES</th>
+              <th>Kalshi YES</th>
+              <th>Gross Spread</th>
+              <th>Est. Fees</th>
+              <th>Net Edge</th>
+              <th>Best Pair Cost</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="snapshotBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Conversion Funnel: MCP + Standby REST + Apify Store -->
+    <section class="funnel-grid" aria-label="Automate Live Scanning via Apify MCP &amp; Standby REST">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Automate Live Cross-Venue Scans in Claude, Cursor, n8n or cURL</h2>
+          <span class="card-tag">Streamable HTTP MCP 2025-03-26</span>
+        </div>
+        <div class="code-tabs">
+          <button type="button" class="tab-btn active" data-tab="mcp">Claude / Cursor MCP</button>
+          <button type="button" class="tab-btn" data-tab="rest">Standby REST API</button>
+          <button type="button" class="tab-btn" data-tab="inspector">MCP Inspector</button>
+          <button type="button" class="tab-btn" data-tab="n8n">n8n Alert Flow</button>
+          <button id="copySnippetBtn" type="button" class="btn btn-xs" style="margin-left:auto;">Copy Snippet</button>
+        </div>
+        <pre id="snippetBox" class="code-block"></pre>
+      </div>
+
+      <div class="card pro-card">
+        <div>
+          <span class="eyebrow">Hosted Live Production API &bull; Actor ID i0INwrMEAdBHKqwu9</span>
+          <h2 class="card-title" style="margin-top:8px;font-size:16px;">Polymarket &amp; Kalshi Prediction Markets &amp; Arbitrage API | MCP</h2>
+          <div class="pro-price">$2.00 <small>/ 1,000 records &bull; $0.01 / MCP query ($5/mo Apify free tier)</small></div>
+          <ul class="pro-list">
+            <li><strong>800+ open contracts scanned live</strong> across Polymarket Gamma API &amp; Kalshi Trade API v2 (100% official zero-auth APIs, 0 proxies).</li>
+            <li><strong>Deterministic cross-venue matching</strong> with date-horizon, strike, direction &amp; candidate guards (no hallucinating LLMs).</li>
+            <li><strong>3 MCP Tools out of the box</strong>: <code>search_prediction_markets</code>, <code>find_polymarket_kalshi_spreads</code>, <code>get_market_snapshot</code>.</li>
+            <li><strong>Free n8n Cloud Slack/Discord Alert Workflow</strong> included (official built-in nodes only, zero secrets).</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="https://apify.com/recallradar-hq?utm_source=github_pages&amp;utm_medium=pro_card&amp;utm_campaign=apify_store" target="_blank" rel="noopener noreferrer">Open RecallRadar HQ on Apify &rarr;</a>
+            <a class="btn" href="./polymarket-kalshi-arbitrage-alert.json" download>Download Free n8n Alert JSON</a>
+          </div>
+          <div class="badge-row">
+            <a class="dir-badge" href="../">All Free Tools Hub</a>
+            <a class="dir-badge" href="https://github.com/Maffiay/outbound-armor-b2b-domain-kyb-mcp" target="_blank" rel="noopener noreferrer">GitHub MCP Suite</a>
+            <a class="dir-badge" href="https://glama.ai/mcp/connectors/io.github.Maffiay/outbound-armor-b2b-domain-kyb-mcp" target="_blank" rel="noopener noreferrer">Glama MCP Directory</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-grid" aria-label="Technical FAQ">
+      <article class="faq-item">
+        <h3>Why does Kalshi's fee peak at P = 0.50?</h3>
+        <p>Kalshi's published taker schedule scales quadratically as <code>ceil(0.07 &times; P &times; (1 &minus; P) &times; 10,000) / 10,000</code> per $1 contract, peaking at <strong>175 bps</strong> at 50&cent; and dropping to just <strong>31–55 bps</strong> on 5&cent;–9&cent; tail contracts.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Gross spread vs. Best Executable Pair Cost</h3>
+        <p>Mid-price YES differences can overstate edge on wide order books. Always check <code>min(PM_YES_ASK + KALSHI_NO_ASK, KALSHI_YES_ASK + PM_NO_ASK)</code> against <code>$1.00 &minus; total_fees</code> before assuming positive net edge.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Why do cross-venue spreads persist?</h3>
+        <p>Oracle and contract-wording divergence (e.g., Polymarket UMA dispute mechanics vs. Kalshi CFTC-regulated settlement criteria), capital lockup duration, and thin top-of-book depth all carry real basis risk.</p>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-disclaimer">
+        <strong>Legal Disclaimer:</strong> Informational public market data and mathematical probability comparison only. Not financial, investment, legal, or trading advice. Cross-venue spreads do not guarantee executable profit; fees, liquidity, slippage, and differing contract resolution rules apply. Snapshot timestamped <code>2026-12-26T08:31:43.917Z</code>.
+      </div>
+      <div class="footer-links">
+        <a href="../">Free Tools Hub</a>
+        <a href="../../">OutboundArmor</a>
+        <a href="https://apify.com/recallradar-hq" target="_blank" rel="noopener noreferrer">Apify Storefront</a>
+        <a href="./polymarket-kalshi-arbitrage-alert.json" download>n8n JSON</a>
+        <a href="https://github.com/Maffiay/outbound-armor-b2b-domain-kyb-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InlineTrace, FormBolt &amp; ContextPack — Zero-Subscription Offline Developer Tools</title>
+  <meta name="description" content="100% local, zero-telemetry developer tools with unlimited free cores and optional one-time offline ECDSA P-256 Pro keys: InlineTrace (VS Code/Cursor live inline values), FormBolt (Edge/Firefox MV3 unlimited autofill), and ContextPack (Obsidian secret-redacting AI bundler)." />
+  <meta name="keywords" content="InlineTrace VS Code extension, live inline console log values, FormBolt local autofill, offline MV3 autofill extension, ContextPack Obsidian plugin, zero subscription developer tools, offline ES256 license" />
+  <link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/dev-tools-hub/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="InlineTrace, FormBolt &amp; ContextPack — Zero-Subscription Local Dev Tools" />
+  <meta property="og:description" content="Ad-free, zero-telemetry tools for VS Code/Cursor, Edge/Firefox, and Obsidian. Free cores + optional one-time lifetime offline ES256 Pro keys." />
+  <meta property="og:url" content="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/dev-tools-hub/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="InlineTrace, FormBolt &amp; ContextPack — Zero-Subscription Local Dev Tools" />
+  <meta name="twitter:description" content="Ditch $5–$15/mo dev extension subscriptions. 100% local execution, zero telemetry, offline ECDSA P-256 Pro unlock." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Zero-Subscription Offline Developer Tools Suite",
+    "url": "https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/dev-tools-hub/",
+    "itemListElement": [
+      {
+        "@type": "SoftwareApplication",
+        "position": 1,
+        "name": "InlineTrace — Live Inline Values & Clean Debug Logs",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux (VS Code, Cursor, Windsurf, Antigravity)",
+        "offers": [
+          { "@type": "Offer", "name": "Free Core", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Solo Lifetime Pro", "price": "15", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Team 5-Seat Lifetime Pro", "price": "29", "priceCurrency": "USD" }
+        ],
+        "description": "Zero-subscription live inline console.log values for Node.js, TypeScript, Vitest & Next.js server runtimes + ad-free smart debug log tools."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 2,
+        "name": "FormBolt Local Autofill",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Microsoft Edge, Mozilla Firefox (Manifest V3)",
+        "offers": [
+          { "@type": "Offer", "name": "Unlimited Free Core", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Lifetime Offline Pro", "price": "12", "priceCurrency": "USD" }
+        ],
+        "description": "Unlimited 100% offline rule-based form autofiller with CSV import, 3 minimal permissions, and optional Pro CSV batch runner & AES-256-GCM encrypted vault."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 3,
+        "name": "ContextPack for Obsidian",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Obsidian Desktop & Mobile, Node.js CLI",
+        "offers": [
+          { "@type": "Offer", "name": "MIT Free Plugin", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pro Batch CLI Bundle", "price": "9", "priceCurrency": "USD" }
+        ],
+        "description": "100% local secret-redacting Obsidian AI context bundler traversing wikilinks (0–2 hops) into XML, Markdown, or Cursor .mdc rules."
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #162033;
+      --border: #243047;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --purple: #a78bfa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(880px 420px at 14% -8%, rgba(56, 189, 248, 0.13), transparent 60%),
+        radial-gradient(840px 400px at 88% -8%, rgba(167, 139, 250, 0.1), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 72px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+      display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #fff;
+    }
+    .brand h1 { margin: 0; font-size: 17px; }
+    .brand span { display: block; font-size: 12px; color: var(--muted); }
+    .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 8px 14px; border-radius: 9px; font-weight: 600; font-size: 13px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      cursor: pointer; transition: 0.15s ease; text-decoration: none !important;
+    }
+    .btn:hover { border-color: var(--accent); background: #1e293b; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      border-color: #38bdf8; color: #fff;
+    }
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .hero { padding: 30px 0 18px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11.8px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      color: #6ee7b7; background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.34); padding: 4px 11px; border-radius: 999px;
+    }
+    .hero h2 {
+      margin: 14px 0 10px; font-size: clamp(27px, 4vw, 40px);
+      line-height: 1.14; letter-spacing: -0.025em;
+    }
+    .hero p { margin: 0; max-width: 820px; color: var(--muted); font-size: 15.5px; }
+    .anchor-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+    .product-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; margin-top: 24px;
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 24px; align-items: start;
+    }
+    @media (max-width: 900px) { .product-card { grid-template-columns: 1fr; } }
+    .tag-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tag {
+      font-size: 11px; font-weight: 700; font-family: var(--mono);
+      padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface-2); color: #cbd5e1;
+    }
+    .tag.green { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+    .tag.cyan { border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; background: rgba(56, 189, 248, 0.12); }
+    .tag.purple { border-color: rgba(167, 139, 250, 0.45); color: #c4b5fd; background: rgba(167, 139, 250, 0.12); }
+    .tag.amber { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; background: rgba(245, 158, 11, 0.12); }
+
+    .product-card h3 { margin: 0 0 8px; font-size: 23px; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 14px; font-size: 14.5px; color: var(--muted); }
+    .split-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 600px) { .split-lists { grid-template-columns: 1fr; } }
+    .sub-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 14px;
+    }
+    .sub-box h4 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #e2e8f0; }
+    .sub-box ul { margin: 0; padding-left: 17px; font-size: 12.8px; color: #cbd5e1; }
+    .sub-box li { margin-bottom: 5px; }
+
+    .scope-note {
+      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.34);
+      border-radius: 10px; padding: 10px 12px; font-size: 12.4px; color: #fde68a; margin-bottom: 14px;
+    }
+    .price-strip {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;
+    }
+    .price-chip {
+      background: #0c1220; border: 1px solid #334668; border-radius: 9px; padding: 8px 12px;
+      font-size: 12.6px;
+    }
+    .price-chip strong { color: #38bdf8; font-size: 15px; font-family: var(--mono); }
+    .cta-row { display: flex; gap: 9px; flex-wrap: wrap; }
+
+    .preview-col { display: flex; flex-direction: column; gap: 12px; }
+    .shot-frame {
+      background: #070b12; border: 1px solid #2b3a55; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+    }
+    .shot-frame img { display: block; width: 100%; height: auto; }
+    .shot-cap {
+      padding: 9px 12px; font-size: 12px; color: var(--muted);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+
+    .calc-panel {
+      margin-top: 28px; background: var(--surface); border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 16px; padding: 22px;
+    }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; margin-top: 14px; }
+    @media (max-width: 820px) { .calc-grid { grid-template-columns: 1fr; } }
+    .check-stack { display: flex; flex-direction: column; gap: 10px; }
+    .tool-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 13.5px; cursor: pointer;
+    }
+    .tool-toggle input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .kpi-pair { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 560px) { .kpi-pair { grid-template-columns: 1fr; } }
+    .kpi {
+      background: #0c1220; border: 1px solid var(--border); border-radius: 11px; padding: 14px;
+    }
+    .kpi .k { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .v { font-size: 24px; font-weight: 800; font-family: var(--mono); margin-top: 4px; }
+    .kpi.save .v { color: #34d399; }
+    .kpi.saas .v { color: #fda4af; }
+    .kpi.one .v { color: #7dd3fc; }
+
+    .es256-box {
+      margin-top: 24px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .es256-box h3 { margin: 0 0 8px; font-size: 17px; }
+    .es256-box p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    footer {
+      margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark">LD</div>
+        <div>
+          <h1>Local-First Developer Tools Hub</h1>
+          <span>InlineTrace &bull; FormBolt Local Autofill &bull; ContextPack for Obsidian</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a class="btn" href="../">&larr; All Free Tools</a>
+        <a class="btn" href="../../">OutboundArmor</a>
+        <a class="btn" href="./formbolt-privacy.html">FormBolt Privacy Policy</a>
+        <a class="btn btn-primary" href="https://apify.com/recallradar-hq?utm_source=github_pages&amp;utm_medium=dev_tools_hub&amp;utm_campaign=header" target="_blank" rel="noopener noreferrer">Apify MCP Fleet &rarr;</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">100% Local &bull; Zero Telemetry &bull; Zero Subscriptions &bull; Offline ECDSA P-256 Pro Keys</div>
+      <h2>Developer Tools You Actually Own — Free Forever Core, Optional One-Time Pro</h2>
+      <p>
+        Tired of paywalled basic debugging, 10-fills/day browser autofill caps, or accidentally pasting API keys into cloud chatbots?
+        Every tool below runs <strong>100% locally with zero runtime dependencies</strong>, zero ad popups, and zero license servers.
+      </p>
+      <div class="anchor-bar">
+        <a class="btn" href="#inlinetrace">1. InlineTrace (VS Code / Cursor)</a>
+        <a class="btn" href="#formbolt">2. FormBolt (Edge / Firefox MV3)</a>
+        <a class="btn" href="#contextpack">3. ContextPack (Obsidian)</a>
+        <a class="btn btn-emerald" href="#savings-calc">3-Year Savings Calculator</a>
+      </div>
+    </section>
+
+    <!-- PRODUCT 1: INLINETRACE -->
+    <section id="inlinetrace" class="product-card" aria-labelledby="h-inlinetrace">
+      <div>
+        <div class="tag-row">
+          <span class="tag green">FREE CORE FOREVER</span>
+          <span class="tag cyan">VS Code &bull; Cursor &bull; Windsurf &bull; Open VSX</span>
+          <span class="tag purple">36.2 KB &bull; 0 Dependencies</span>
+        </div>
+        <h3 id="h-inlinetrace">InlineTrace — Live Inline Values &amp; Clean Debug Logs</h3>
+        <p class="lead">
+          See live <code>console.log</code>, <code>warn</code>, <code>error</code>, and uncaught exception values inline next to your code
+          on Node.js 18/20/22/24+, TypeScript, Vitest, Jest, and Next.js server runtimes — plus ad-free smart debug log shortcuts with zero popups.
+        </p>
+
+        <div class="split-lists">
+          <div class="sub-box">
+            <h4>Free Core ($0 Forever)</h4>
+            <ul>
+              <li>Live inline runtime values on loopback <code>127.0.0.1</code> with per-session auth token</li>
+              <li>Automatic secret &amp; Bearer token redaction before display</li>
+              <li><code>Ctrl+Alt+L</code> expression/scope-aware log insertion (safe below multi-line declarations)</li>
+              <li>1-shortcut comment, uncomment, or delete all <code>[InlineTrace]</code> logs — zero ads</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>One-Time Offline Pro</h4>
+            <ul>
+              <li><strong>Time-Travel Call History &amp; Object Diff</strong> (up to 100 calls/line)</li>
+              <li><strong>1-Click AI-Agent Trace Export</strong> (redacted Markdown/JSON for Cursor &amp; Claude)</li>
+              <li><strong>Workspace Debug-Log Explorer Tree</strong> (repo-wide audit without sidebar bloat)</li>
+              <li><strong>Git Pre-Commit Guard</strong> (1-click <code>.git/hooks/pre-commit</code> cleanup check)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="scope-note">
+          <strong>Honest V1 Scope:</strong> V1 natively supports local <strong>Node.js &amp; TypeScript server, CLI, SSR, Vitest, Jest, and Next.js server routes/Actions</strong>. Client-side browser DOM <code>console.log</code> capture inside Chrome/Firefox tabs is planned for Phase-2 via opt-in local CDP bridge.
+        </div>
+
+        <div class="price-strip">
+          <div class="price-chip">Solo Lifetime: <strong>$15</strong> (Ko-fi) / <strong>&yen;88</strong> (面包多)</div>
+          <div class="price-chip">Team 5-Seat Lifetime: <strong>$29</strong> / <strong>&yen;198</strong></div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" data-checkout="inlinetrace_kofi" href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer">Get Pro Key on Ko-fi ($15 / $29) &rarr;</a>
+          <a class="btn btn-emerald" data-checkout="inlinetrace_mbd" href="https://mbd.pub/" target="_blank" rel="noopener noreferrer">面包多买断 (&yen;88 / &yen;198)</a>
+          <a class="btn" data-checkout="inlinetrace_vscode" href="https://marketplace.visualstudio.com/vscode" target="_blank" rel="noopener noreferrer">VS Code Marketplace</a>
+          <a class="btn" data-checkout="inlinetrace_openvsx" href="https://open-vsx.org/" target="_blank" rel="noopener noreferrer">Open VSX</a>
+        </div>
+      </div>
+
+      <div class="preview-col">
+        <div class="shot-frame">
+          <img src="./assets/inlinetrace_editor_preview.png" alt="InlineTrace live inline runtime values and object diff preview in editor" loading="lazy" />
+          <div class="shot-cap">
+            <span>InlineTrace v1.0.0 &bull; Node 18/20/22/24+ &amp; TypeScript</span>
+            <code>ECDSA P-256 Offline Key</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT 2: FORMBOLT -->
+    <section id="formbolt" class="product-card" aria-labelledby="h-formbolt">
+      <div>
+        <div class="tag-row">
+          <span class="tag green">UNLIMITED FREE FILLS</span>
+          <span class="tag cyan">Edge MV3 &bull; Firefox AMO</span>
+          <span class="tag amber">Only 3 Permissions</span>
+        </div>
+        <h3 id="h-formbolt">FormBolt Local Autofill — Unlimited Offline MV3 Rule Filler</h3>
+        <p class="lead">
+          Zero daily fill caps, zero recurring subscriptions, zero <code>&lt;all_urls&gt;</code> spying. Match any React, Vue, Angular, or HTML form via
+          Exact, Contains, ReDoS-safe Regex, or CSS selectors — with compatible CSV/JSON rule import for instant zero-lock-in migration.
+        </p>
+
+        <div class="split-lists">
+          <div class="sub-box">
+            <h4>Unlimited Free Core ($0)</h4>
+            <ul>
+              <li>Unlimited profiles &amp; local autofill rules (zero daily limits)</li>
+              <li>Native DOM value setters + <code>input</code>/<code>change</code> events for React/Vue SPAs</li>
+              <li>1-click <strong>+ Capture Fields</strong> &amp; compatible CSV/JSON rule migration</li>
+              <li>Only <code>storage</code>, <code>activeTab</code>, <code>scripting</code> permissions — 100% local</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>One-Time Offline Pro</h4>
+            <ul>
+              <li><strong>CSV Multi-Row Batch Runner</strong> (step Rows 1..N with <code>Alt+Shift+N</code>)</li>
+              <li><strong>AES-256-GCM Encrypted Profile Vault</strong> (PBKDF2-SHA256 210k iterations)</li>
+              <li><strong>Dynamic Macros</strong>: <code>{{date:YYYY-MM-DD}}</code>, <code>{{uuid}}</code>, <code>{{seq}}</code>, <code>{{csv:col}}</code></li>
+              <li>Single offline ES256 key unlocks both Edge &amp; Firefox MV3 forever</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="price-strip">
+          <div class="price-chip">Lifetime Offline Pro: <strong>$12</strong> (Ko-fi) / <strong>&yen;68</strong> (面包多)</div>
+          <div class="price-chip"><a href="./formbolt-privacy.html">Verified Zero-Collection Privacy Policy &rarr;</a></div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" data-checkout="formbolt_kofi" href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer">FormBolt Pro on Ko-fi ($12) &rarr;</a>
+          <a class="btn btn-emerald" data-checkout="formbolt_mbd" href="https://mbd.pub/" target="_blank" rel="noopener noreferrer">面包多买断 (&yen;68)</a>
+          <a class="btn" data-checkout="formbolt_edge" href="https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home" target="_blank" rel="noopener noreferrer">Edge Add-ons</a>
+          <a class="btn" data-checkout="formbolt_firefox" href="https://addons.mozilla.org/" target="_blank" rel="noopener noreferrer">Firefox AMO</a>
+        </div>
+      </div>
+
+      <div class="preview-col">
+        <div class="shot-frame">
+          <img src="./assets/formbolt_store_promo.png" alt="FormBolt Local Autofill MV3 rule engine and batch runner preview" loading="lazy" />
+          <div class="shot-cap">
+            <span>FormBolt MV3 &bull; Zero Background Host Access</span>
+            <a href="./formbolt-privacy.html">Privacy Policy (HTTPS)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT 3: CONTEXTPACK -->
+    <section id="contextpack" class="product-card" aria-labelledby="h-contextpack">
+      <div>
+        <div class="tag-row">
+          <span class="tag green">MIT FREE PLUGIN</span>
+          <span class="tag cyan">Obsidian Desktop &amp; Mobile</span>
+          <span class="tag purple">Secret Redactor Built-In</span>
+        </div>
+        <h3 id="h-contextpack">ContextPack for Obsidian — Secret-Safe AI Context Bundler</h3>
+        <p class="lead">
+          Turn any Obsidian note plus its <code>[[wikilinks]]</code> and <code>![[embeds]]</code> (0–2 hops) into a deterministic, token-budgeted
+          XML, Markdown, or Cursor <code>.mdc</code> context pack — while automatically scrubbing accidental API keys and credentials locally.
+        </p>
+
+        <div class="split-lists">
+          <div class="sub-box">
+            <h4>Free Obsidian Plugin (MIT)</h4>
+            <ul>
+              <li>0–2 hop graph traversal with cycle protection &amp; frontmatter ignore flags</li>
+              <li>Local redactor scrubs <code>sk-*</code>, <code>ghp_*</code>, AWS, Bearer, JWT, DB URLs &amp; PEM keys</li>
+              <li>Live Dec-2026 LLM input token &amp; cost estimator (Flash &amp; Frontier)</li>
+              <li>Desktop &amp; Mobile compatible (<code>isDesktopOnly: false</code>), zero API keys needed</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>Pro Batch CLI Bundle</h4>
+            <ul>
+              <li>Standalone zero-dependency Node.js CLI (<code>contextpack-cli.mjs</code>)</li>
+              <li>Batch-export entire vault folders straight into <code>.cursor/rules/*.mdc</code> or XML</li>
+              <li>Machine-readable <code>--report-json</code> audit logs (tokens, drops, redactions)</li>
+              <li>Ready for Git hooks, CI documentation pipelines &amp; Claude Code</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="price-strip">
+          <div class="price-chip">Pro Bundle (Plugin + Batch CLI): <strong>$9</strong> (Ko-fi) / <strong>&yen;39</strong> (面包多)</div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" data-checkout="contextpack_kofi" href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer">ContextPack Pro on Ko-fi ($9) &rarr;</a>
+          <a class="btn btn-emerald" data-checkout="contextpack_mbd" href="https://mbd.pub/" target="_blank" rel="noopener noreferrer">面包多买断 (&yen;39)</a>
+          <a class="btn" data-checkout="contextpack_obsidian" href="https://obsidian.md/plugins" target="_blank" rel="noopener noreferrer">Obsidian Plugins</a>
+        </div>
+      </div>
+
+      <div class="preview-col">
+        <div class="shot-frame">
+          <img src="./assets/obsidian_contextpack_preview.png" alt="ContextPack for Obsidian secret-redacting AI context bundler preview" loading="lazy" />
+          <div class="shot-cap">
+            <span>ContextPack &bull; XML / Markdown / Cursor .mdc</span>
+            <code>Zero Telemetry</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SAVINGS CALCULATOR -->
+    <section id="savings-calc" class="calc-panel" aria-label="3-Year Subscription Savings Calculator">
+      <h3 style="margin:0 0 6px;font-size:19px;">3-Year Subscription vs. One-Time Offline Ownership Calculator</h3>
+      <p style="margin:0;font-size:13.5px;color:var(--muted);">
+        Compare typical recurring developer tool subscriptions (<code>$5–$10/mo</code> per tool) against one-time offline Pro ownership over 36 months.
+      </p>
+      <div class="calc-grid">
+        <div class="check-stack">
+          <label class="tool-toggle">
+            <span><input type="checkbox" id="chk-it" checked /> <strong>InlineTrace Pro</strong> ($15 one-time vs $10/mo SaaS)</span>
+            <span class="tag cyan">$15</span>
+          </label>
+          <label class="tool-toggle">
+            <span><input type="checkbox" id="chk-fb" checked /> <strong>FormBolt Pro</strong> ($12 one-time vs $5.50/mo SaaS)</span>
+            <span class="tag cyan">$12</span>
+          </label>
+          <label class="tool-toggle">
+            <span><input type="checkbox" id="chk-cp" checked /> <strong>ContextPack Pro</strong> ($9 one-time vs $5/mo SaaS)</span>
+            <span class="tag cyan">$9</span>
+          </label>
+          <div class="tool-toggle" style="cursor:default;">
+            <label for="seat-range">Team Seats: <strong id="seat-count-lbl">1 dev</strong></label>
+            <input type="range" id="seat-range" min="1" max="15" value="1" style="width:170px;" />
+          </div>
+        </div>
+
+        <div class="kpi-pair">
+          <div class="kpi saas">
+            <div class="k">3-Year SaaS Subs</div>
+            <div class="v" id="kpi-saas">$738</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">36 recurring bills</div>
+          </div>
+          <div class="kpi one">
+            <div class="k">One-Time Offline</div>
+            <div class="v" id="kpi-one">$36</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">Zero renewals ever</div>
+          </div>
+          <div class="kpi save">
+            <div class="k">3-Year Net Savings</div>
+            <div class="v" id="kpi-save">$702</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="kpi-pct">95.1% saved</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="es256-box">
+      <h3>Why Offline ECDSA P-256 (<code>ES256</code>) Keys?</h3>
+      <p>
+        Every paid Pro key is a signed compact token verified locally inside your IDE, browser extension, or CLI against an embedded public P-256 key.
+        Even if you work in an air-gapped enterprise environment — or if our website goes offline 10 years from now — your Pro features keep working with zero phone-home requests.
+      </p>
+    </section>
+
+    <footer>
+      <div>Local-First Developer Tools Hub &bull; Zero third-party trademarks &bull; Zero telemetry.</div>
+      <div>
+        <a href="../">Free Tools Hub</a> &middot;
+        <a href="./formbolt-privacy.html">FormBolt Privacy Policy</a> &middot;
+        <a href="../../">OutboundArmor</a> &middot;
+        <a href="https://apify.com/recallradar-hq" target="_blank" rel="noopener noreferrer">Apify Storefront</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { resolveCheckoutLink } from './checkout-config.js';
+
+    document.querySelectorAll('[data-checkout]').forEach((el) => {
+      const resolved = resolveCheckoutLink(el.dataset.checkout);
+      if (!resolved) return;
+      el.href = resolved.href;
+      el.title = `${resolved.label} — ${resolved.statusTag}`;
+    });
+
+    const chkIt = document.getElementById('chk-it');
+    const chkFb = document.getElementById('chk-fb');
+    const chkCp = document.getElementById('chk-cp');
+    const seatsEl = document.getElementById('seat-range');
+
+    function recompute() {
+      const seats = Number(seatsEl.value) || 1;
+      document.getElementById('seat-count-lbl').textContent = `${seats} ${seats === 1 ? 'dev' : 'devs'}`;
+      let monthlySaasPerSeat = 0;
+      let oneTimeTotal = 0;
+
+      if (chkIt.checked) {
+        monthlySaasPerSeat += 10;
+        const teamPacks = Math.floor(seats / 5);
+        const rem = seats % 5;
+        oneTimeTotal += teamPacks * 29 + Math.min(29, rem * 15);
+      }
+      if (chkFb.checked) {
+        monthlySaasPerSeat += 5.5;
+        oneTimeTotal += seats * 12;
+      }
+      if (chkCp.checked) {
+        monthlySaasPerSeat += 5;
+        oneTimeTotal += seats * 9;
+      }
+
+      const saas3Yr = Math.round(monthlySaasPerSeat * 36 * seats);
+      const saved = Math.max(0, saas3Yr - oneTimeTotal);
+      const pct = saas3Yr > 0 ? ((saved / saas3Yr) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('kpi-saas').textContent = `$${saas3Yr.toLocaleString('en-US')}`;
+      document.getElementById('kpi-one').textContent = `$${oneTimeTotal.toLocaleString('en-US')}`;
+      document.getElementById('kpi-save').textContent = `$${saved.toLocaleString('en-US')}`;
+      document.getElementById('kpi-pct').textContent = `${pct}% saved over 3 yrs`;
+    }
+
+    [chkIt, chkFb, chkCp, seatsEl].forEach((el) => el.addEventListener('input', recompute));
+    recompute();
+  </script>
+</body>
+</html>

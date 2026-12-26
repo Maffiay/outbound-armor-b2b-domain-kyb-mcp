@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SupplyGuard Agentic Mesh — Open Agentic Web Multi-Agent Risk Network</title>
+    <meta
+      name="description"
+      content="Browser-native Open Agentic Web (MVP 0.3) five-agent supply-chain vendor-risk decision mesh with BYOK LLM routing, consent-gated MCP bridge, and zero-key offline judge demo mode."
+    />
+    <link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/supplyguard-mesh/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SupplyGuard Agentic Mesh — Open Agentic Web Multi-Agent Risk Network" />
+    <meta property="og:description" content="5-agent declarative supply-chain risk triage mesh running 100% in-browser with Zero-Key Offline Judge Demo &amp; BYOK LLM routing." />
+    <meta property="og:url" content="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/supplyguard-mesh/" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "SupplyGuard Agentic Mesh",
+      "url": "https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/supplyguard-mesh/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web Browser",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Browser-native Open Agentic Web (MVP 0.3) five-agent supply-chain vendor-risk decision mesh with BYOK LLM routing and consent-gated MCP."
+    }
+    </script>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-cluster">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <rect x="2" y="2" width="28" height="28" rx="7" fill="#0d2233" stroke="#2dd4bf" stroke-width="1.5" />
+            <circle cx="16" cy="9" r="3" fill="#2dd4bf" />
+            <circle cx="9" cy="21" r="2.6" fill="#38bdf8" />
+            <circle cx="16" cy="23" r="2.6" fill="#f59e0b" />
+            <circle cx="23" cy="21" r="2.6" fill="#38bdf8" />
+            <path d="M16 12 L9 18.4 M16 12 L16 20.4 M16 12 L23 18.4" stroke="#64748b" stroke-width="1.3" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>SupplyGuard Agentic Mesh</h1>
+            <span class="spec-pill">Open Agentic Web MVP 0.3</span>
+            <span id="mode-pill" class="mode-pill mode-offline">ZERO-KEY OFFLINE JUDGE DEMO</span>
+          </div>
+          <p class="brand-sub">
+            Declarative Neuro SAN JSON Network · 100% Browser Runtime · $0 Host Inference (BYOK) · Consent-Gated MCP
+          </p>
+        </div>
+      </div>
+
+      <section class="byok-bar" aria-label="BYOK LLM Router Settings">
+        <div class="byok-row">
+          <label class="sr-only" for="byok-provider">LLM Provider</label>
+          <select id="byok-provider" class="ctrl-select" aria-label="LLM Provider">
+            <option value="openrouter">OpenRouter</option>
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="otari">Mozilla Otari</option>
+            <option value="custom">Custom HTTPS</option>
+          </select>
+
+          <label class="sr-only" for="byok-key">API Key</label>
+          <input
+            id="byok-key"
+            type="password"
+            class="ctrl-input byok-key-input"
+            data-agent-check="key"
+            autocomplete="off"
+            placeholder="BYOK API key (optional)"
+            aria-label="BYOK LLM Provider API Key"
+          />
+
+          <button id="byok-save" type="button" class="btn btn-secondary" data-agent-check="key-save">
+            Save Key
+          </button>
+          <button id="byok-clear" type="button" class="btn btn-ghost" title="Delete stored BYOK profile from localStorage">
+            Clear
+          </button>
+        </div>
+        <div class="byok-meta">
+          <span id="byok-status" class="byok-status">
+            No key saved — instant deterministic demo active. Keys stay in origin localStorage only.
+          </span>
+          <button id="btn-advanced-router" type="button" class="link-btn">Router &amp; Model</button>
+        </div>
+        <div id="advanced-router-panel" class="advanced-router hidden">
+          <div class="adv-field">
+            <label for="byok-base-url">Router Base URL</label>
+            <input id="byok-base-url" type="url" class="ctrl-input" value="https://openrouter.ai/api/v1" />
+          </div>
+          <div class="adv-field">
+            <label for="byok-model">Model ID</label>
+            <input id="byok-model" type="text" class="ctrl-input" value="openai/gpt-4.1-mini" />
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main class="workspace">
+      <!-- LEFT COLUMN: Topology Graph + Demo Launcher + Interactive Mission Input -->
+      <section class="panel panel-left">
+        <div class="panel-header">
+          <div>
+            <h2>Live Multi-Agent Topology</h2>
+            <p class="panel-caption">
+              Loaded directly from <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+              &amp; <a href="./agent-network.json" target="_blank" rel="noopener">agent-network.json</a> · Click any node to inspect its declarative spec
+            </p>
+          </div>
+          <div class="conformance-chip" id="conformance-chip" title="Live browser validation against Open Agentic Web MVP 0.3">
+            Validating...
+          </div>
+        </div>
+
+        <div class="demo-banner">
+          <div class="demo-banner-copy">
+            <span class="demo-kicker">1-CLICK JUDGE WALKTHROUGH</span>
+            <strong>Watch all 5 agents, grounded site actions, sly_data filtering &amp; MCP envelopes execute with zero API key.</strong>
+          </div>
+          <button id="btn-run-offline-demo" type="button" class="btn btn-primary btn-cta">
+            ▶ Run Zero-Key Offline Judge Demo
+          </button>
+        </div>
+
+        <div class="scenario-strip" role="group" aria-label="Preset Supply Chain Scenarios">
+          <span class="strip-label">Scenarios:</span>
+          <button type="button" class="scenario-chip active" data-scenario="novapack_high_risk">
+            <span class="dot dot-danger"></span>NovaPack Lithium (High-Risk Hold)
+          </button>
+          <button type="button" class="scenario-chip" data-scenario="paccoast_recall">
+            <span class="dot dot-danger"></span>Pacific Coast Baby (CPSC Recall)
+          </button>
+          <button type="button" class="scenario-chip" data-scenario="nordic_clean">
+            <span class="dot dot-ok"></span>Nordic MedTech (Low-Risk Pass)
+          </button>
+        </div>
+
+        <div id="mesh-graph-container" class="graph-canvas"></div>
+
+        <div id="node-inspector" class="node-inspector" aria-live="polite">
+          <div class="node-inspector-head">
+            <span class="inspector-badge" id="inspector-kind">FRONT AGENT</span>
+            <strong id="inspector-name">supplyguard_coordinator</strong>
+            <span class="inspector-meta" id="inspector-sly">sly_data allow: assessment_id, supplier_country</span>
+          </div>
+          <p id="inspector-desc" class="inspector-desc"></p>
+        </div>
+
+        <form id="mission-form" class="mission-bar" autocomplete="off">
+          <label class="sr-only" for="mission-input">Ask SupplyGuard Agentic Mesh</label>
+          <textarea
+            id="mission-input"
+            class="mission-textarea"
+            data-agent-check="input"
+            rows="3"
+            placeholder="Ask SupplyGuard Agentic Mesh to audit a supplier, HS code, recall exposure, or purchase order..."
+          ></textarea>
+          <div class="mission-actions">
+            <button id="mission-send" type="submit" class="btn btn-accent" data-agent-check="send">
+              Run Mesh
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- RIGHT COLUMN: Decision Card + Inspectable Trace + Spec Validator + MCP Consent Bridge -->
+      <section class="panel panel-right">
+        <nav class="tab-bar" role="tablist" aria-label="Inspection Views">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="trace">
+            Decision &amp; Live Trace
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="spec">
+            Spec &amp; Conformance
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">
+            MCP &amp; Peer Policy
+          </button>
+        </nav>
+
+        <!-- TAB 1: DECISION + TRACE -->
+        <div id="tab-trace" class="tab-pane active" role="tabpanel">
+          <div id="decision-card" class="decision-card">
+            <div class="decision-empty">
+              <div class="empty-title">Ready for Multi-Agent Vendor Triage</div>
+              <p>
+                Click <strong>Run Zero-Key Offline Judge Demo</strong> to watch the declarative 5-agent mesh execute immediately, or enter a BYOK key above to run live inference against OpenRouter, OpenAI, Gemini, or Mozilla Otari.
+              </p>
+              <div class="spec-highlights">
+                <div class="hl-box">
+                  <span class="hl-num">5</span>
+                  <span class="hl-lbl">Neuro SAN Agents</span>
+                </div>
+                <div class="hl-box">
+                  <span class="hl-num">4</span>
+                  <span class="hl-lbl">Grounded Actions</span>
+                </div>
+                <div class="hl-box">
+                  <span class="hl-num">$0.00</span>
+                  <span class="hl-lbl">Host Server Cost</span>
+                </div>
+                <div class="hl-box">
+                  <span class="hl-num">§3.1</span>
+                  <span class="hl-lbl">Consent Write Gate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="assistant-reply-box" class="reply-box hidden" aria-live="polite">
+            <div class="reply-head">
+              <span class="reply-title">Coordinator Final Synthesis</span>
+              <span id="reply-mode-tag" class="trace-tag">OFFLINE DEMO</span>
+            </div>
+            <pre id="assistant-reply-text" class="reply-pre"></pre>
+          </div>
+
+          <div class="trace-section">
+            <div class="trace-header">
+              <h3>Inter-Agent Message &amp; Tool-Call Trace</h3>
+              <span id="trace-count" class="trace-count">0 events</span>
+            </div>
+            <div id="trace-list" class="trace-list">
+              <div class="trace-placeholder">
+                Trace events (agent handoffs, sly_data allow-list filters, grounded site actions, MCP JSON-RPC 2.0 envelopes, and §3.1 consent receipts) will stream here in real time.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SPEC & CONFORMANCE -->
+        <div id="tab-spec" class="tab-pane" role="tabpanel">
+          <div class="spec-audit-head">
+            <div>
+              <h3>Live Open Agentic Web MVP 0.3 Self-Audit</h3>
+              <p class="panel-caption">Executed client-side by <code>runtime/validator.js</code> over public JSON artifacts</p>
+            </div>
+            <span id="audit-score-pill" class="audit-pill">—</span>
+          </div>
+          <ul id="conformance-list" class="conformance-list"></ul>
+
+          <div class="json-viewer-wrap">
+            <div class="json-tabs">
+              <button type="button" class="json-tab-btn active" data-json="network">agent-network.json</button>
+              <button type="button" class="json-tab-btn" data-json="manifest">agent-manifest.json</button>
+              <button type="button" class="json-tab-btn" data-json="links">links.json</button>
+            </div>
+            <pre id="json-viewer" class="json-pre"></pre>
+          </div>
+        </div>
+
+        <!-- TAB 3: MCP & PEER POLICY -->
+        <div id="tab-mcp" class="tab-pane" role="tabpanel">
+          <div class="mcp-card">
+            <h3>Consent-Gated Browser MCP Connector (§3.1 &amp; §5)</h3>
+            <p class="panel-caption">
+              Peer policy is <code>closed</code> by default. Zero third-party requests are dispatched until you explicitly approve the target HTTPS origin for this session. Visitor BYOK LLM keys are never forwarded to MCP endpoints.
+            </p>
+
+            <div class="mcp-form">
+              <label for="mcp-url-input">Remote HTTPS MCP Streamable-HTTP Endpoint</label>
+              <div class="mcp-input-row">
+                <input
+                  id="mcp-url-input"
+                  type="url"
+                  class="ctrl-input"
+                  value="https://mcp.apify.com"
+                  placeholder="https://your-cors-enabled-mcp.example/mcp"
+                />
+                <button id="btn-mcp-ping" type="button" class="btn btn-secondary">Discover Tools (tools/list)</button>
+              </div>
+            </div>
+
+            <div class="mcp-status-row">
+              <span>Approved Session Origins:</span>
+              <span id="mcp-approved-origins" class="mono-dim">None (fail-closed default)</span>
+            </div>
+
+            <div id="mcp-log" class="mcp-log">
+              <pre id="mcp-log-pre" class="json-pre">No external MCP origin contacted yet. Click "Discover Tools" to test the interactive §5 consent boundary, or run the Offline Judge Demo to inspect deterministic MCP JSON-RPC 2.0 envelopes.</pre>
+            </div>
+          </div>
+
+          <div class="mcp-card">
+            <h3>Active Hold Ledger (Session Receipts)</h3>
+            <div id="hold-ledger-list" class="ledger-list">
+              <p class="mono-dim">No irreversible supplier holds confirmed in this session.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Native accessible <dialog> for §3.1 User-Owned Irreversible Writes -->
+    <dialog id="confirm-dialog" class="modal-dialog" aria-labelledby="confirm-dialog-title">
+      <div class="modal-head">
+        <span class="modal-badge">SPEC §3.1 CONFIRMATION GATE</span>
+        <h3 id="confirm-dialog-title">Approve Irreversible Action?</h3>
+      </div>
+      <p id="confirm-dialog-summary" class="modal-copy"></p>
+      <dl id="confirm-dialog-args" class="modal-args"></dl>
+      <div class="modal-foot">
+        <button id="confirm-decline-btn" type="button" class="btn btn-ghost">Decline / Cancel</button>
+        <button id="confirm-approve-btn" type="button" class="btn btn-danger">Approve Irreversible Action</button>
+      </div>
+    </dialog>
+
+    <footer style="max-width:1440px;margin:12px auto 24px;padding:0 20px;font-size:12px;color:#94a3b8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <span>SupplyGuard Agentic Mesh &middot; Open Agentic Web MVP 0.3 Static Demo</span>
+      <span><a href="../" style="color:#38bdf8;">&larr; Free Tools Hub</a> &middot; <a href="../../" style="color:#38bdf8;">OutboundArmor</a> &middot; <a href="https://apify.com/recallradar-hq" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Apify MCP Fleet</a></span>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

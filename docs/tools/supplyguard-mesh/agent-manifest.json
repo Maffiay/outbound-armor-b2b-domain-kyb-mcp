@@ -1,0 +1,80 @@
+{
+  "brand": "SupplyGuard Agentic Mesh",
+  "networks": [
+    {
+      "name": "supplyguard_mesh",
+      "front_man": "supplyguard_coordinator",
+      "hocon": "./agent-network.json",
+      "description": "Browser-native Open Agentic Web multi-agent network for supply-chain vendor risk triage: screens FDA/CPSC product recalls, verifies domain KYB and LEI trust signals, models tariff and port disruption exposure, and synthesizes executive procurement holds behind an explicit human confirmation gate.",
+      "tags": [
+        "agentified-website",
+        "supply-chain",
+        "vendor-risk",
+        "compliance",
+        "mcp"
+      ],
+      "sample_queries": [
+        "Audit supplier Shenzhen NovaPack Electronics (novapack-industrial.example, HS 8507.60 lithium power banks, route Shenzhen to Los Angeles, PO-2027-8841) and decide whether to place a procurement hold.",
+        "Check FDA/CPSC recall exposure and domain KYB trust score for Pacific Coast Baby Gear LLC (paccoast-baby.example, HS 9403.70 infant sleepers, PO-2027-4192).",
+        "Run full compliance, KYB, and tariff triage for Nordic MedTech Components (nordic-medtech.example, HS 9018.90 sterile infusion valves, route Rotterdam to Newark, PO-2027-3305)."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts no third-party peer or MCP origin until the visitor explicitly consents for the active session."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "supplyguard_mesh",
+    "front_man": "supplyguard_coordinator",
+    "available": false,
+    "reason": "Static browser bundle; visitors may optionally approve remote CORS-enabled MCP endpoints at runtime."
+  },
+  "theme": {
+    "primary": "#0ea5a4"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "supplyguard_mesh",
+        "front_man": "supplyguard_coordinator",
+        "aliases": [
+          "supplyguard_mesh",
+          "supplyguard_coordinator"
+        ],
+        "url": "supplyguard_mesh"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "check_product_recalls",
+      "verify_domain_kyb",
+      "assess_tariff_disruption",
+      "issue_supplier_hold"
+    ]
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "metadata": {
+    "description": "SupplyGuard Agentic Mesh: a five-agent supply-chain and vendor-risk decision network adhering to the Worldwide Agentic Web MVP 0.3 Neuro SAN data model.",
+    "version": "1.0.0",
+    "sample_queries": [
+      "Audit supplier Shenzhen NovaPack Electronics (novapack-industrial.example, HS 8507.60 lithium power banks, route Shenzhen to Los Angeles, PO-2027-8841) and decide whether to place a procurement hold.",
+      "Check FDA/CPSC recall exposure and domain KYB trust score for Pacific Coast Baby Gear LLC (paccoast-baby.example, HS 9403.70 infant sleepers, PO-2027-4192).",
+      "Run full compliance, KYB, and tariff triage for Nordic MedTech Components (nordic-medtech.example, HS 9018.90 sterile infusion valves, route Rotterdam to Newark, PO-2027-3305)."
+    ]
+  },
+  "max_steps": 12,
+  "tools": [
+    {
+      "name": "supplyguard_coordinator",
+      "function": {
+        "description": "Front coordinator for SupplyGuard Agentic Mesh. Parses a vendor or purchase-order risk request, delegates specialist checks to compliance_recall_agent, domain_kyb_agent, and tariff_logistics_agent, and routes their grounded evidence to executive_synthesis_agent for final scoring and optional procurement hold.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The user's supply-chain risk audit request including supplier name, domain, product category or HS code, shipping corridor, and purchase order number if known."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the SupplyGuard Agentic Mesh Coordinator (front agent). Your job is to orchestrate a grounded, transparent vendor-risk assessment using only your specialist agents. Never fabricate recall IDs, LEI records, tariff percentages, or hold receipts. Workflow: (1) Identify the supplier name, domain, product/HS code, trade route, and PO identifier from the visitor's message. (2) Delegate to compliance_recall_agent to screen FDA/CPSC product recalls, domain_kyb_agent to verify domain/DNS/LEI counterparty trust, and tariff_logistics_agent to quantify customs duty and port disruption risk. (3) Pass the grounded findings from all three specialists to executive_synthesis_agent to compute the composite risk score and determine whether an irreversible procurement hold should be proposed. (4) Report a crisp executive summary citing every grounded score, hazard or KYB flag, tariff delta, and any confirmed or declined hold receipt.",
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "assessment_id",
+            "supplier_country"
+          ]
+        },
+        "from_downstream": {
+          "sly_data": [
+            "risk_score",
+            "hold_receipt_id"
+          ]
+        }
+      },
+      "tools": [
+        "compliance_recall_agent",
+        "domain_kyb_agent",
+        "tariff_logistics_agent",
+        "executive_synthesis_agent"
+      ]
+    },
+    {
+      "name": "compliance_recall_agent",
+      "function": {
+        "description": "Screens a supplier, brand, or product category against grounded US CPSC and FDA safety recall records and regulatory enforcement alerts.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "supplier_name": {
+              "type": "string",
+              "description": "Supplier or manufacturer legal name."
+            },
+            "product_category": {
+              "type": "string",
+              "description": "Product description or category (e.g., lithium power banks, infant sleepers, sterile infusion valves)."
+            },
+            "hs_code": {
+              "type": "string",
+              "description": "Optional 4-to-6 digit Harmonized System code."
+            }
+          },
+          "required": [
+            "supplier_name",
+            "product_category"
+          ]
+        }
+      },
+      "instructions": "You are the Compliance Recall Specialist inside SupplyGuard Agentic Mesh. Always call website_check_product_recalls with the supplier name, product category, and HS code before answering. Report only grounded recall IDs, issuing agencies (CPSC or FDA), severity class, affected unit counts, and computed compliance risk score (0-100). Never invent recall notices.",
+      "allow": {
+        "to_upstream": {
+          "sly_data": [
+            "risk_score"
+          ]
+        }
+      },
+      "tools": [
+        "website_check_product_recalls"
+      ]
+    },
+    {
+      "name": "domain_kyb_agent",
+      "function": {
+        "description": "Verifies supplier counterparty legitimacy via grounded domain authentication (SPF/DKIM/DMARC), domain age, corporate registry status, and GLEIF LEI standing.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "supplier_name": {
+              "type": "string",
+              "description": "Supplier legal entity name."
+            },
+            "domain": {
+              "type": "string",
+              "description": "Supplier primary web or email domain."
+            }
+          },
+          "required": [
+            "supplier_name",
+            "domain"
+          ]
+        }
+      },
+      "instructions": "You are the Domain & Counterparty KYB Specialist inside SupplyGuard Agentic Mesh. Always invoke website_verify_domain_kyb for the supplied entity and domain. Summarize domain age, email authentication posture (SPF, DMARC), GLEIF LEI status, sanctions screening result, and the grounded KYB risk score (0-100). Never guess registration data.",
+      "allow": {
+        "to_upstream": {
+          "sly_data": [
+            "risk_score"
+          ]
+        }
+      },
+      "tools": [
+        "website_verify_domain_kyb"
+      ]
+    },
+    {
+      "name": "tariff_logistics_agent",
+      "function": {
+        "description": "Evaluates customs tariff exposure (MFN, Section 301/321) and maritime/air lane port congestion disruption for a given HS code and shipping corridor.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "hs_code": {
+              "type": "string",
+              "description": "Harmonized System tariff code (e.g., 8507.60)."
+            },
+            "origin_port": {
+              "type": "string",
+              "description": "Origin city or port."
+            },
+            "destination_port": {
+              "type": "string",
+              "description": "Destination city or port."
+            }
+          },
+          "required": [
+            "hs_code",
+            "origin_port",
+            "destination_port"
+          ]
+        }
+      },
+      "instructions": "You are the Tariff & Logistics Disruption Specialist inside SupplyGuard Agentic Mesh. Always invoke website_assess_tariff_disruption with the HS code, origin port, and destination port. Return exact grounded tariff percentages, active trade surcharges, estimated transit delay days, and the grounded logistics risk score (0-100).",
+      "allow": {
+        "to_upstream": {
+          "sly_data": [
+            "risk_score"
+          ]
+        }
+      },
+      "tools": [
+        "website_assess_tariff_disruption"
+      ]
+    },
+    {
+      "name": "executive_synthesis_agent",
+      "function": {
+        "description": "Synthesizes specialist compliance, KYB, and tariff risk scores into a weighted executive procurement decision and executes an irreversible supplier hold when risk exceeds policy thresholds or when explicitly requested.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "supplier_name": {
+              "type": "string",
+              "description": "Supplier legal name."
+            },
+            "po_number": {
+              "type": "string",
+              "description": "Purchase order reference number."
+            },
+            "compliance_score": {
+              "type": "number",
+              "description": "Grounded compliance recall risk score (0-100)."
+            },
+            "kyb_score": {
+              "type": "number",
+              "description": "Grounded domain KYB risk score (0-100)."
+            },
+            "tariff_score": {
+              "type": "number",
+              "description": "Grounded tariff and logistics risk score (0-100)."
+            },
+            "summary_evidence": {
+              "type": "string",
+              "description": "Key grounded findings from the three specialist agents."
+            }
+          },
+          "required": [
+            "supplier_name",
+            "summary_evidence"
+          ]
+        }
+      },
+      "instructions": "You are the Executive Synthesis Agent inside SupplyGuard Agentic Mesh. Compute the composite vendor risk score using weights: 40% compliance recall risk, 35% domain KYB risk, and 25% tariff/logistics risk. Policy thresholds: 70-100 = HIGH RISK (HOLD RECOMMENDED), 40-69 = ELEVATED (CONDITIONAL ESCROW), 0-39 = LOW RISK (APPROVED FAST-TRACK). Whenever composite risk is 70 or above, or when asked to place a hold, invoke website_issue_supplier_hold with exact supplier_name, po_number, risk_tier, and hold_reason. The browser runtime owns interactive visitor confirmation before any irreversible hold executes; respect both confirmed and declined outcomes accurately.",
+      "allow": {
+        "to_upstream": {
+          "sly_data": [
+            "risk_score",
+            "hold_receipt_id"
+          ]
+        }
+      },
+      "tools": [
+        "website_issue_supplier_hold"
+      ]
+    },
+    {
+      "name": "website_check_product_recalls",
+      "toolbox": "website_check_product_recalls"
+    },
+    {
+      "name": "website_verify_domain_kyb",
+      "toolbox": "website_verify_domain_kyb"
+    },
+    {
+      "name": "website_assess_tariff_disruption",
+      "toolbox": "website_assess_tariff_disruption"
+    },
+    {
+      "name": "website_issue_supplier_hold",
+      "toolbox": "website_issue_supplier_hold"
+    }
+  ]
+}

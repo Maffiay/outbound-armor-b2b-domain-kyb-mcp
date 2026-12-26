@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GEO, AEO &amp; llms.txt AI Search Readiness Auditor — Free Instant Checker &amp; Generator</title>
+<meta name="description" content="Free offline-capable GEO, AEO &amp; llms.txt checker and generator. Audit robots.txt 10-bot AI crawler access, /llms.txt spec compliance, JSON-LD, sitemap freshness, and CSR JS-shell risks." />
+<meta name="keywords" content="llms.txt checker, llms.txt generator, GEO auditor, AEO readiness checker, AI crawler robots.txt checker, OAI-SearchBot PerplexityBot ClaudeBot audit, ChatGPT search readiness" />
+<link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/geo-aeo-llms-auditor/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="GEO, AEO &amp; llms.txt AI Search Readiness Auditor — Free Instant Checker" />
+<meta property="og:description" content="Audit 10 AI search crawlers (OAI-SearchBot, ClaudeBot, PerplexityBot), validate /llms.txt, detect empty CSR JS shells, and generate spec-compliant llms.txt &amp; robots.txt instantly." />
+<meta property="og:url" content="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/geo-aeo-llms-auditor/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="GEO, AEO &amp; llms.txt AI Search Readiness Auditor" />
+<meta name="twitter:description" content="Free zero-login browser diagnostic &amp; llms.txt generator for ChatGPT, Claude, Perplexity &amp; Gemini." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GEO, AEO & llms.txt AI Search Readiness Auditor",
+  "url": "https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/geo-aeo-llms-auditor/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free client-side GEO, AEO & llms.txt checker and generator auditing RFC 9309 10-bot AI crawler rules, /llms.txt compliance, JSON-LD entities, SSR vs CSR shells, and sitemap freshness."
+}
+</script>
+<style>
+  :root {
+    --bg: #090d16;
+    --bg-elev: #111827;
+    --bg-card: #151e30;
+    --bg-input: #0c1220;
+    --border: #243047;
+    --border-bright: #334668;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.15);
+    --red: #f43f5e;
+    --red-soft: rgba(244, 63, 94, 0.15);
+    --purple: #a78bfa;
+    --radius: 12px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background:
+      radial-gradient(900px 420px at 12% -8%, rgba(56, 189, 248, 0.12), transparent 60%),
+      radial-gradient(800px 400px at 90% -10%, rgba(16, 185, 129, 0.09), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .brand-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border-bright);
+    background: rgba(17, 24, 39, 0.85);
+    color: var(--text-muted);
+  }
+
+  .pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+  }
+
+  .tabs {
+    display: inline-flex;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn:hover { color: #fff; }
+  .tab-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+  }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+  }
+
+  .preset-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .preset-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    margin-right: 4px;
+  }
+
+  .btn {
+    border: 1px solid var(--border-bright);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  }
+
+  .btn:hover { background: #1e2a42; border-color: #476089; }
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
+    border-color: #38bdf8;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
+  }
+  .btn-primary:hover { background: linear-gradient(135deg, #0369a1, #0284c7); }
+
+  .btn-emerald {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: #34d399;
+  }
+
+  /* Main Split Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(360px, 0.94fr) minmax(420px, 1.16fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  @media (max-width: 980px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+
+  .panel-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .meta-hint {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--text-dim);
+  }
+
+  input[type="text"], select, textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 9px 11px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  input[type="text"]:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+  }
+
+  textarea {
+    resize: vertical;
+    line-height: 1.45;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .check-row input { accent-color: var(--accent); width: 14px; height: 14px; }
+
+  /* Score Dashboard */
+  .score-hero {
+    display: grid;
+    grid-template-columns: 142px 1fr;
+    gap: 18px;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-bright);
+    border-radius: 11px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 560px) {
+    .score-hero { grid-template-columns: 1fr; justify-items: center; }
+  }
+
+  .gauge-wrap {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    display: grid;
+    place-items: center;
+  }
+
+  .gauge-wrap svg {
+    transform: rotate(-90deg);
+    width: 132px;
+    height: 132px;
+  }
+
+  .gauge-center {
+    position: absolute;
+    text-align: center;
+  }
+
+  .gauge-num {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .gauge-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  .grade-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .grade-badge {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 7px;
+    letter-spacing: 0.03em;
+  }
+
+  .tier-tag {
+    font-size: 12px;
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .subscores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 14px;
+  }
+
+  .sub-item { font-size: 12px; }
+  .sub-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .sub-val { font-family: var(--mono); color: #fff; }
+  .bar-track {
+    height: 6px;
+    background: #1e293b;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
+
+  /* Crawler Matrix */
+  .section-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .bot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  @media (max-width: 600px) {
+    .bot-grid { grid-template-columns: 1fr; }
+  }
+
+  .bot-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .bot-name {
+    font-family: var(--mono);
+    font-weight: 600;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bot-role {
+    font-size: 10.5px;
+    color: var(--text-dim);
+  }
+
+  .status-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    font-family: var(--mono);
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .pill-ok { background: var(--green-soft); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+  .pill-bad { background: var(--red-soft); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.35); }
+  .pill-warn { background: var(--amber-soft); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+  .pill-info { background: var(--accent-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+
+  /* Signal Pills Row */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 640px) {
+    .diag-grid { grid-template-columns: 1fr; }
+  }
+
+  .diag-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .diag-k {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .diag-v {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    font-family: var(--mono);
+  }
+
+  .diag-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  /* Remediation Queue */
+  .fix-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .fix-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
+  .fix-card.p0 { border-left-color: var(--red); }
+  .fix-card.p1 { border-left-color: var(--amber); }
+  .fix-card.p2 { border-left-color: var(--accent); }
+  .fix-card.p3 { border-left-color: var(--purple); }
+
+  .fix-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+
+  .fix-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .fix-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* CTA Funnel Banner */
+  .cta-banner {
+    margin-top: 18px;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(16, 185, 129, 0.12));
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: var(--radius);
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .cta-text h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+
+  .cta-text p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .code-block {
+    background: #060a12;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #cbd5e1;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.5;
+  }
+
+  .hidden { display: none !important; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    border: 1px solid var(--green);
+    color: #d1fae5;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand">
+      <div class="logo-box" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+          <path d="M11 8v6M8 11h6"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">GEO, AEO &amp; <span style="color:#38bdf8">llms.txt</span> Readiness Auditor</div>
+        <div class="brand-sub">Deterministic AI Search Diagnostic for ChatGPT, Claude, Perplexity &amp; Gemini</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <a class="btn" href="../" style="text-decoration:none">&larr; Tools Hub</a>
+      <div class="pill"><span class="pill-dot"></span> 100% Client-Side • Zero Login</div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="audit" role="tab" aria-selected="true">Paste &amp; Audit</button>
+        <button class="tab-btn" data-tab="generator" role="tab" aria-selected="false">llms.txt Generator</button>
+        <button class="tab-btn" data-tab="mcp" role="tab" aria-selected="false">Apify API &amp; MCP</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TAB 1: PASTE & AUDIT -->
+  <section id="tab-audit">
+    <div class="toolbar">
+      <div class="preset-group">
+        <span class="preset-label">Presets:</span>
+        <button class="btn btn-emerald" id="preset-good">AI-Ready SaaS (Grade A)</button>
+        <button class="btn" id="preset-csr">Broken CSR Shell (Grade D)</button>
+        <button class="btn" id="preset-blocked">AI Bots Blocked (Grade C)</button>
+      </div>
+      <div class="preset-group">
+        <button class="btn" id="btn-copy-md">Copy Markdown Report</button>
+        <button class="btn" id="btn-export-json">Export JSON</button>
+        <button class="btn btn-primary" id="btn-run-audit">Run Audit</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Left: Inputs -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Paste Public Site Artifacts</div>
+          <span class="meta-hint">Instant offline scoring</span>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="in-domain">Target Domain / URL</label>
+            <span class="meta-hint">Used for canonical &amp; starter draft</span>
+          </div>
+          <input type="text" id="in-domain" value="docs.acme-ai.dev" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="in-robots">/robots.txt</label>
+            <span class="meta-hint">RFC 9309 10-bot matrix</span>
+          </div>
+          <textarea id="in-robots" rows="6"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="in-llms">/llms.txt</label>
+            <span class="meta-hint" id="llms-token-hint">0 tokens</span>
+          </div>
+          <textarea id="in-llms" rows="6"></textarea>
+          <label class="check-row">
+            <input type="checkbox" id="in-llms-full" checked />
+            Site also publishes valid <code>/llms-full.txt</code> (+3 pts)
+          </label>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="in-html">Homepage HTML (&lt;head&gt; + JSON-LD + Body Snippet)</label>
+            <span class="meta-hint">Checks SSR vs CSR shell</span>
+          </div>
+          <textarea id="in-html" rows="6"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="in-sitemap">/sitemap.xml (Optional Snippet)</label>
+            <span class="meta-hint">Checks &lt;lastmod&gt; freshness</span>
+          </div>
+          <textarea id="in-sitemap" rows="4"></textarea>
+        </div>
+      </div>
+
+      <!-- Right: Scorecard Dashboard -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Live AI Search Readiness Scorecard</div>
+          <span class="meta-hint" id="out-domain-tag">docs.acme-ai.dev</span>
+        </div>
+
+        <div class="score-hero">
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#1e293b" stroke-width="10"></circle>
+              <circle id="gauge-arc" cx="60" cy="60" r="50" fill="none" stroke="#10b981" stroke-width="10"
+                stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-num" id="out-score">0</div>
+              <div class="gauge-label">GEO SCORE</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="grade-row">
+              <span class="grade-badge pill-ok" id="out-grade">GRADE A</span>
+              <span class="tier-tag" id="out-tier">AI_SEARCH_LEADER</span>
+            </div>
+            <div class="subscores">
+              <div class="sub-item">
+                <div class="sub-top"><span>AI Crawlers</span><span class="sub-val" id="sub-robots">0 / 25</span></div>
+                <div class="bar-track"><div class="bar-fill" id="bar-robots" style="width:0%;background:#38bdf8"></div></div>
+              </div>
+              <div class="sub-item">
+                <div class="sub-top"><span>llms.txt Spec</span><span class="sub-val" id="sub-llms">0 / 25</span></div>
+                <div class="bar-track"><div class="bar-fill" id="bar-llms" style="width:0%;background:#10b981"></div></div>
+              </div>
+              <div class="sub-item">
+                <div class="sub-top"><span>AEO &amp; SSR</span><span class="sub-val" id="sub-html">0 / 35</span></div>
+                <div class="bar-track"><div class="bar-fill" id="bar-html" style="width:0%;background:#a78bfa"></div></div>
+              </div>
+              <div class="sub-item">
+                <div class="sub-top"><span>Sitemap</span><span class="sub-val" id="sub-sitemap">0 / 15</span></div>
+                <div class="bar-track"><div class="bar-fill" id="bar-sitemap" style="width:0%;background:#f59e0b"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Diagnostic Cards -->
+        <div class="diag-grid">
+          <div class="diag-card">
+            <div class="diag-k">/llms.txt Compliance</div>
+            <div class="diag-v" id="diag-llms">100/100</div>
+            <div class="diag-sub" id="diag-llms-sub">H1 • Quote • H2 • Links</div>
+          </div>
+          <div class="diag-card">
+            <div class="diag-k">JSON-LD Entities</div>
+            <div class="diag-v" id="diag-jsonld">2 Types</div>
+            <div class="diag-sub" id="diag-jsonld-sub">Organization, FAQPage</div>
+          </div>
+          <div class="diag-card">
+            <div class="diag-k">Render Architecture</div>
+            <div class="diag-v" id="diag-ssr">SSR Rich</div>
+            <div class="diag-sub" id="diag-ssr-sub">Crawlable HTML text</div>
+          </div>
+        </div>
+
+        <!-- 10-Bot AI Crawler Matrix -->
+        <div class="section-box">
+          <div class="section-title">
+            <span>10-Bot AI Crawler Policy Matrix (robots.txt)</span>
+            <span class="meta-hint" id="bot-summary-count">10 / 10 Allowed</span>
+          </div>
+          <div class="bot-grid" id="bot-grid"></div>
+        </div>
+
+        <!-- Prioritized Remediation List -->
+        <div class="section-box" style="margin-bottom:0">
+          <div class="section-title">
+            <span>Prioritized Remediation Queue</span>
+            <span class="meta-hint" id="fix-count-tag">0 fixes</span>
+          </div>
+          <div class="fix-list" id="fix-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: LLMS.TXT GENERATOR -->
+  <section id="tab-generator" class="hidden">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Build Spec-Compliant /llms.txt &amp; AI robots.txt</div>
+          <span class="meta-hint">llmstxt.org compliant</span>
+        </div>
+
+        <div class="field">
+          <label for="gen-name">Brand / Site Name (H1)</label>
+          <input type="text" id="gen-name" value="Acme Cloud API" />
+        </div>
+        <div class="field">
+          <label for="gen-domain">Canonical Domain</label>
+          <input type="text" id="gen-domain" value="https://acme-cloud.dev" />
+        </div>
+        <div class="field">
+          <label for="gen-summary">One-Sentence Summary (Blockquote)</label>
+          <textarea id="gen-summary" rows="2">Serverless payment webhooks, billing ledgers, and compliance APIs for SaaS engineering teams.</textarea>
+        </div>
+        <div class="field">
+          <label for="gen-links">Core Curated Pages (one per line: Title | /path | Short description)</label>
+          <textarea id="gen-links" rows="5">Quickstart Guide | /docs/quickstart | Deploy your first webhook endpoint in 5 minutes
+API Reference | /docs/api | Complete REST &amp; OpenAPI 3.1 endpoint schemas
+Pricing &amp; Limits | /pricing | Transparent usage-based plans and free tier quotas
+Security &amp; SOC2 | /security | Encryption, data residency, and compliance controls
+FAQ | /faq | Direct answers to technical and billing questions</textarea>
+        </div>
+        <div class="field">
+          <label for="gen-policy">AI Crawler robots.txt Policy</label>
+          <select id="gen-policy">
+            <option value="allow_all">Allow All AI Search &amp; Model Crawlers (Maximum GEO Visibility)</option>
+            <option value="search_only">Allow AI Search Citation Bots Only (Block GPTBot / CCBot Training)</option>
+            <option value="block_all">Block All AI Crawlers (Strict Opt-Out)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Generated /llms.txt Preview</div>
+          <div class="preset-group">
+            <span class="status-pill pill-ok" id="gen-spec-badge">100/100 • ~95 tokens</span>
+            <button class="btn btn-primary" id="btn-copy-llms">Copy llms.txt</button>
+            <button class="btn" id="btn-dl-llms">Download .txt</button>
+          </div>
+        </div>
+        <div class="code-block" id="gen-llms-out"></div>
+
+        <div class="panel-head" style="margin-top:16px">
+          <div class="panel-title">Matching /robots.txt Snippet</div>
+          <button class="btn" id="btn-copy-robots">Copy robots.txt</button>
+        </div>
+        <div class="code-block" id="gen-robots-out"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: APIFY API & MCP -->
+  <section id="tab-mcp" class="hidden">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Connect Claude Desktop / Cursor / n8n via Hosted MCP</div>
+          <span class="status-pill pill-info">Streamable HTTP 2025-03-26</span>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">
+          Run live URL audits without browser CORS restrictions, check up to 1,000 domains per batch, or expose 3 deterministic GEO/AEO tools directly to your AI coding &amp; SEO agents.
+        </p>
+        <div class="code-block" id="mcp-config-code">{
+  "mcpServers": {
+    "geo-aeo-auditor": {
+      "url": "https://mcp.apify.com/?actors=recallradar-hq/geo-aeo-llms-txt-auditor",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</div>
+        <div style="margin-top:12px;display:flex;gap:8px;">
+          <button class="btn btn-primary" id="btn-copy-mcp">Copy MCP JSON</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Pay-Per-Event Pricing &amp; REST Endpoints</div>
+          <span class="status-pill pill-ok">$0.004 / domain</span>
+        </div>
+        <div class="diag-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="diag-card">
+            <div class="diag-k">Batch &amp; REST API</div>
+            <div class="diag-v">$0.004 / domain</div>
+            <div class="diag-sub">128-256MB RAM • Zero Proxies</div>
+          </div>
+          <div class="diag-card">
+            <div class="diag-k">MCP Agent Query</div>
+            <div class="diag-v">$0.01 / tool call</div>
+            <div class="diag-sub">Up to 15 domains per call</div>
+          </div>
+        </div>
+        <div class="code-block"># Single live URL audit (Standby REST)
+curl "https://&lt;standby-url&gt;/api/v1/audit?url=docs.anthropic.com"
+
+# Batch audit up to 25 domains
+curl -X POST https://&lt;standby-url&gt;/api/v1/audit-batch \
+  -H "Content-Type: application/json" \
+  -d '{"targets":["docs.anthropic.com","stripe.com","apify.com"]}'</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conversion Funnel Banner -->
+  <div class="cta-banner">
+    <div class="cta-text">
+      <h3>Scale to 1,000+ Live Domains, Competitor Benchmarks &amp; Claude/Cursor MCP</h3>
+      <p>Automated Apify Actor + Standby REST API + 3 MCP Tools (Zero Anti-Bot • $0.004/domain • Apify $5/mo Free Tier Compatible).</p>
+    </div>
+    <div class="preset-group">
+      <button class="btn btn-primary" id="btn-open-mcp-tab">View MCP &amp; API Setup &rarr;</button>
+      <a class="btn" href="https://apify.com/recallradar-hq?utm_source=github_pages&amp;utm_medium=geo_aeo_auditor&amp;utm_campaign=cta_banner" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Apify Storefront &rarr;</a>
+      <a class="btn" href="../" style="text-decoration:none">More Free Tools</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+(() => {
+  const AI_CRAWLERS = [
+    { name: 'GPTBot', vendor: 'OpenAI', role: 'training', weight: 2 },
+    { name: 'OAI-SearchBot', vendor: 'OpenAI', role: 'search_citation', weight: 3 },
+    { name: 'ChatGPT-User', vendor: 'OpenAI', role: 'search_citation', weight: 3 },
+    { name: 'ClaudeBot', vendor: 'Anthropic', role: 'search_citation', weight: 3 },
+    { name: 'Claude-Web', vendor: 'Anthropic', role: 'search_citation', weight: 3 },
+    { name: 'PerplexityBot', vendor: 'Perplexity', role: 'search_citation', weight: 3 },
+    { name: 'Google-Extended', vendor: 'Google', role: 'training', weight: 2 },
+    { name: 'Applebot-Extended', vendor: 'Apple', role: 'training', weight: 2 },
+    { name: 'CCBot', vendor: 'Common Crawl', role: 'training', weight: 0 },
+    { name: 'Bytespider', vendor: 'ByteDance', role: 'training', weight: 0 },
+  ];
+
+  const HIGH_VALUE_TYPES = [
+    'Organization','Corporation','SoftwareApplication','WebApplication',
+    'FAQPage','Article','BlogPosting','NewsArticle','TechArticle',
+    'Product','HowTo','WebSite','LocalBusiness','BreadcrumbList','Person'
+  ];
+
+  const PRESETS = {
+    good: {
+      domain: 'docs.acme-ai.dev',
+      llmsFull: true,
+      robots: `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nSitemap: https://docs.acme-ai.dev/sitemap.xml`,
+      llms: `# Acme AI Platform\n\n> Developer-first observability, prompt evaluation, and real-time LLM telemetry APIs.\n\n## Core Documentation\n- [Quickstart](https://docs.acme-ai.dev/quickstart): Instrument OpenAI & Anthropic calls in 3 lines\n- [API Reference](https://docs.acme-ai.dev/api): REST and OpenAPI 3.1 endpoints\n- [Pricing](https://docs.acme-ai.dev/pricing): Transparent usage tiers with $0 starter plan\n\n## Architecture & Trust\n- [Security & SOC2](https://docs.acme-ai.dev/security): Zero-retention mode and encryption\n- [FAQ](https://docs.acme-ai.dev/faq): Direct technical answers for engineering leads\n\n## Optional\n- [Full Context](https://docs.acme-ai.dev/llms-full.txt): Single-file documentation bundle`,
+      html: `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Acme AI — Real-Time LLM Telemetry &amp; Prompt Evaluation</title>\n  <meta name="description" content="Monitor latency, cost, and hallucination rates across GPT, Claude, and Gemini with zero-overhead SDKs and OpenTelemetry exports." />\n  <link rel="canonical" href="https://docs.acme-ai.dev/" />\n  <meta property="og:title" content="Acme AI Platform" />\n  <meta property="og:description" content="Real-time LLM observability and prompt evaluation." />\n  <meta property="og:image" content="https://docs.acme-ai.dev/og.png" />\n  <script type="application/ld+json">\n  {"@context":"https://schema.org","@graph":[\n    {"@type":"Organization","name":"Acme AI","url":"https://docs.acme-ai.dev","sameAs":["https://github.com/acme-ai","https://www.linkedin.com/company/acme-ai"]},\n    {"@type":"SoftwareApplication","name":"Acme AI Telemetry","applicationCategory":"DeveloperApplication"},\n    {"@type":"FAQPage","mainEntity":[]}\n  ]}\n  <` + `/script>\n</head>\n<body>\n  <main>\n    <h1>Real-Time LLM Observability Built for Production Teams</h1>\n    <p>Acme AI captures traces, token spend, and citation accuracy across every LLM call in under 2 milliseconds without proxying sensitive payloads.</p>\n    <h2>How does Acme AI integrate with OpenAI and Anthropic?</h2>\n    <p>Drop in our zero-dependency TypeScript or Python wrapper to stream structured telemetry directly to your warehouse or dashboard.</p>\n    <h2>What does Acme AI cost?</h2>\n    <p>Start free with 100,000 monthly traces and upgrade transparently as your production volume grows.</p>\n  </main>\n</body>\n</html>`,
+      sitemap: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://docs.acme-ai.dev/</loc><lastmod>2026-12-20</lastmod></url>\n  <url><loc>https://docs.acme-ai.dev/quickstart</loc><lastmod>2026-12-24</lastmod></url>\n  <url><loc>https://docs.acme-ai.dev/pricing</loc><lastmod>2026-12-18</lastmod></url>\n</urlset>`
+    },
+    csr: {
+      domain: 'app.stealth-startup.io',
+      llmsFull: false,
+      robots: `User-agent: *\nAllow: /`,
+      llms: ``,
+      html: `<!DOCTYPE html>\n<html>\n<head>\n  <title>Stealth App</title>\n</head>\n<body>\n  <noscript>You need to enable JavaScript to run this app.</noscript>\n  <div id="root"></div>\n  <script src="/assets/vendor.js"><` + `/script>\n  <script src="/assets/bundle.js"><` + `/script>\n</body>\n</html>`,
+      sitemap: ``
+    },
+    blocked: {
+      domain: 'legacy-corp.com',
+      llmsFull: false,
+      robots: `User-agent: GPTBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: ChatGPT-User\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\n\nUser-agent: *\nAllow: /\nSitemap: https://legacy-corp.com/sitemap.xml`,
+      llms: `# Legacy Corp\nOnly a plain sentence with no blockquote, no H2 headings, and no links.`,
+      html: `<!DOCTYPE html><html lang="en"><head><title>Legacy Corp Enterprise Solutions</title><meta name="description" content="Legacy Corp provides enterprise supply chain consulting for Fortune 500 manufacturers worldwide." /><link rel="canonical" href="https://legacy-corp.com/" /></head><body><main><h1>Enterprise Supply Chain Consulting</h1><p>Legacy Corp helps global manufacturers optimize logistics, procurement, and ERP transformations across 40 countries.</p><h2>Global Reach</h2><p>Operating since 1998 with regional offices across North America, Europe, and Asia-Pacific.</p><h2>Contact Our Team</h2><p>Reach out to schedule an executive readiness assessment.</p></main></body></html>`,
+      sitemap: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://legacy-corp.com/</loc><lastmod>2025-01-10</lastmod></url>\n</urlset>`
+    }
+  };
+
+  let lastAuditResult = null;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  function compileRobotsPattern(pattern) {
+    let p = String(pattern || '').trim();
+    if (!p) return null;
+    const end = p.endsWith('$');
+    if (end) p = p.slice(0, -1);
+    const esc = p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+    return new RegExp('^' + esc + (end ? '$' : ''));
+  }
+
+  function parseRobots(raw) {
+    const groups = [];
+    const sitemaps = [];
+    let agents = [];
+    let rules = [];
+    let seenRule = false;
+    const flush = () => {
+      if (agents.length) groups.push({ agents: agents.slice(), rules: rules.slice() });
+      agents = []; rules = []; seenRule = false;
+    };
+    for (const lineRaw of String(raw || '').split(/\r?\n/)) {
+      const line = lineRaw.split('#')[0].trim();
+      if (!line) continue;
+      const idx = line.indexOf(':');
+      if (idx <= 0) continue;
+      const dir = line.slice(0, idx).trim().toLowerCase();
+      const val = line.slice(idx + 1).trim();
+      if (dir === 'user-agent') {
+        if (seenRule) flush();
+        if (val) agents.push(val.toLowerCase());
+      } else if (dir === 'allow' || dir === 'disallow') {
+        if (!agents.length) continue;
+        seenRule = true;
+        if (dir === 'disallow' && val === '') {
+          rules.push({ type: 'allow', path: '/', raw: 'Disallow:', specificity: 0 });
+        } else if (val) {
+          rules.push({ type: dir, path: val, raw: (dir === 'allow' ? 'Allow: ' : 'Disallow: ') + val, specificity: val.replace(/\$/g, '').length, regex: compileRobotsPattern(val) });
+        }
+      } else if (dir === 'sitemap' && /^https?:\/\//i.test(val)) {
+        sitemaps.push(val);
+      }
+    }
+    flush();
+    return { groups, sitemaps };
+  }
+
+  function evalBot(parsed, botName) {
+    const lower = botName.toLowerCase();
+    const exact = [];
+    const wild = [];
+    let hasExactGrp = false;
+    let hasWildGrp = false;
+    for (const g of parsed.groups) {
+      if (g.agents.includes(lower)) { hasExactGrp = true; exact.push(...g.rules); }
+      else if (g.agents.includes('*')) { hasWildGrp = true; wild.push(...g.rules); }
+    }
+    const rules = hasExactGrp ? exact : wild;
+    const grp = hasExactGrp ? botName : (hasWildGrp ? '*' : null);
+    let best = null;
+    for (const r of rules) {
+      if (r.raw === 'Disallow:' && r.type === 'allow') { if (!best) best = r; continue; }
+      if (r.regex && r.regex.test('/')) {
+        if (!best || r.specificity > best.specificity || (r.specificity === best.specificity && r.type === 'allow' && best.type === 'disallow')) {
+          best = r;
+        }
+      }
+    }
+    if (!best || best.type === 'allow') {
+      return { allowed: true, verdict: hasExactGrp ? 'ALLOWED_EXPLICIT' : 'ALLOWED_DEFAULT', matched_group: grp, matched_rule: best ? best.raw : null };
+    }
+    return { allowed: false, verdict: 'DISALLOWED', matched_group: grp, matched_rule: best.raw };
+  }
+
+  function analyzeLlms(raw) {
+    const trimmed = String(raw || '').trim();
+    if (!trimmed) {
+      return { present: false, spec: 0, h1: null, quote: false, h2: 0, links: 0, tokens: 0, issues: ['Missing /llms.txt'] };
+    }
+    if (/^\s*(?:<!doctype\s+html|<html\b)/i.test(trimmed)) {
+      return { present: false, soft404: true, spec: 0, h1: null, quote: false, h2: 0, links: 0, tokens: 0, issues: ['/llms.txt returned HTML soft-404'] };
+    }
+    let h1 = null, quote = false, h2 = 0;
+    for (const l of trimmed.split(/\r?\n/)) {
+      const t = l.trim();
+      if (!h1 && /^#\s+(.+)/.test(t) && !/^##/.test(t)) h1 = t.replace(/^#\s+/, '').trim();
+      else if (/^>\s*(.+)/.test(t)) quote = true;
+      else if (/^##\s+(.+)/.test(t) && !/^###/.test(t)) h2 += 1;
+    }
+    const links = (trimmed.match(/\[([^\]\n]{1,160})\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g) || []).length;
+    const tokens = Math.ceil(trimmed.length / 4);
+    let spec = 15; // clean utf8
+    const issues = [];
+    if (h1) spec += 25; else issues.push('Missing H1 (`# Site Name`)');
+    if (quote) spec += 20; else issues.push('Missing blockquote summary (`> ...`)');
+    if (h2 >= 2) spec += 20; else if (h2 === 1) { spec += 12; issues.push('Add 2+ `## Section` headings'); } else issues.push('Missing `## Section` headings');
+    if (links >= 5) spec += 20; else if (links >= 2) { spec += 12; issues.push('Add 5+ curated Markdown links'); } else if (links === 1) { spec += 5; issues.push('Only 1 Markdown link'); } else issues.push('No Markdown links found');
+    return { present: true, spec: Math.min(100, spec), h1, quote, h2, links, tokens, issues };
+  }
+
+  function analyzeHtml(raw) {
+    const html = String(raw || '').trim();
+    if (!html) return { present: false };
+    const title = (html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1]?.replace(/<[^>]+>/g, '').trim() || null;
+    const metaDesc = (html.match(/<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i) ||
+      html.match(/<meta\b[^>]*content=["']([^"']*)["'][^>]*name=["']description["']/i) || [])[1] || '';
+    const hasCanonical = /<link\b[^>]*rel=["'][^"']*\bcanonical\b/i.test(html);
+    const hasOgTitle = /property=["']og:title["']/i.test(html);
+    const hasOgDesc = /property=["']og:description["']/i.test(html);
+    const hasOgImgOrUrl = /property=["']og:(?:image|url)["']/i.test(html);
+    const ogComplete = hasOgTitle && hasOgDesc && hasOgImgOrUrl;
+
+    const types = new Set();
+    let validBlocks = 0, malformed = 0, sameAs = false;
+    const jRe = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+    let jm;
+    while ((jm = jRe.exec(html)) !== null) {
+      try {
+        const obj = JSON.parse(jm[1].trim());
+        validBlocks += 1;
+        const q = Array.isArray(obj) ? [...obj] : [obj];
+        while (q.length) {
+          const n = q.shift();
+          if (!n || typeof n !== 'object') continue;
+          if (Array.isArray(n['@graph'])) q.push(...n['@graph']);
+          if (typeof n['@type'] === 'string') types.add(n['@type']);
+          else if (Array.isArray(n['@type'])) n['@type'].forEach(t => types.add(t));
+          if (n.sameAs && (Array.isArray(n.sameAs) ? n.sameAs.length : true)) sameAs = true;
+        }
+      } catch { malformed += 1; }
+    }
+    const typeArr = [...types];
+    const hv = HIGH_VALUE_TYPES.filter(h => typeArr.some(t => t.toLowerCase() === h.toLowerCase()));
+
+    const h1Count = (html.match(/<h1\b/gi) || []).length;
+    const h2Count = (html.match(/<h2\b/gi) || []).length;
+    const hasLandmark = /<(?:main|article)\b/i.test(html);
+    const scripts = (html.match(/<script\b/gi) || []).length;
+    const bodyMatch = html.match(/<body\b[^>]*>([\s\S]*?)(?:<\/body>|$)/i);
+    const body = bodyMatch ? bodyMatch[1] : html;
+    const cleanText = body
+      .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    const words = cleanText ? cleanText.split(/\s+/).length : 0;
+
+    const emptySpa = /<div\s+[^>]*(?:id=["'](?:root|app|__next|__nuxt)["'])[^>]*>\s*<\/div>/i.test(body);
+    const noJsMsg = /you need to enable javascript|please enable javascript/i.test(html);
+    let arch = 'SSR_RICH_CONTENT';
+    let csrWarn = false;
+    if ((emptySpa && words < 50) || (noJsMsg && words < 40) || (words < 25 && scripts >= 2 && h1Count === 0)) {
+      arch = 'CSR_EMPTY_JS_SHELL_WARNING';
+      csrWarn = true;
+    } else if (words < 45 && scripts >= 3) {
+      arch = 'HYBRID_SSR_LIGHT';
+    }
+    return { present: true, title, metaDescLen: metaDesc.length, hasCanonical, ogComplete, validBlocks, malformed, types: typeArr, hv, sameAs, h1Count, h2Count, hasLandmark, words, arch, csrWarn };
+  }
+
+  function analyzeSitemap(raw, declaredInRobots) {
+    const xml = String(raw || '').trim();
+    if (!xml || !/<(?:urlset|sitemapindex)\b/i.test(xml)) {
+      return { present: false, declaredInRobots, urls: 0, latest: null, tier: 'MISSING', days: null };
+    }
+    const urls = (xml.match(/<loc\b/gi) || []).length;
+    let latestMs = null, latest = null;
+    const lmRe = /<lastmod\b[^>]*>([\s\S]*?)<\/lastmod>/gi;
+    let m;
+    while ((m = lmRe.exec(xml)) !== null) {
+      const ms = Date.parse(m[1].trim());
+      if (!Number.isNaN(ms) && (latestMs === null || ms > latestMs)) {
+        latestMs = ms;
+        latest = new Date(ms).toISOString().slice(0, 10);
+      }
+    }
+    let tier = 'NO_LASTMOD', days = null;
+    if (latestMs !== null) {
+      days = Math.max(0, Math.floor((Date.now() - latestMs) / 86400000));
+      tier = days <= 30 ? 'FRESH_30D' : days <= 90 ? 'RECENT_90D' : days <= 365 ? 'STALE_365D' : 'VERY_STALE';
+    }
+    return { present: true, declaredInRobots, urls, latest, tier, days };
+  }
+
+  function runClientAudit() {
+    const domain = document.getElementById('in-domain').value.trim() || 'example.com';
+    const robotsRaw = document.getElementById('in-robots').value;
+    const llmsRaw = document.getElementById('in-llms').value;
+    const hasLlmsFull = document.getElementById('in-llms-full').checked;
+    const htmlRaw = document.getElementById('in-html').value;
+    const sitemapRaw = document.getElementById('in-sitemap').value;
+
+    const parsedRobots = parseRobots(robotsRaw);
+    const hasRobots = robotsRaw.trim().length > 0;
+    const policy = {};
+    let robotsScore = 3;
+    const fixes = [];
+    const blockedSearch = [];
+    const blockedTrain = [];
+    let allowedTotal = 0;
+
+    for (const bot of AI_CRAWLERS) {
+      const res = hasRobots ? evalBot(parsedRobots, bot.name) : { allowed: true, verdict: 'ALLOWED_DEFAULT', matched_group: null, matched_rule: null };
+      policy[bot.name] = { ...bot, ...res };
+      if (res.allowed) {
+        allowedTotal += 1;
+        robotsScore += bot.weight;
+      } else {
+        if (bot.role === 'search_citation') blockedSearch.push(bot.name);
+        else if (bot.weight > 0) blockedTrain.push(bot.name);
+      }
+    }
+    const wildRoot = hasRobots ? evalBot(parsedRobots, '__generic__') : { allowed: true };
+    if (wildRoot.allowed) robotsScore += 1;
+    robotsScore = Math.min(25, robotsScore);
+
+    if (!hasRobots) fixes.push({ p: 'p2', badge: 'P2', pts: 3, title: 'Publish /robots.txt with explicit AI crawler & Sitemap directives', desc: 'Declare Sitemap URL and allow OAI-SearchBot, ChatGPT-User, PerplexityBot, and ClaudeBot.' });
+    if (blockedSearch.length) fixes.push({ p: 'p0', badge: 'P0', pts: blockedSearch.length * 3, title: `AI Search citation bots blocked: ${blockedSearch.join(', ')}`, desc: `Allow ${blockedSearch[0]} in /robots.txt so ChatGPT Search, Claude, and Perplexity can cite your content.` });
+    if (blockedTrain.length) fixes.push({ p: 'p3', badge: 'P3', pts: blockedTrain.length * 2, title: `AI training bots disallowed: ${blockedTrain.join(', ')}`, desc: 'Confirm whether blocking GPTBot / Google-Extended / Applebot-Extended is intentional.' });
+
+    // llms.txt
+    const llms = analyzeLlms(llmsRaw);
+    document.getElementById('llms-token-hint').textContent = `~${llms.tokens} tokens`;
+    let llmsScore = 0;
+    if (llms.present) {
+      llmsScore += 10;
+      if (llms.h1) llmsScore += 3;
+      if (llms.quote) llmsScore += 3;
+      if (llms.h2 >= 1) llmsScore += 3;
+      if (llms.links >= 3) llmsScore += 3; else if (llms.links >= 1) llmsScore += 1;
+      if (llms.spec < 85) fixes.push({ p: 'p1', badge: 'P1', pts: Math.max(2, 22 - llmsScore), title: `/llms.txt missing llmstxt.org elements (${llms.spec}/100)`, desc: llms.issues.join('; ') });
+    } else {
+      fixes.push({ p: 'p1', badge: 'P1', pts: 22, title: llms.soft404 ? '/llms.txt returns HTML soft-404' : 'Missing /llms.txt at site root', desc: 'Use the "llms.txt Generator" tab to publish a spec-compliant Markdown index for LLMs.' });
+    }
+    if (hasLlmsFull) llmsScore += 3;
+    llmsScore = Math.min(25, llmsScore);
+
+    // HTML / AEO / SSR
+    const html = analyzeHtml(htmlRaw);
+    let htmlScore = 0;
+    if (html.present) {
+      if (html.arch === 'SSR_RICH_CONTENT') htmlScore += 10;
+      else if (html.arch === 'HYBRID_SSR_LIGHT') { htmlScore += 5; fixes.push({ p: 'p2', badge: 'P2', pts: 5, title: `Light static SSR HTML (${html.words} words)`, desc: 'Render more key product facts in static server HTML above the fold.' }); }
+      else { fixes.push({ p: 'p0', badge: 'P0', pts: 10, title: 'Empty client-side JS shell (CSR warning)', desc: `Detected SPA root with only ${html.words} SSR words — enable SSR/SSG so AI crawlers read your copy.` }); }
+
+      if (html.validBlocks > 0) {
+        htmlScore += 5 + Math.min(6, html.hv.length * 3) + (html.sameAs ? 2 : 0);
+        if (!html.sameAs) fixes.push({ p: 'p2', badge: 'P2', pts: 2, title: 'Add `sameAs` entity authority links to Organization JSON-LD', desc: 'Link GitHub, LinkedIn, Wikipedia/Wikidata, and Crunchbase to disambiguate your brand.' });
+      } else {
+        fixes.push({ p: 'p1', badge: 'P1', pts: 13, title: 'No valid JSON-LD structured data found', desc: 'Add Organization, SoftwareApplication/Product, and FAQPage JSON-LD in <head>.' });
+      }
+      if (html.h1Count === 1) htmlScore += 3; else if (html.h1Count > 1) htmlScore += 2; else if (!html.csrWarn) fixes.push({ p: 'p2', badge: 'P2', pts: 3, title: 'Missing <h1> heading in SSR HTML', desc: 'Add one descriptive <h1> defining the core entity/offering.' });
+      if (html.h2Count >= 2) htmlScore += 2; else if (!html.csrWarn) fixes.push({ p: 'p3', badge: 'P3', pts: 2, title: 'Low H2 heading density', desc: 'Add question-based <h2> headings followed by concise 40–60 word answers.' });
+      if (html.hasLandmark) htmlScore += 2;
+      if (html.title) htmlScore += 1;
+      if (html.metaDescLen >= 50 && html.metaDescLen <= 180) htmlScore += 2; else if (html.metaDescLen > 0) htmlScore += 1; else fixes.push({ p: 'p2', badge: 'P2', pts: 2, title: 'Missing <meta name="description">', desc: 'Add a factual 120–160 character page summary.' });
+      if (html.hasCanonical) htmlScore += 1; else fixes.push({ p: 'p2', badge: 'P2', pts: 1, title: 'Missing <link rel="canonical">', desc: 'Add self-referencing canonical URL to consolidate AI citations.' });
+      if (html.ogComplete) htmlScore += 1;
+    } else {
+      fixes.push({ p: 'p0', badge: 'P0', pts: 35, title: 'Paste homepage HTML to evaluate JSON-LD & SSR', desc: 'Include <head> metadata, JSON-LD scripts, and body HTML.' });
+    }
+    htmlScore = Math.min(35, htmlScore);
+
+    // Sitemap
+    const sm = analyzeSitemap(sitemapRaw, parsedRobots.sitemaps.length > 0);
+    let smScore = 0;
+    if (sm.present) {
+      smScore += 6;
+      if (sm.declaredInRobots) smScore += 3; else fixes.push({ p: 'p2', badge: 'P2', pts: 3, title: 'Declare Sitemap in /robots.txt', desc: `Add "Sitemap: https://${domain}/sitemap.xml" to /robots.txt.` });
+      if (sm.urls > 0) smScore += 2;
+      if (sm.tier === 'FRESH_30D') smScore += 4;
+      else if (sm.tier === 'RECENT_90D') smScore += 3;
+      else if (sm.tier === 'STALE_365D') { smScore += 1; fixes.push({ p: 'p3', badge: 'P3', pts: 3, title: `Stale sitemap <lastmod> (${sm.latest})`, desc: 'Refresh <lastmod> timestamps whenever documentation or pricing updates.' }); }
+      else fixes.push({ p: 'p2', badge: 'P2', pts: 4, title: 'Sitemap missing fresh ISO <lastmod> dates', desc: 'Populate accurate <lastmod> dates so AI crawlers detect updated pages.' });
+    } else {
+      fixes.push({ p: 'p1', badge: 'P1', pts: 15, title: 'No valid XML sitemap provided/found', desc: 'Publish /sitemap.xml with <lastmod> dates and reference it in /robots.txt.' });
+    }
+    smScore = Math.min(15, smScore);
+
+    const total = Math.min(100, robotsScore + llmsScore + htmlScore + smScore);
+    let grade = 'F', tier = 'INVISIBLE_OR_BLOCKED', color = '#f43f5e', gradeCls = 'pill-bad';
+    if (total >= 85) { grade = 'A'; tier = 'AI_SEARCH_LEADER'; color = '#10b981'; gradeCls = 'pill-ok'; }
+    else if (total >= 70) { grade = 'B'; tier = 'CITATION_READY'; color = '#38bdf8'; gradeCls = 'pill-info'; }
+    else if (total >= 55) { grade = 'C'; tier = 'PARTIAL_VISIBILITY'; color = '#f59e0b'; gradeCls = 'pill-warn'; }
+    else if (total >= 40) { grade = 'D'; tier = 'AT_RISK'; color = '#fb923c'; gradeCls = 'pill-warn'; }
+
+    const pOrder = { p0: 0, p1: 1, p2: 2, p3: 3 };
+    fixes.sort((a, b) => (pOrder[a.p] - pOrder[b.p]) || (b.pts - a.pts));
+
+    // Render UI
+    document.getElementById('out-domain-tag').textContent = domain;
+    document.getElementById('out-score').textContent = total;
+    document.getElementById('out-score').style.color = color;
+    const arc = document.getElementById('gauge-arc');
+    arc.style.stroke = color;
+    arc.style.strokeDashoffset = (314.16 * (1 - total / 100)).toFixed(2);
+
+    const gEl = document.getElementById('out-grade');
+    gEl.textContent = `GRADE ${grade}`;
+    gEl.className = `grade-badge ${gradeCls}`;
+    document.getElementById('out-tier').textContent = tier;
+
+    document.getElementById('sub-robots').textContent = `${robotsScore} / 25`;
+    document.getElementById('bar-robots').style.width = `${(robotsScore / 25) * 100}%`;
+    document.getElementById('sub-llms').textContent = `${llmsScore} / 25`;
+    document.getElementById('bar-llms').style.width = `${(llmsScore / 25) * 100}%`;
+    document.getElementById('sub-html').textContent = `${htmlScore} / 35`;
+    document.getElementById('bar-html').style.width = `${(htmlScore / 35) * 100}%`;
+    document.getElementById('sub-sitemap').textContent = `${smScore} / 15`;
+    document.getElementById('bar-sitemap').style.width = `${(smScore / 15) * 100}%`;
+
+    document.getElementById('diag-llms').textContent = llms.present ? `${llms.spec}/100` : 'Missing';
+    document.getElementById('diag-llms').style.color = llms.present ? (llms.spec >= 80 ? '#34d399' : '#fbbf24') : '#fb7185';
+    document.getElementById('diag-llms-sub').textContent = llms.present ? `${llms.h2} H2 • ${llms.links} links • ~${llms.tokens} tok` : 'No valid /llms.txt';
+
+    document.getElementById('diag-jsonld').textContent = html.present ? `${html.types.length} Type(s)` : 'N/A';
+    document.getElementById('diag-jsonld').style.color = html.present && html.validBlocks > 0 ? '#34d399' : '#fb7185';
+    document.getElementById('diag-jsonld-sub').textContent = html.present && html.types.length ? html.types.slice(0, 3).join(', ') : 'No JSON-LD detected';
+
+    const ssrLabel = !html.present ? 'Not Pasted' : html.csrWarn ? 'CSR Shell!' : html.arch === 'HYBRID_SSR_LIGHT' ? 'Light SSR' : 'SSR Rich';
+    document.getElementById('diag-ssr').textContent = ssrLabel;
+    document.getElementById('diag-ssr').style.color = html.csrWarn ? '#fb7185' : html.arch === 'SSR_RICH_CONTENT' ? '#34d399' : '#fbbf24';
+    document.getElementById('diag-ssr-sub').textContent = html.present ? `${html.words} static words • ${html.h1Count} H1` : 'Paste HTML above';
+
+    // Bots
+    document.getElementById('bot-summary-count').textContent = `${allowedTotal} / 10 Allowed`;
+    const botGrid = document.getElementById('bot-grid');
+    botGrid.innerHTML = AI_CRAWLERS.map(b => {
+      const p = policy[b.name];
+      const pill = p.allowed ? '<span class="status-pill pill-ok">ALLOW</span>' : '<span class="status-pill pill-bad">BLOCK</span>';
+      const roleLabel = b.role === 'search_citation' ? `${b.vendor} • Search` : `${b.vendor} • Training`;
+      return `<div class="bot-card"><div><div class="bot-name">${b.name}</div><div class="bot-role">${roleLabel}</div></div>${pill}</div>`;
+    }).join('');
+
+    // Fixes
+    document.getElementById('fix-count-tag').textContent = `${fixes.length} action(s)`;
+    const fixList = document.getElementById('fix-list');
+    if (fixes.length === 0) {
+      fixList.innerHTML = `<div class="fix-card" style="border-left-color:#10b981"><div class="fix-top"><div class="fix-title">All Core GEO, AEO &amp; llms.txt Checks Passed!</div><span class="status-pill pill-ok">100% READY</span></div><div class="fix-desc">Your site exposes clean AI crawler rules, spec-compliant /llms.txt, structured JSON-LD entities, SSR HTML, and a fresh XML sitemap.</div></div>`;
+    } else {
+      fixList.innerHTML = fixes.slice(0, 6).map(f =>
+        `<div class="fix-card ${f.p}"><div class="fix-top"><div class="fix-title">${f.badge} • ${f.title}</div><span class="status-pill ${f.p === 'p0' ? 'pill-bad' : f.p === 'p1' ? 'pill-warn' : 'pill-info'}">+${f.pts} pts</span></div><div class="fix-desc">${f.desc}</div></div>`
+      ).join('');
+    }
+
+    lastAuditResult = {
+      domain,
+      geo_score: total,
+      grade,
+      readiness_tier: tier,
+      subscores: { robots_score: robotsScore, llms_score: llmsScore, aeo_html_score: htmlScore, sitemap_score: smScore },
+      ai_crawler_policy: policy,
+      llms_txt: llms,
+      html_aeo: html,
+      sitemap: sm,
+      remediation_list: fixes,
+      audited_at_utc: new Date().toISOString()
+    };
+  }
+
+  function loadPreset(key) {
+    const p = PRESETS[key];
+    document.getElementById('in-domain').value = p.domain;
+    document.getElementById('in-robots').value = p.robots;
+    document.getElementById('in-llms').value = p.llms;
+    document.getElementById('in-llms-full').checked = p.llmsFull;
+    document.getElementById('in-html').value = p.html;
+    document.getElementById('in-sitemap').value = p.sitemap;
+    runClientAudit();
+  }
+
+  // Generator logic
+  function updateGenerator() {
+    const name = document.getElementById('gen-name').value.trim() || 'Site Name';
+    const base = (document.getElementById('gen-domain').value.trim() || 'https://example.com').replace(/\/+$/, '');
+    const summary = document.getElementById('gen-summary').value.trim() || 'Official documentation and overview.';
+    const rawLinks = document.getElementById('gen-links').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const policy = document.getElementById('gen-policy').value;
+
+    const core = [];
+    const opt = [];
+    rawLinks.forEach((row, i) => {
+      const parts = row.split('|').map(s => s.trim());
+      const title = parts[0] || `Page ${i + 1}`;
+      const pathOrUrl = parts[1] || '/';
+      const fullUrl = /^https?:\/\//i.test(pathOrUrl) ? pathOrUrl : `${base}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
+      const desc = parts[2] ? `: ${parts[2]}` : '';
+      const line = `- [${title}](${fullUrl})${desc}`;
+      if (i < 4) core.push(line); else opt.push(line);
+    });
+
+    const llmsOut = [
+      `# ${name}`,
+      '',
+      `> ${summary}`,
+      '',
+      '## Core Pages',
+      ...(core.length ? core : [`- [Homepage](${base}/): Official overview`]),
+      '',
+      '## Additional Resources',
+      ...(opt.length ? opt : [`- [FAQ](${base}/faq): Frequently asked questions`]),
+      '',
+      '## Optional',
+      `- [Full Context](${base}/llms-full.txt): Consolidated Markdown documentation for AI agents`,
+    ].join('\n');
+
+    const check = analyzeLlms(llmsOut);
+    document.getElementById('gen-llms-out').textContent = llmsOut;
+    document.getElementById('gen-spec-badge').textContent = `${check.spec}/100 • ~${check.tokens} tokens`;
+
+    let robotsOut = '';
+    if (policy === 'allow_all') {
+      robotsOut = `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nSitemap: ${base}/sitemap.xml`;
+    } else if (policy === 'search_only') {
+      robotsOut = `# Allow AI Search Citation Bots\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\n# Opt out of bulk foundation-model training crawlers\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml`;
+    } else {
+      robotsOut = `User-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ClaudeBot\nUser-agent: Claude-Web\nUser-agent: PerplexityBot\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml`;
+    }
+    document.getElementById('gen-robots-out').textContent = robotsOut;
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      const active = btn.dataset.tab === tabId;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    ['audit', 'generator', 'mcp'].forEach(id => {
+      document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tabId);
+    });
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  document.getElementById('btn-open-mcp-tab').addEventListener('click', () => {
+    switchTab('mcp');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('preset-good').addEventListener('click', () => loadPreset('good'));
+  document.getElementById('preset-csr').addEventListener('click', () => loadPreset('csr'));
+  document.getElementById('preset-blocked').addEventListener('click', () => loadPreset('blocked'));
+  document.getElementById('btn-run-audit').addEventListener('click', runClientAudit);
+
+  ['in-domain', 'in-robots', 'in-llms', 'in-llms-full', 'in-html', 'in-sitemap'].forEach(id => {
+    document.getElementById(id).addEventListener('input', runClientAudit);
+    document.getElementById(id).addEventListener('change', runClientAudit);
+  });
+
+  ['gen-name', 'gen-domain', 'gen-summary', 'gen-links', 'gen-policy'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateGenerator);
+    document.getElementById(id).addEventListener('change', updateGenerator);
+  });
+
+  document.getElementById('btn-copy-md').addEventListener('click', () => {
+    if (!lastAuditResult) return;
+    const r = lastAuditResult;
+    const md = [
+      `# GEO / AEO & llms.txt Audit — ${r.domain}`,
+      `- **GEO Score**: ${r.geo_score}/100 (**Grade ${r.grade}** • ${r.readiness_tier})`,
+      `- **Subscores**: AI Crawlers ${r.subscores.robots_score}/25 | llms.txt ${r.subscores.llms_score}/25 | AEO & SSR ${r.subscores.aeo_html_score}/35 | Sitemap ${r.subscores.sitemap_score}/15`,
+      `- **Top Fixes**:`,
+      ...(r.remediation_list.length ? r.remediation_list.map(f => `  - [${f.badge}] ${f.title} (+${f.pts} pts): ${f.desc}`) : ['  - None — 100% AI Search ready!']),
+    ].join('\n');
+    navigator.clipboard?.writeText(md);
+    showToast('Markdown audit report copied');
+  });
+
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    if (!lastAuditResult) return;
+    const blob = new Blob([JSON.stringify(lastAuditResult, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `geo-audit-${lastAuditResult.domain.replace(/[^a-z0-9.-]/gi, '_')}.json`;
+    a.click();
+    showToast('JSON report downloaded');
+  });
+
+  document.getElementById('btn-copy-llms').addEventListener('click', () => {
+    navigator.clipboard?.writeText(document.getElementById('gen-llms-out').textContent);
+    showToast('llms.txt copied to clipboard');
+  });
+
+  document.getElementById('btn-dl-llms').addEventListener('click', () => {
+    const blob = new Blob([document.getElementById('gen-llms-out').textContent], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'llms.txt';
+    a.click();
+    showToast('Downloaded llms.txt');
+  });
+
+  document.getElementById('btn-copy-robots').addEventListener('click', () => {
+    navigator.clipboard?.writeText(document.getElementById('gen-robots-out').textContent);
+    showToast('robots.txt snippet copied');
+  });
+
+  document.getElementById('btn-copy-mcp').addEventListener('click', () => {
+    navigator.clipboard?.writeText(document.getElementById('mcp-config-code').textContent);
+    showToast('MCP config copied');
+  });
+
+  // Boot with rich AI-Ready SaaS sample so first render is immediately informative
+  loadPreset('good');
+  updateGenerator();
+})();
+</script>
+</body>
+</html>

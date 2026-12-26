@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "supplyguard_mesh",
+  "front_man": "supplyguard_coordinator",
+  "available": false,
+  "reason": "Static GitHub Pages bundle; browser runtime consumes optional visitor-approved remote MCP endpoints via Streamable HTTP."
+}

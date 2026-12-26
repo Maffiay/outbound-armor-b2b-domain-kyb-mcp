@@ -1,0 +1,411 @@
+{
+  "name": "Polymarket vs. Kalshi Arbitrage Spread Alert (Net Edge >= 50 bps -> Slack & Discord)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Polymarket vs. Kalshi Cross-Venue Arbitrage Watchdog (100% Official n8n Cloud Nodes)\n\n**Monitor live implied-probability divergences 24/7 (including weekends) with zero proxies and zero scraping!**\n\n**2-Minute Setup:**\n1. Open a free Apify account (**$5/month free usage credits** — covers ~2,400+ emitted records at `$2.00 / 1,000`) and visit:\n   `https://apify.com/recallradar-hq/polymarket-kalshi-prediction-markets-arbitrage`\n2. In **Poll Standby /api/v1/arbitrage**, attach an n8n **Header Auth** credential:\n   - Header Name: `Authorization`\n   - Header Value: `Bearer YOUR_APIFY_TOKEN`\n3. In **Set Scanner & Webhook Config**, paste your Slack Incoming Webhook URL and/or Discord Webhook URL (disable either branch if you only use one).\n4. Adjust `minNetEdgeBps` (default `50` bps = `0.005` `net_edge_after_fees_est`) and `minMatchConfidence` (default `0.60`).\n5. The **Error Trigger** branch catches HTTP 402 spend caps or transient upstream timeouts and routes an ops alert.\n\n**Disclaimer:** Informational public market data and mathematical probability comparison only — NOT financial, investment, or trading advice. Always verify official Polymarket (UMA) and Kalshi contract resolution rules before acting.",
+        "height": 460,
+        "width": 620,
+        "color": 5
+      },
+      "id": "pk-note-001",
+      "name": "Setup Instructions & Disclaimer (Read First)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [80, 20]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "pk-sched-002",
+      "name": "Schedule Trigger (Every 15 Min, 24/7)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [100, 540]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-base-url",
+              "name": "standbyBaseUrl",
+              "value": "https://recallradar-hq--polymarket-kalshi-prediction-markets-arbitrage.apify.actor",
+              "type": "string"
+            },
+            {
+              "id": "cfg-min-spread",
+              "name": "minSpreadBps",
+              "value": 50,
+              "type": "number"
+            },
+            {
+              "id": "cfg-min-conf",
+              "name": "minMatchConfidence",
+              "value": 0.6,
+              "type": "number"
+            },
+            {
+              "id": "cfg-pm-fee",
+              "name": "polymarketFeeBps",
+              "value": 20,
+              "type": "number"
+            },
+            {
+              "id": "cfg-limit",
+              "name": "limit",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "cfg-slack-url",
+              "name": "slackWebhookUrl",
+              "value": "https://hooks.slack.com/services/REPLACE_WORKSPACE/REPLACE_CHANNEL/REPLACE_WEBHOOK",
+              "type": "string"
+            },
+            {
+              "id": "cfg-discord-url",
+              "name": "discordWebhookUrl",
+              "value": "https://discord.com/api/webhooks/REPLACE_CHANNEL_ID/REPLACE_WEBHOOK_SECRET",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "pk-config-003",
+      "name": "Set Scanner & Webhook Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [340, 540]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.standbyBaseUrl }}/api/v1/arbitrage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "minSpreadBps",
+              "value": "={{ $json.minSpreadBps }}"
+            },
+            {
+              "name": "minMatchConfidence",
+              "value": "={{ $json.minMatchConfidence }}"
+            },
+            {
+              "name": "polymarketFeeBps",
+              "value": "={{ $json.polymarketFeeBps }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $json.limit }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 25000
+        }
+      },
+      "id": "pk-http-004",
+      "name": "Poll Standby /api/v1/arbitrage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [580, 540]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "spreads",
+        "options": {}
+      },
+      "id": "pk-split-005",
+      "name": "Split Arbitrage Spreads",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [820, 540]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-net-edge-prob",
+              "leftValue": "={{ Number($json.net_edge_after_fees_est) }}",
+              "rightValue": 0.005,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "cond-net-edge-bps",
+              "leftValue": "={{ Number($json.net_edge_after_fees_bps) }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "pk-if-006",
+      "name": "Filter net_edge_after_fees_est >= 50 bps",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1060, 540]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fmt-slack-text",
+              "name": "slackText",
+              "value": "={{ '*[Polymarket vs. Kalshi Research Spread]* +' + $json.net_edge_after_fees_bps + ' bps net est (gross ' + $json.spread_bps + ' bps, fees ' + $json.estimated_total_fee_bps + ' bps)\\n*' + $json.outcome_label + '* — ' + $json.polymarket_title + '\\n• Direction: `' + $json.implied_direction + '`\\n• PM YES: `' + $json.polymarket_yes_prob + '` | Kalshi YES: `' + $json.kalshi_yes_prob + '` | Best Pair Cost: `$' + ($json.best_executable_pair_cost ?? 'n/a') + '`\\n• Confidence: `' + $json.match_confidence + '` | Category: `' + $json.category + '`\\n• Links: <' + $json.polymarket_url + '|Polymarket> | <' + $json.kalshi_url + '|Kalshi>\\n_Not financial advice. Verify oracle & settlement rules on both venues before acting._' }}",
+              "type": "string"
+            },
+            {
+              "id": "fmt-discord-content",
+              "name": "discordContent",
+              "value": "={{ '**[Polymarket vs. Kalshi Research Spread]** `+' + $json.net_edge_after_fees_bps + ' bps net` (gross `' + $json.spread_bps + ' bps`, est fees `' + $json.estimated_total_fee_bps + ' bps`)\\n**' + $json.outcome_label + '** — ' + $json.polymarket_title + '\\n• Direction: `' + $json.implied_direction + '` | Best Pair Cost: `$' + ($json.best_executable_pair_cost ?? 'n/a') + '`\\n• PM YES: `' + $json.polymarket_yes_prob + '` vs Kalshi YES: `' + $json.kalshi_yes_prob + '` (Conf `' + $json.match_confidence + '`)\\n• Polymarket: ' + $json.polymarket_url + '\\n• Kalshi: ' + $json.kalshi_url + '\\n*Informational data only — not financial advice. Check resolution rules on both venues.*' }}",
+              "type": "string"
+            },
+            {
+              "id": "fmt-slack-url",
+              "name": "slackWebhookUrl",
+              "value": "={{ $('Set Scanner & Webhook Config').item.json.slackWebhookUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "fmt-discord-url",
+              "name": "discordWebhookUrl",
+              "value": "={{ $('Set Scanner & Webhook Config').item.json.discordWebhookUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "pk-format-007",
+      "name": "Format Slack & Discord Alert Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1320, 440]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.slackWebhookUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.slackText }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "pk-slack-008",
+      "name": "Send Slack Alert (Incoming Webhook)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1580, 340],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.discordWebhookUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: $json.discordContent }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "pk-discord-009",
+      "name": "Send Discord Alert (Webhook)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1580, 540],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "id": "pk-err-trigger-010",
+      "name": "Error Trigger (API / 402 / Timeout Guard)",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [100, 820]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "err-msg",
+              "name": "opsAlertText",
+              "value": "={{ '[Polymarket/Kalshi Watchdog Error] Workflow: ' + ($json.workflow?.name || 'Arbitrage Alert') + ' | Node: ' + ($json.execution?.lastNodeExecuted || 'unknown') + ' | Error: ' + ($json.execution?.error?.message || 'Unknown failure — check Apify PPE balance or upstream status') }}",
+              "type": "string"
+            },
+            {
+              "id": "err-webhook",
+              "name": "opsWebhookUrl",
+              "value": "https://hooks.slack.com/services/REPLACE_WORKSPACE/REPLACE_OPS_CHANNEL/REPLACE_WEBHOOK",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "pk-err-format-011",
+      "name": "Format Workflow Error Notice",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [360, 820]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.opsWebhookUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.opsAlertText }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "pk-err-notify-012",
+      "name": "Notify Ops Webhook on Error",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [620, 820],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger (Every 15 Min, 24/7)": {
+      "main": [
+        [
+          {
+            "node": "Set Scanner & Webhook Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Scanner & Webhook Config": {
+      "main": [
+        [
+          {
+            "node": "Poll Standby /api/v1/arbitrage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Standby /api/v1/arbitrage": {
+      "main": [
+        [
+          {
+            "node": "Split Arbitrage Spreads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Arbitrage Spreads": {
+      "main": [
+        [
+          {
+            "node": "Filter net_edge_after_fees_est >= 50 bps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter net_edge_after_fees_est >= 50 bps": {
+      "main": [
+        [
+          {
+            "node": "Format Slack & Discord Alert Payload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Format Slack & Discord Alert Payload": {
+      "main": [
+        [
+          {
+            "node": "Send Slack Alert (Incoming Webhook)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Discord Alert (Webhook)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger (API / 402 / Timeout Guard)": {
+      "main": [
+        [
+          {
+            "node": "Format Workflow Error Notice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Workflow Error Notice": {
+      "main": [
+        [
+          {
+            "node": "Notify Ops Webhook on Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
