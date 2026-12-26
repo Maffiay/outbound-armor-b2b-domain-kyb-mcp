@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 跳槽 Offer 税后实发总包精算对比器（五险一金 + 年终奖盲区 + 真实时薪）— 薪跃 2027</title>
+  <meta name="description" content="免费纯本地 2027 中国跳槽 Offer 税后实发总包精算对比器：两个 Offer 并排精算北上深杭广蓉苏宁汉 2027 五险一金上下限、7 级综合税率、年终奖单独 vs 并入自动寻优与盲区预警、双边免税公积金、真实有效时薪及谈薪月薪底线反推。" />
+  <meta name="keywords" content="2027跳槽Offer对比计算器,税后总包精算器,五险一金个税计算器2027,Offer时薪对比,年终奖单独计税盲区,谈薪月薪底线反推,薪跃2027" />
+  <link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/china-2027-offer-net-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 跳槽 Offer 税后实发总包精算对比器 — 薪跃 2027" />
+  <meta property="og:description" content="100% 浏览器离线零上传，双 Offer 并排算清税后实发、双边公积金、996 真实时薪与谈薪月薪底线。" />
+  <meta property="og:url" content="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/china-2027-offer-net-calc/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 跳槽 Offer 税后实发总包精算对比器 — 薪跃 2027" />
+  <meta name="twitter:description" content="一键比清两份 Offer 的真实税后净现金、双边免税公积金、有效时薪与弃奖回本周期。" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 跳槽 Offer 税后实发总包精算对比器",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser (100% Client-Side)",
+    "inLanguage": "zh-CN",
+    "url": "https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/china-2027-offer-net-calc/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CNY"
+    },
+    "description": "面向 2027 跳槽与春招求职者的双 Offer 税后实发总包精算对比器，覆盖 9 城社保公积金上下限、2027 综合所得 7 级税率、年终奖计税盲区预警、真实有效时薪与谈薪底线反推。"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1018;
+      --surface: #121a27;
+      --surface-2: #182336;
+      --border: #25354c;
+      --text: #eef4fc;
+      --muted: #93a7c0;
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --sky: #38bdf8;
+      --sky-dim: rgba(56, 189, 248, 0.14);
+      --purple: #a78bfa;
+      --purple-dim: rgba(167, 139, 250, 0.14);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --red: #f43f5e;
+      --red-dim: rgba(244, 63, 94, 0.15);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 440px at 88% -8%, rgba(56, 189, 248, 0.14), transparent 58%),
+        radial-gradient(760px 380px at 10% -6%, rgba(167, 139, 250, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+    }
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 18px 68px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      display: grid; place-items: center; font-weight: 900; font-size: 14px; color: #fff;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+    }
+    .brand h1 { margin: 0; font-size: 17px; }
+    .brand small { display: block; font-size: 12px; color: var(--muted); }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border-radius: 9px; font-weight: 600; font-size: 13px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      cursor: pointer; transition: 0.15s ease; text-decoration: none !important;
+    }
+    .btn:hover { border-color: var(--sky); background: #203048; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      border-color: #38bdf8; color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-amber {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border-color: #fbbf24; color: #161000;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--sky-dim); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.38);
+    }
+    .pill.emerald {
+      background: var(--emerald-dim); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.38);
+    }
+    .hero { padding: 24px 0 16px; }
+    .hero h2 { margin: 12px 0 8px; font-size: clamp(23px, 3.6vw, 35px); line-height: 1.18; }
+    .hero p { margin: 0; color: var(--muted); max-width: 880px; font-size: 14.2px; }
+    .preset-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .preset-btn {
+      background: var(--surface); border: 1px solid var(--border); color: #cbd5e1;
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--sky); background: var(--sky-dim); color: #bae6fd;
+    }
+    .offers-input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; margin-bottom: 16px;
+    }
+    .card.offer-a { border-top: 3px solid var(--sky); }
+    .card.offer-b { border-top: 3px solid var(--emerald); }
+    .card h3 {
+      margin: 0 0 12px; font-size: 15.5px; display: flex; justify-content: space-between;
+      align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 6px; }
+    .field label {
+      display: flex; justify-content: space-between; gap: 4px;
+      font-size: 11.8px; font-weight: 600; color: #cbd5e1; margin-bottom: 4px;
+    }
+    .field label span { color: var(--muted); font-weight: 400; font-size: 11px; }
+    .field input, .field select {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 13.5px; font-family: var(--mono); font-weight: 700;
+    }
+    .field select { font-family: var(--sans); font-weight: 600; }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--sky); }
+    .city-note { font-size: 11.4px; color: var(--muted); margin-top: 6px; }
+    .verdict-banner {
+      border-radius: 14px; padding: 16px 18px; margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.08) 60%, var(--surface));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    .verdict-title { font-size: 16.5px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .verdict-sub { font-size: 13.4px; color: #d1fae5; }
+    .trap-alert {
+      border-radius: 12px; padding: 12px 15px; margin-bottom: 14px;
+      background: var(--red-dim); border: 1px solid rgba(244, 63, 94, 0.55);
+      color: #ffe4e6; font-size: 13px;
+    }
+    .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .res-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+    }
+    .res-card.winner {
+      border-color: var(--emerald);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), var(--surface) 60%);
+    }
+    .res-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .res-badge {
+      font-size: 11px; font-weight: 800; font-family: var(--mono); padding: 2px 8px; border-radius: 6px;
+      background: rgba(148, 163, 184, 0.16); color: #cbd5e1;
+    }
+    .res-card.winner .res-badge { background: var(--emerald); color: #052e16; }
+    .big-cash { font-family: var(--mono); font-size: 28px; font-weight: 900; color: #fff; line-height: 1.2; }
+    .big-sub { font-size: 12px; color: var(--muted); margin: 2px 0 10px; }
+    .kv {
+      display: flex; justify-content: space-between; gap: 8px; font-size: 12.6px; color: var(--muted);
+      padding: 5px 0; border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+    .kv strong { color: var(--text); font-family: var(--mono); }
+    .delta-pos { color: #34d399 !important; }
+    .delta-neg { color: #fb7185 !important; }
+    .svg-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow-x: auto; }
+    .neg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .neg-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px;
+      padding: 13px 14px; text-align: center;
+    }
+    .neg-box small { display: block; font-size: 11.8px; color: var(--muted); }
+    .neg-box .val { font-family: var(--mono); font-size: 22px; font-weight: 900; color: #7dd3fc; margin: 4px 0 2px; }
+    .neg-box .sub { font-size: 11.5px; color: #cbd5e1; }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.12) 55%, var(--surface));
+      border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 16px; padding: 22px 24px;
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: center; margin-top: 8px;
+    }
+    .cta-box h3 { margin: 0 0 8px; font-size: 19px; display: block; }
+    .cta-list { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: #dbeafe; }
+    .cta-list li { margin-bottom: 4px; }
+    .price-card {
+      background: rgba(11, 16, 24, 0.78); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; text-align: center;
+    }
+    .price-tag { font-family: var(--mono); font-size: 28px; font-weight: 900; color: #34d399; }
+    .price-sub { font-size: 12px; color: var(--muted); margin: 2px 0 12px; }
+    .cta-actions { display: flex; flex-direction: column; gap: 8px; }
+    footer {
+      margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted);
+    }
+    @media (max-width: 960px) {
+      .offers-input-grid, .result-grid, .neg-grid, .cta-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">薪跃</div>
+        <div>
+          <h1>2027 跳槽 Offer 税后实发总包精算对比器</h1>
+          <small>100% 浏览器纯本地计算 · 薪资隐私零上传 · 2027 7 级累进个税 + 9 城社保公积金 + 真实时薪</small>
+        </div>
+      </div>
+      <div class="nav">
+        <a class="btn" href="../">&larr; 返回免费工具合集</a>
+        <a class="btn" href="../china-2027-bonus-tax-calc/">年终奖盲区精算</a>
+        <a class="btn btn-primary" href="#xinyue-pro">升级《薪跃 2027》完整套件</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="pill">年终奖后跳槽 &amp; 2027 春招谈薪必备 · 一眼识破 996 表面涨薪坑</span>
+      <h2>表面涨薪 30% 的新 Offer，扣完五险一金、个税和加班工时到底值不值？</h2>
+      <p>
+        输入当前在职（Offer A）与拟跳槽（Offer B）的月薪、薪数、股票、城市社保公积金基数与每周真实工时，
+        1 秒精算<strong>全年税后实发净现金</strong>、<strong>双边免税公积金总财富</strong>、<strong>真实有效时薪</strong>、<strong>2027 年终奖盲区预警</strong>与<strong>谈薪月薪底线反推</strong>。
+      </p>
+      <div class="preset-bar" aria-label="快捷跳槽场景">
+        <button type="button" class="preset-btn active" data-scene="sh_jump">🔥 上海跳槽实测：25k×14(45h) vs 大厂32k×16+股(56h)</button>
+        <button type="button" class="preset-btn" data-scene="trap_zone">⚠️ 触发 3.7万/14.8万 年终奖盲区对比</button>
+        <button type="button" class="preset-btn" data-scene="bj_hz">🏙️ 跨城对比：北京30k×15 vs 杭州28k×16(12%公积金)</button>
+        <button type="button" class="preset-btn" data-scene="campus">🎓 2027 校招 SP：杭州20k×15 vs 深圳22k×14</button>
+      </div>
+    </section>
+
+    <!-- TWO SIDE-BY-SIDE INPUT FORMS -->
+    <div class="offers-input-grid">
+      <!-- Offer A -->
+      <section class="card offer-a">
+        <h3>Offer A · 当前在职 / 基准方案 <span style="font-size:11.5px;color:#7dd3fc;">对比基准</span></h3>
+        <div class="field-grid">
+          <div class="field">
+            <label for="aName">方案名称</label>
+            <input id="aName" type="text" value="当前在职（基准）" style="font-family:var(--sans);" />
+          </div>
+          <div class="field">
+            <label for="aCity">所在城市 <span>自动套用上限</span></label>
+            <select id="aCity"></select>
+          </div>
+          <div class="field">
+            <label for="aSalary">税前月薪 <span>元/月</span></label>
+            <input id="aSalary" type="number" min="0" step="500" />
+          </div>
+          <div class="field">
+            <label for="aMonths">年发薪月数 <span>含年终月数</span></label>
+            <input id="aMonths" type="number" min="12" max="36" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="aExtraBonus">额外现金年终奖 <span>元/年</span></label>
+            <input id="aExtraBonus" type="number" min="0" step="1000" />
+          </div>
+          <div class="field">
+            <label for="aSignOn">签字费/现金补贴 <span>元/年</span></label>
+            <input id="aSignOn" type="number" min="0" step="1000" />
+          </div>
+          <div class="field">
+            <label for="aEquity">年化股票/RSU <span>元/年</span></label>
+            <input id="aEquity" type="number" min="0" step="5000" />
+          </div>
+          <div class="field">
+            <label for="aBaseMode">五险一金基数</label>
+            <select id="aBaseMode">
+              <option value="salary">按月薪（自动按城市封顶）</option>
+              <option value="min">按城市最低基数缴纳</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aFundRate">公积金个人比例 <span>%（双边同缴）</span></label>
+            <input id="aFundRate" type="number" min="0" max="12" step="1" />
+          </div>
+          <div class="field">
+            <label for="aSuppFund">补充公积金比例 <span>%（如上海0-5%）</span></label>
+            <input id="aSuppFund" type="number" min="0" max="12" step="1" />
+          </div>
+          <div class="field">
+            <label for="aDeduct">专项附加扣除 <span>元/月</span></label>
+            <input id="aDeduct" type="number" min="0" step="500" />
+          </div>
+          <div class="field">
+            <label for="aHours">每周真实工时 <span>含加班 h/周</span></label>
+            <input id="aHours" type="number" min="10" max="100" step="1" />
+          </div>
+        </div>
+        <div class="city-note" id="aCityNote"></div>
+      </section>
+
+      <!-- Offer B -->
+      <section class="card offer-b">
+        <h3>Offer B · 拟跳槽新 Offer <span style="font-size:11.5px;color:#6ee7b7;">对比目标</span></h3>
+        <div class="field-grid">
+          <div class="field">
+            <label for="bName">方案名称</label>
+            <input id="bName" type="text" value="互联网大厂核心组" style="font-family:var(--sans);" />
+          </div>
+          <div class="field">
+            <label for="bCity">所在城市 <span>自动套用上限</span></label>
+            <select id="bCity"></select>
+          </div>
+          <div class="field">
+            <label for="bSalary">税前月薪 <span>元/月</span></label>
+            <input id="bSalary" type="number" min="0" step="500" />
+          </div>
+          <div class="field">
+            <label for="bMonths">年发薪月数 <span>含年终月数</span></label>
+            <input id="bMonths" type="number" min="12" max="36" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="bExtraBonus">额外现金年终奖 <span>元/年</span></label>
+            <input id="bExtraBonus" type="number" min="0" step="1000" />
+          </div>
+          <div class="field">
+            <label for="bSignOn">签字费/现金补贴 <span>元/年</span></label>
+            <input id="bSignOn" type="number" min="0" step="1000" />
+          </div>
+          <div class="field">
+            <label for="bEquity">年化股票/RSU <span>元/年</span></label>
+            <input id="bEquity" type="number" min="0" step="5000" />
+          </div>
+          <div class="field">
+            <label for="bBaseMode">五险一金基数</label>
+            <select id="bBaseMode">
+              <option value="salary">按月薪（自动按城市封顶）</option>
+              <option value="min">按城市最低基数缴纳</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bFundRate">公积金个人比例 <span>%（双边同缴）</span></label>
+            <input id="bFundRate" type="number" min="0" max="12" step="1" />
+          </div>
+          <div class="field">
+            <label for="bSuppFund">补充公积金比例 <span>%（如上海0-5%）</span></label>
+            <input id="bSuppFund" type="number" min="0" max="12" step="1" />
+          </div>
+          <div class="field">
+            <label for="bDeduct">专项附加扣除 <span>元/月</span></label>
+            <input id="bDeduct" type="number" min="0" step="500" />
+          </div>
+          <div class="field">
+            <label for="bHours">每周真实工时 <span>含加班 h/周</span></label>
+            <input id="bHours" type="number" min="10" max="100" step="1" />
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label for="bSwitchCost">跳槽一次性成本（放弃老东家未发年终奖 / 搬家违约金） <span>元 · 计算回本周期</span></label>
+            <input id="bSwitchCost" type="number" min="0" step="5000" />
+          </div>
+        </div>
+        <div class="city-note" id="bCityNote"></div>
+      </section>
+    </div>
+
+    <!-- VERDICT + TRAP ALERTS -->
+    <div id="trapContainer"></div>
+    <div id="verdictBanner" class="verdict-banner"></div>
+
+    <!-- SIDE-BY-SIDE RESULT CARDS -->
+    <div class="result-grid" id="resultGrid"></div>
+
+    <!-- SVG COMPARISON CHART -->
+    <section class="card">
+      <h3>
+        税前总包真实去向对比图（实发净现金 vs 双边公积金 vs 个税 vs 个人社保）
+        <button type="button" class="btn" id="btnCopyOffer" style="padding:5px 11px;font-size:12px;">📋 复制 Offer 精算结论</button>
+      </h3>
+      <div class="svg-box" id="compareSvgBox"></div>
+    </section>
+
+    <!-- NEGOTIATION REVERSE SOLVER -->
+    <section class="card">
+      <h3>谈薪月薪底线反推器（保留 Offer B 现有薪数/补贴/股票不变，二分反算所需税前月薪）</h3>
+      <div class="neg-grid" id="negGrid"></div>
+    </section>
+
+    <!-- PRO UPGRADE CTA -->
+    <section class="cta-box" id="xinyue-pro" aria-label="薪跃 2027 完整系统介绍">
+      <div>
+        <span class="pill emerald" style="margin-bottom:8px;">算清 Offer 只是第一步，怎么写出高约面简历并谈到顶格总包？</span>
+        <h3>升级《薪跃 2027 · ATS 简历排版与多 Offer 精算通关系统》</h3>
+        <p style="margin:0;color:#cbd5e1;font-size:13.4px;">
+          本页免费版提供双 Offer 税后精算对比；需要一次性搞定「单页 A4 不跑版简历 + ATS 岗位 JD 关键词体检 + 3 Offer 横评 + 40 例高薪 STAR 改写词库」的同学，可关注完整离线买断包：
+        </p>
+        <ul class="cta-list">
+          <li><strong>3 套单页 A4 极速简历模板 + 浏览器无损 PDF 导出</strong>（投行极简 / 硅谷技术双栏 / 中英双语外企，自带单页防超页监控）</li>
+          <li><strong>离线 ATS 岗位 JD 诊断引擎</strong>：粘贴任意中英 JD 自动标红缺失关键词与“负责/参与”弱动词，附 <strong>40 例 STAR 量化改写词库 PDF</strong></li>
+          <li><strong>同步推荐现货工具：《清序 2027》超链接手账与年终奖财务看板（面包多 &yen;29.9 现货秒发）</strong>：跳槽涨薪后把全年现金流、52 周攒钱与个税规划彻底管起来</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div style="font-size:12px;color:#fbbf24;font-weight:700;">买断制离线工具 · 零续费订阅</div>
+        <div class="price-tag">&yen;29.9</div>
+        <div class="price-sub">配套现货《清序 2027》财务手账看板（面包多微信/支付宝秒发）</div>
+        <div class="cta-actions">
+          <a id="ctaXinyue" class="btn btn-primary" href="https://mbd.pub/o/bread/YZaZmZ1rZg==" target="_blank" rel="noopener noreferrer">入手《清序 2027》财务看板 &yen;29.9（面包多秒发）&rarr;</a>
+          <a class="btn btn-amber" href="../#mbd-store">查看全部 4 款面包多现货工具</a>
+          <a class="btn" href="../">返回全部 13 款免费工具</a>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">《薪跃 2027》全套离线包（简历排版 + ATS 诊断 + 40 例 STAR PDF）同步筹备面包多直发，敬请收藏本页。</div>
+      </div>
+    </section>
+
+    <footer>
+      <div>薪跃 2027 · 依据中国个人所得税法及财政部税务总局 2023 年第 30 号公告（年终奖单独计税延续至 2027-12-31），具体税额以个人所得税 App 汇算清缴为准。</div>
+      <div><a href="../">Free Tools Hub</a> &middot; <a href="../china-2027-bonus-tax-calc/">年终奖盲区精算</a> &middot; <a href="../ecommerce-roas-cliff-calc/">电商保本 ROAS 测算</a></div>
+    </footer>
+  </div>
+
+  <script>
+    const CHECKOUT_CONFIG = {
+      xinyueLiveUrl: 'CHECKOUT_URL_SLOT',
+      qingxuLiveUrl: 'https://mbd.pub/o/bread/YZaZmZ1rZg=='
+    };
+
+    (function wireCheckout() {
+      const el = document.getElementById('ctaXinyue');
+      const live = String(CHECKOUT_CONFIG.xinyueLiveUrl || '').trim();
+      if (live && live !== 'CHECKOUT_URL_SLOT' && /^https?:\/\//i.test(live)) {
+        el.href = live;
+        el.textContent = '立即购买《薪跃 2027》完整版 ¥29.9（面包多秒发）→';
+      } else {
+        el.href = CHECKOUT_CONFIG.qingxuLiveUrl;
+      }
+    })();
+
+    // Exact 1:1 city presets & 2027 tax rules from 44-career-offer-kit-2027/src/offer-engine.mjs
+    const CITY_PRESETS = {
+      beijing: { id: 'beijing', name: '北京', socialMin: 6821, socialMax: 35283, fundMin: 2540, fundMax: 35283, socialRatePersonal: 10.5, socialFixedMonthly: 3, defaultFundRate: 12, note: '社保基数 ¥6,821–¥35,283（10.5%+¥3），公积金常用 12%' },
+      shanghai: { id: 'shanghai', name: '上海', socialMin: 7384, socialMax: 36921, fundMin: 2690, fundMax: 36921, socialRatePersonal: 10.5, socialFixedMonthly: 0, defaultFundRate: 7, note: '社保基数 ¥7,384–¥36,921（10.5%），基本公积金 7%（可叠加补充 0–5%）' },
+      shenzhen: { id: 'shenzhen', name: '深圳', socialMin: 4492, socialMax: 27501, fundMin: 2520, fundMax: 43659, socialRatePersonal: 10.2, socialFixedMonthly: 0, defaultFundRate: 10, note: '社保基数 ¥4,492–¥27,501（一档约 10.2%），公积金上限 ¥43,659' },
+      hangzhou: { id: 'hangzhou', name: '杭州', socialMin: 4812, socialMax: 24930, fundMin: 2490, fundMax: 39530, socialRatePersonal: 10.5, socialFixedMonthly: 0, defaultFundRate: 12, note: '社保基数 ¥4,812–¥24,930（10.5%），互联网大厂公积金多为 12%' },
+      guangzhou: { id: 'guangzhou', name: '广州', socialMin: 5510, socialMax: 27501, fundMin: 2500, fundMax: 39828, socialRatePersonal: 10.2, socialFixedMonthly: 0, defaultFundRate: 12, note: '社保基数 ¥5,510–¥27,501（10.2%），公积金上限 ¥39,828' },
+      chengdu: { id: 'chengdu', name: '成都', socialMin: 4511, socialMax: 22555, fundMin: 2100, fundMax: 29352, socialRatePersonal: 10.4, socialFixedMonthly: 0, defaultFundRate: 12, note: '社保基数 ¥4,511–¥22,555（10.4%），公积金 5%–12%' },
+      suzhou: { id: 'suzhou', name: '苏州', socialMin: 4879, socialMax: 24396, fundMin: 2490, fundMax: 34700, socialRatePersonal: 10.5, socialFixedMonthly: 5, defaultFundRate: 12, note: '社保基数 ¥4,879–¥24,396（10.5%+¥5），公积金 8%–12%' },
+      nanjing: { id: 'nanjing', name: '南京', socialMin: 4879, socialMax: 24396, fundMin: 2490, fundMax: 40700, socialRatePersonal: 10.5, socialFixedMonthly: 10, defaultFundRate: 12, note: '社保基数 ¥4,879–¥24,396（10.5%+¥10），公积金 8%–12%' },
+      wuhan: { id: 'wuhan', name: '武汉', socialMin: 4464, socialMax: 22320, fundMin: 2210, fundMax: 34218, socialRatePersonal: 10.3, socialFixedMonthly: 7, defaultFundRate: 12, note: '社保基数 ¥4,464–¥22,320（10.3%+¥7），公积金 5%–12%' }
+    };
+
+    const ANNUAL_TAX_BRACKETS = [
+      { limit: 36000, rate: 0.03, quick: 0 },
+      { limit: 144000, rate: 0.10, quick: 2520 },
+      { limit: 300000, rate: 0.20, quick: 16920 },
+      { limit: 420000, rate: 0.25, quick: 31920 },
+      { limit: 660000, rate: 0.30, quick: 52920 },
+      { limit: 960000, rate: 0.35, quick: 85920 },
+      { limit: Infinity, rate: 0.45, quick: 181920 }
+    ];
+
+    const BONUS_MONTHLY_BRACKETS = [
+      { limit: 3000, rate: 0.03, quick: 0 },
+      { limit: 12000, rate: 0.10, quick: 210 },
+      { limit: 25000, rate: 0.20, quick: 1410 },
+      { limit: 35000, rate: 0.25, quick: 2660 },
+      { limit: 55000, rate: 0.30, quick: 4410 },
+      { limit: 80000, rate: 0.35, quick: 7160 },
+      { limit: Infinity, rate: 0.45, quick: 15160 }
+    ];
+
+    const BONUS_TRAP_ZONES = [
+      { from: 36000.01, to: 38566.67, safeCap: 36000, note: '3.6万临界盲区：多发1元反少到手约 ¥2,309' },
+      { from: 144000.01, to: 160500.00, safeCap: 144000, note: '14.4万临界盲区：税率 10%→20%，最多反少到手约 ¥13,199' },
+      { from: 300000.01, to: 318333.33, safeCap: 300000, note: '30万临界盲区：税率 20%→25%，最多反少到手约 ¥13,749' },
+      { from: 420000.01, to: 447500.00, safeCap: 420000, note: '42万临界盲区：税率 25%→30%，最多反少到手约 ¥19,249' },
+      { from: 660000.01, to: 706538.46, safeCap: 660000, note: '66万临界盲区：税率 30%→35%，最多反少到手约 ¥30,249' },
+      { from: 960000.01, to: 1120000.00, safeCap: 960000, note: '96万临界盲区：税率 35%→45%，最多反少到手约 ¥87,999' }
+    ];
+
+    const SCENES = {
+      sh_jump: {
+        a: { name: 'Offer A · 当前在职（基准）', city: 'shanghai', salary: 25000, months: 14, extra: 0, signOn: 0, equity: 0, baseMode: 'salary', fund: 7, supp: 0, deduct: 1500, hours: 45 },
+        b: { name: 'Offer B · 互联网大厂核心组', city: 'shanghai', salary: 32000, months: 16, extra: 0, signOn: 18000, equity: 60000, baseMode: 'salary', fund: 7, supp: 5, deduct: 1500, hours: 56, switchCost: 45000 }
+      },
+      trap_zone: {
+        a: { name: 'Offer A · 18.5k×14薪（触发3.7万盲区）', city: 'beijing', salary: 18500, months: 14, extra: 0, signOn: 0, equity: 0, baseMode: 'salary', fund: 12, supp: 0, deduct: 2000, hours: 42 },
+        b: { name: 'Offer B · 25k×18薪（触发15万盲区）', city: 'beijing', salary: 25000, months: 18, extra: 0, signOn: 0, equity: 0, baseMode: 'salary', fund: 12, supp: 0, deduct: 2000, hours: 52, switchCost: 20000 }
+      },
+      bj_hz: {
+        a: { name: 'Offer A · 北京中厂 30k×15薪', city: 'beijing', salary: 30000, months: 15, extra: 0, signOn: 0, equity: 20000, baseMode: 'salary', fund: 12, supp: 0, deduct: 2000, hours: 48 },
+        b: { name: 'Offer B · 杭州大厂 28k×16薪', city: 'hangzhou', salary: 28000, months: 16, extra: 15000, signOn: 20000, equity: 40000, baseMode: 'salary', fund: 12, supp: 0, deduct: 2000, hours: 50, switchCost: 35000 }
+      },
+      campus: {
+        a: { name: 'Offer A · 杭州校招 SP 20k×15', city: 'hangzhou', salary: 20000, months: 15, extra: 0, signOn: 18000, equity: 0, baseMode: 'salary', fund: 12, supp: 0, deduct: 1500, hours: 54 },
+        b: { name: 'Offer B · 深圳外企 WLB 22k×14', city: 'shenzhen', salary: 22000, months: 14, extra: 10000, signOn: 10000, equity: 0, baseMode: 'salary', fund: 10, supp: 0, deduct: 1500, hours: 40, switchCost: 0 }
+      }
+    };
+
+    function round2(n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; }
+    function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+    function fmtInt(n) { return '¥' + Math.round(Number(n || 0)).toLocaleString('zh-CN'); }
+    function fmtSigned(n) {
+      const v = Math.round(Number(n || 0));
+      return (v >= 0 ? '+' : '-') + '¥' + Math.abs(v).toLocaleString('zh-CN');
+    }
+
+    function calcCompTax(taxable) {
+      const t = Math.max(0, Number(taxable) || 0);
+      if (t <= 0) return { tax: 0, rate: 0 };
+      const b = ANNUAL_TAX_BRACKETS.find((x) => t <= x.limit);
+      return { tax: round2(Math.max(0, t * b.rate - b.quick)), rate: b.rate };
+    }
+
+    function calcBonusTax(bonus) {
+      const amt = Math.max(0, Number(bonus) || 0);
+      if (amt <= 0) return { tax: 0, rate: 0, trap: null };
+      const b = BONUS_MONTHLY_BRACKETS.find((x) => amt / 12 <= x.limit);
+      const trap = BONUS_TRAP_ZONES.find((z) => amt >= z.from && amt <= z.to) || null;
+      return { tax: round2(Math.max(0, amt * b.rate - b.quick)), rate: b.rate, trap };
+    }
+
+    function calcOffer(raw) {
+      const preset = CITY_PRESETS[raw.city] || CITY_PRESETS.shanghai;
+      const sal = Math.max(0, Number(raw.salary) || 0);
+      const months = clamp(Number(raw.months) || 12, 12, 36);
+      const extra = Math.max(0, Number(raw.extra) || 0);
+      const signOn = Math.max(0, Number(raw.signOn) || 0);
+      const equity = Math.max(0, Number(raw.equity) || 0);
+      const fundRate = clamp(Number(raw.fund) || 0, 0, 12);
+      const suppRate = clamp(Number(raw.supp) || 0, 0, 12);
+      const deductMonthly = Math.max(0, Number(raw.deduct) || 0);
+      const hours = clamp(Number(raw.hours) || 45, 10, 100);
+      const switchCost = Math.max(0, Number(raw.switchCost) || 0);
+
+      const annualBase = round2(sal * 12);
+      const annualBonus = round2(sal * Math.max(0, months - 12) + extra);
+      const annualGross = round2(annualBase + annualBonus + signOn + equity);
+
+      const socialBase = raw.baseMode === 'min' ? preset.socialMin : clamp(sal, preset.socialMin, preset.socialMax);
+      const fundBase = raw.baseMode === 'min' ? preset.fundMin : clamp(sal, preset.fundMin, preset.fundMax);
+
+      const mSocial = round2(socialBase * (preset.socialRatePersonal / 100) + preset.socialFixedMonthly);
+      const mFund = round2(fundBase * ((fundRate + suppRate) / 100));
+      const annualSocial = round2(mSocial * 12);
+      const annualFundPersonal = round2(mFund * 12);
+      const annualBilateralFund = round2(annualFundPersonal * 2);
+      const annualDedSocialFund = round2(annualSocial + annualFundPersonal);
+
+      const totalDed = round2(60000 + annualDedSocialFund + deductMonthly * 12);
+      const equityTax = equity > 0 ? calcCompTax(equity).tax : 0;
+
+      // Strategy A: Separate bonus
+      const salTaxSep = calcCompTax(Math.max(0, annualBase + signOn - totalDed)).tax;
+      const bonTaxSepObj = calcBonusTax(annualBonus);
+      const taxSep = round2(salTaxSep + bonTaxSepObj.tax + equityTax);
+
+      // Strategy B: Merged bonus
+      const taxMerged = round2(calcCompTax(Math.max(0, annualBase + annualBonus + signOn - totalDed)).tax + equityTax);
+
+      const optimal = taxSep <= taxMerged ? 'separate' : 'merged';
+      const annualTax = optimal === 'separate' ? taxSep : taxMerged;
+      const taxSaved = round2(Math.abs(taxMerged - taxSep));
+
+      const annualNetCash = round2(annualGross - annualDedSocialFund - annualTax);
+      const monthlyAvgNet = round2(annualNetCash / 12);
+      const annualNetWealth = round2(annualNetCash + annualBilateralFund);
+      const annualHours = round2(hours * 50);
+      const hourlyCash = annualHours > 0 ? round2(annualNetCash / annualHours) : 0;
+      const hourlyWealth = annualHours > 0 ? round2(annualNetWealth / annualHours) : 0;
+      const effTaxRate = annualGross > 0 ? round2((annualTax / annualGross) * 100) : 0;
+
+      return {
+        raw, preset, annualBase, annualBonus, annualGross, annualSocial, annualFundPersonal,
+        annualBilateralFund, annualDedSocialFund, annualTax, optimal, taxSaved, effTaxRate,
+        annualNetCash, monthlyAvgNet, annualNetWealth, hourlyCash, hourlyWealth,
+        firstYearAfterSwitch: round2(annualNetCash - switchCost),
+        trap: optimal === 'separate' && bonTaxSepObj.trap ? bonTaxSepObj.trap : null
+      };
+    }
+
+    function solveReqMonthly(rawB, baselineNetCash, gainPct) {
+      const target = round2(baselineNetCash * (1 + gainPct / 100));
+      if (target <= 0) return 0;
+      let lo = 0;
+      let hi = Math.max(50000, (Number(rawB.salary) || 20000) * 4);
+      let guard = 0;
+      while (calcOffer({ ...rawB, salary: hi }).annualNetCash < target && guard < 20) { hi *= 2; guard++; }
+      for (let i = 0; i < 42; i++) {
+        const mid = (lo + hi) / 2;
+        if (calcOffer({ ...rawB, salary: mid }).annualNetCash >= target) hi = mid;
+        else lo = mid;
+      }
+      return Math.ceil(hi / 100) * 100;
+    }
+
+    function populateCities() {
+      const opts = Object.values(CITY_PRESETS).map((c) => `<option value="${c.id}">${c.name}</option>`).join('');
+      document.getElementById('aCity').innerHTML = opts;
+      document.getElementById('bCity').innerHTML = opts;
+    }
+
+    function fillOffer(prefix, data) {
+      document.getElementById(prefix + 'Name').value = data.name;
+      document.getElementById(prefix + 'City').value = data.city;
+      document.getElementById(prefix + 'Salary').value = data.salary;
+      document.getElementById(prefix + 'Months').value = data.months;
+      document.getElementById(prefix + 'ExtraBonus').value = data.extra;
+      document.getElementById(prefix + 'SignOn').value = data.signOn;
+      document.getElementById(prefix + 'Equity').value = data.equity;
+      document.getElementById(prefix + 'BaseMode').value = data.baseMode;
+      document.getElementById(prefix + 'FundRate').value = data.fund;
+      document.getElementById(prefix + 'SuppFund').value = data.supp;
+      document.getElementById(prefix + 'Deduct').value = data.deduct;
+      document.getElementById(prefix + 'Hours').value = data.hours;
+      if (prefix === 'b') document.getElementById('bSwitchCost').value = data.switchCost || 0;
+    }
+
+    function readOffer(prefix) {
+      return {
+        name: document.getElementById(prefix + 'Name').value.trim() || (prefix === 'a' ? 'Offer A' : 'Offer B'),
+        city: document.getElementById(prefix + 'City').value,
+        salary: Number(document.getElementById(prefix + 'Salary').value) || 0,
+        months: Number(document.getElementById(prefix + 'Months').value) || 12,
+        extra: Number(document.getElementById(prefix + 'ExtraBonus').value) || 0,
+        signOn: Number(document.getElementById(prefix + 'SignOn').value) || 0,
+        equity: Number(document.getElementById(prefix + 'Equity').value) || 0,
+        baseMode: document.getElementById(prefix + 'BaseMode').value,
+        fund: Number(document.getElementById(prefix + 'FundRate').value) || 0,
+        supp: Number(document.getElementById(prefix + 'SuppFund').value) || 0,
+        deduct: Number(document.getElementById(prefix + 'Deduct').value) || 0,
+        hours: Number(document.getElementById(prefix + 'Hours').value) || 45,
+        switchCost: prefix === 'b' ? (Number(document.getElementById('bSwitchCost').value) || 0) : 0
+      };
+    }
+
+    let lastSummary = '';
+
+    function renderStackedSvg(resA, resB) {
+      const W = 740, H = 175, padL = 165, padR = 95, barH = 34;
+      const maxVal = Math.max(1, resA.annualGross + resA.annualFundPersonal, resB.annualGross + resB.annualFundPersonal);
+      const plotW = W - padL - padR;
+      const sw = (v) => (Math.max(0, v) / maxVal) * plotW;
+
+      function barRow(res, y, label) {
+        const segs = [
+          { v: res.annualNetCash, c: '#10b981', name: '实发净现金' },
+          { v: res.annualBilateralFund, c: '#38bdf8', name: '双边公积金' },
+          { v: res.annualTax, c: '#f43f5e', name: '全年个税' },
+          { v: res.annualSocial, c: '#f59e0b', name: '个人社保' }
+        ];
+        let x = padL;
+        let rects = '';
+        for (const s of segs) {
+          const w = sw(s.v);
+          rects += `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${barH}" fill="${s.c}" />`;
+          if (w > 54) {
+            rects += `<text x="${(x + w / 2).toFixed(1)}" y="${y + 21}" text-anchor="middle" fill="#061018" font-size="10.5" font-weight="800">${Math.round(s.v / 1000)}k</text>`;
+          }
+          x += w;
+        }
+        const safeLbl = label.length > 14 ? label.slice(0, 14) + '…' : label;
+        return `
+          <text x="${padL - 10}" y="${y + 21}" text-anchor="end" fill="#e2e8f0" font-size="12" font-weight="700">${safeLbl}</text>
+          ${rects}
+          <text x="${(x + 8).toFixed(1)}" y="${y + 21}" fill="#93a7c0" font-size="11" font-family="monospace">总包 ${Math.round(res.annualGross / 1000)}k</text>`;
+      }
+
+      document.getElementById('compareSvgBox').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="双Offer税前总包去向堆叠对比图">
+          ${barRow(resA, 22, resA.raw.name)}
+          ${barRow(resB, 78, resB.raw.name)}
+          <g transform="translate(${padL}, 136)">
+            <rect x="0" y="0" width="12" height="12" rx="3" fill="#10b981" /><text x="17" y="10" fill="#cbd5e1" font-size="11">税后实发净现金</text>
+            <rect x="125" y="0" width="12" height="12" rx="3" fill="#38bdf8" /><text x="142" y="10" fill="#cbd5e1" font-size="11">双边免税公积金</text>
+            <rect x="255" y="0" width="12" height="12" rx="3" fill="#f43f5e" /><text x="272" y="10" fill="#cbd5e1" font-size="11">全年个人所得税</text>
+            <rect x="380" y="0" width="12" height="12" rx="3" fill="#f59e0b" /><text x="397" y="10" fill="#cbd5e1" font-size="11">个人社保缴纳</text>
+          </g>
+        </svg>`;
+    }
+
+    function computeAll() {
+      const rawA = readOffer('a');
+      const rawB = readOffer('b');
+      const resA = calcOffer(rawA);
+      const resB = calcOffer(rawB);
+
+      document.getElementById('aCityNote').textContent = '📍 ' + resA.preset.name + '：' + resA.preset.note;
+      document.getElementById('bCityNote').textContent = '📍 ' + resB.preset.name + '：' + resB.preset.note;
+
+      // Bonus trap alerts
+      const traps = [];
+      if (resA.trap) traps.push(`<strong>${rawA.name}</strong> 年终奖 <strong>${fmtInt(resA.annualBonus)}</strong> 命中 <strong>${resA.trap.note}</strong>（建议封顶 ${fmtInt(resA.trap.safeCap)}，超出部分并入月薪/补贴）`);
+      if (resB.trap) traps.push(`<strong>${rawB.name}</strong> 年终奖 <strong>${fmtInt(resB.annualBonus)}</strong> 命中 <strong>${resB.trap.note}</strong>（建议与 HR 谈妥将超额部分转为月薪/签字费）`);
+      document.getElementById('trapContainer').innerHTML = traps.length
+        ? `<div class="trap-alert">⚠️ <strong>2027 年终奖计税盲区预警：</strong><br/>${traps.join('<br/>')}</div>`
+        : '';
+
+      const cashDiff = round2(resB.annualNetCash - resA.annualNetCash);
+      const cashDiffPct = resA.annualNetCash > 0 ? round2((cashDiff / resA.annualNetCash) * 100) : 0;
+      const wealthDiff = round2(resB.annualNetWealth - resA.annualNetWealth);
+      const hourlyDiff = round2(resB.hourlyCash - resA.hourlyCash);
+      const paybackMonths = rawB.switchCost > 0
+        ? (cashDiff > 0 ? round2(rawB.switchCost / (cashDiff / 12)) : Infinity)
+        : 0;
+
+      const grossDiffPct = resA.annualGross > 0 ? round2(((resB.annualGross - resA.annualGross) / resA.annualGross) * 100) : 0;
+      document.getElementById('verdictBanner').innerHTML = `
+        <div class="verdict-title">
+          ${cashDiff >= 0 ? '🏆 净现金胜出：' + rawB.name : '🛡️ 净现金胜出：' + rawA.name}
+          （税后净现金 ${fmtSigned(cashDiff)} / 年，${cashDiffPct >= 0 ? '+' : ''}${cashDiffPct}% vs 税前涨幅 ${grossDiffPct >= 0 ? '+' : ''}${grossDiffPct}%）
+        </div>
+        <div class="verdict-sub">
+          双边公积金+净现金总财富差额 <strong>${fmtSigned(wealthDiff)}/年</strong> ·
+          真实有效时薪 <strong>¥${resA.hourlyCash.toFixed(1)}/h</strong> vs <strong>¥${resB.hourlyCash.toFixed(1)}/h</strong>（${hourlyDiff >= 0 ? '+¥' : '-¥'}${Math.abs(hourlyDiff).toFixed(1)}/h）
+          ${rawB.switchCost > 0 ? ` · 弃奖/迁移成本 ${fmtInt(rawB.switchCost)} 需 <strong>${Number.isFinite(paybackMonths) ? paybackMonths.toFixed(1) + ' 个月' : '无法回本'}</strong> 回本` : ''}
+        </div>`;
+
+      const bWins = resB.annualNetCash >= resA.annualNetCash;
+      function cardHtml(res, isWinner, isB) {
+        return `<article class="res-card ${isWinner ? 'winner' : ''}">
+          <div class="res-head">
+            <h4 style="margin:0;font-size:15.5px;">${res.raw.name}</h4>
+            <span class="res-badge">${isWinner ? '★ 税后实发更高' : (isB ? '对比目标' : '基准参照')}</span>
+          </div>
+          <div class="big-cash">${fmtInt(res.annualNetCash)}</div>
+          <div class="big-sub">全年税后实发净现金 · 月均实得 ${fmtInt(res.monthlyAvgNet)}/月</div>
+          <div class="kv"><span>税前年度总包（含年终/补贴/股票）</span><strong>${fmtInt(res.annualGross)}</strong></div>
+          <div class="kv"><span>年度总净财富（实发现金 + 双边公积金）</span><strong class="delta-pos">${fmtInt(res.annualNetWealth)}</strong></div>
+          <div class="kv"><span>真实有效时薪（按 ${res.raw.hours}h/周 × 50周）</span><strong style="color:#7dd3fc;">¥${res.hourlyCash.toFixed(1)}/h（含公积金 ¥${res.hourlyWealth.toFixed(1)}/h）</strong></div>
+          <div class="kv"><span>双边免税公积金（个人+公司）</span><strong>${fmtInt(res.annualBilateralFund)}/年</strong></div>
+          <div class="kv"><span>个人社保缴纳（养老+医保+失业）</span><strong>-${fmtInt(res.annualSocial)}/年</strong></div>
+          <div class="kv"><span>全年个人所得税（${res.optimal === 'separate' ? '年终奖单独计税更优' : '并入综合所得更优'}）</span><strong class="delta-neg">-${fmtInt(res.annualTax)}（${res.effTaxRate}%）</strong></div>
+          ${isB && res.raw.switchCost > 0 ? `<div class="kv"><span>首年扣除弃奖成本后实得净现金</span><strong>${fmtInt(res.firstYearAfterSwitch)}</strong></div>` : ''}
+        </article>`;
+      }
+
+      document.getElementById('resultGrid').innerHTML = cardHtml(resA, !bWins, false) + cardHtml(resB, bWins, true);
+      renderStackedSvg(resA, resB);
+
+      const reqBE = solveReqMonthly(rawB, resA.annualNetCash, 0);
+      const req15 = solveReqMonthly(rawB, resA.annualNetCash, 15);
+      const req25 = solveReqMonthly(rawB, resA.annualNetCash, 25);
+      document.getElementById('negGrid').innerHTML = `
+        <div class="neg-box">
+          <small>税后净现金平手底线</small>
+          <div class="val">${fmtInt(reqBE)}/月</div>
+          <div class="sub">低于此月薪等于降薪跳槽</div>
+        </div>
+        <div class="neg-box">
+          <small>真实税后净涨 +15% 目标</small>
+          <div class="val" style="color:#34d399;">${fmtInt(req15)}/月</div>
+          <div class="sub">稳健跳槽建议起谈线</div>
+        </div>
+        <div class="neg-box">
+          <small>真实税后净涨 +25% 目标</small>
+          <div class="val" style="color:#fbbf24;">${fmtInt(req25)}/月</div>
+          <div class="sub">高性价比换岗冲刺目标</div>
+        </div>`;
+
+      lastSummary = [
+        '【2027 跳槽 Offer 税后精算对比 · 薪跃 2027】',
+        `${rawA.name}（${resA.preset.name}）：税前 ${fmtInt(resA.annualGross)} -> 税后净现金 ${fmtInt(resA.annualNetCash)}，总净财富 ${fmtInt(resA.annualNetWealth)}，有效时薪 ¥${resA.hourlyCash.toFixed(1)}/h`,
+        `${rawB.name}（${resB.preset.name}）：税前 ${fmtInt(resB.annualGross)} -> 税后净现金 ${fmtInt(resB.annualNetCash)}，总净财富 ${fmtInt(resB.annualNetWealth)}，有效时薪 ¥${resB.hourlyCash.toFixed(1)}/h`,
+        `差额：税后净现金 ${fmtSigned(cashDiff)}/年（${cashDiffPct}%），总净财富 ${fmtSigned(wealthDiff)}/年；谈薪反推底线：平手 ${fmtInt(reqBE)}/月 | +15% 需 ${fmtInt(req15)}/月 | +25% 需 ${fmtInt(req25)}/月`
+      ].join('\n');
+    }
+
+    function loadScene(sceneKey) {
+      const s = SCENES[sceneKey];
+      fillOffer('a', s.a);
+      fillOffer('b', s.b);
+      computeAll();
+    }
+
+    populateCities();
+
+    ['aName','aCity','aSalary','aMonths','aExtraBonus','aSignOn','aEquity','aBaseMode','aFundRate','aSuppFund','aDeduct','aHours',
+     'bName','bCity','bSalary','bMonths','bExtraBonus','bSignOn','bEquity','bBaseMode','bFundRate','bSuppFund','bDeduct','bHours','bSwitchCost'].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', computeAll);
+      el.addEventListener('change', () => {
+        if (id === 'aCity') document.getElementById('aFundRate').value = CITY_PRESETS[el.value].defaultFundRate;
+        if (id === 'bCity') document.getElementById('bFundRate').value = CITY_PRESETS[el.value].defaultFundRate;
+        computeAll();
+      });
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadScene(btn.dataset.scene);
+      });
+    });
+
+    document.getElementById('btnCopyOffer').addEventListener('click', async () => {
+      const btn = document.getElementById('btnCopyOffer');
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+        btn.textContent = '✅ 已复制对比结论';
+      } catch {
+        btn.textContent = '⚠️ 请手动复制上方数据';
+      }
+      setTimeout(() => { btn.textContent = '📋 复制 Offer 精算结论'; }, 2200);
+    });
+
+    loadScene('sh_jump');
+  </script>
+</body>
+</html>

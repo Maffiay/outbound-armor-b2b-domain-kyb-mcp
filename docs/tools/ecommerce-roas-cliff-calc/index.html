@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 抖店/拼多多/TikTok 真实保本 ROAS 与退货率测算器（2.14 伪保本 vs 5.54 真保本）</title>
+  <meta name="description" content="免费纯本地 2027 电商真实保本 ROAS 与退货率精算器：支持抖店、拼多多、天猫淘宝、TikTok Shop（马来/美区/英区）与 Amazon FBA，一键揭穿 2.14 伪保本 vs 5.54 真保本陷阱，实时输出单笔纯付费净利、保本 ACOS、最高 CPA 红线与退货断崖曲线。" />
+  <meta name="keywords" content="2027保本ROAS计算器,抖店退货率保本ROI,千川保本投产比,拼多多仅退款利润测算,TikTok Shop保本ROAS,Amazon FBA保本ACOS,电商单笔利润瀑布图" />
+  <link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/ecommerce-roas-cliff-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 抖店/拼多多/TikTok 真实保本 ROAS 与退货率测算器" />
+  <meta property="og:description" content="100% 浏览器离线零上传，戳破 1÷毛利率伪保本幻觉：完整计入退货率、秒退、仅退款、运费险、退货折损与跨境汇损。" />
+  <meta property="og:url" content="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/ecommerce-roas-cliff-calc/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 抖店/拼多多/TikTok 真实保本 ROAS 与退货率测算器" />
+  <meta name="twitter:description" content="实测 2.14 伪保本 vs 5.54 真保本，一键算出真实保本 ROAS、最高出价 CPA 与单笔净利。" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 抖店/拼多多/TikTok 真实保本 ROAS 与退货率测算器",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Client-Side)",
+    "inLanguage": "zh-CN",
+    "url": "https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/ecommerce-roas-cliff-calc/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CNY"
+    },
+    "description": "面向抖店、拼多多、天猫淘宝、TikTok Shop 与 Amazon FBA 卖家的纯本地真实保本 ROAS 与退货率断崖测算器，精确核算沉没运费、运费险、仅退款货损、退货折损、平台/达人佣金与跨境汇损。"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1017;
+      --surface: #121a26;
+      --surface-2: #182334;
+      --border: #253449;
+      --text: #eef4fb;
+      --muted: #93a7bf;
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --red: #f43f5e;
+      --red-dim: rgba(244, 63, 94, 0.15);
+      --sky: #38bdf8;
+      --sky-dim: rgba(56, 189, 248, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(920px 440px at 90% -8%, rgba(244, 63, 94, 0.14), transparent 58%),
+        radial-gradient(760px 380px at 8% -6%, rgba(16, 185, 129, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+    }
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 18px 68px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #e11d48, #f59e0b);
+      display: grid; place-items: center; font-weight: 900; font-size: 13px; color: #fff;
+      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.28);
+    }
+    .brand h1 { margin: 0; font-size: 17px; }
+    .brand small { display: block; font-size: 12px; color: var(--muted); }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border-radius: 9px; font-weight: 600; font-size: 13px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      cursor: pointer; transition: 0.15s ease; text-decoration: none !important;
+    }
+    .btn:hover { border-color: var(--emerald); background: #213046; }
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: #34d399; color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-amber {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border-color: #fbbf24; color: #161000;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--red-dim); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.42);
+    }
+    .pill.emerald {
+      background: var(--emerald-dim); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.38);
+    }
+    .hero { padding: 24px 0 16px; }
+    .hero h2 { margin: 12px 0 8px; font-size: clamp(23px, 3.6vw, 35px); line-height: 1.18; }
+    .hero p { margin: 0; color: var(--muted); max-width: 880px; font-size: 14.2px; }
+    .platform-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .plat-btn {
+      background: var(--surface); border: 1px solid var(--border); color: #cbd5e1;
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .plat-btn:hover { border-color: var(--sky); color: #fff; }
+    .plat-btn.active {
+      border-color: var(--emerald); background: var(--emerald-dim); color: #6ee7b7;
+    }
+    .plat-btn.hot { border-color: rgba(244, 63, 94, 0.48); color: #fda4af; }
+    .plat-btn.hot.active { background: var(--red-dim); border-color: var(--red); color: #ffe4e6; }
+    .fee-note {
+      margin-top: 10px; padding: 9px 12px; border-radius: 9px;
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 12.2px; color: #bae6fd;
+    }
+    .grid-main { display: grid; grid-template-columns: 385px 1fr; gap: 18px; align-items: start; margin-top: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; margin-bottom: 16px;
+    }
+    .card h3 {
+      margin: 0 0 10px; font-size: 15.5px; display: flex; justify-content: space-between;
+      align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .sub-group {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--sky);
+      text-transform: uppercase; margin: 12px 0 8px; padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .sub-group:first-of-type { border-top: none; margin-top: 4px; padding-top: 0; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 8px; }
+    .field label {
+      display: flex; justify-content: space-between; gap: 4px;
+      font-size: 11.8px; font-weight: 600; color: #cbd5e1; margin-bottom: 4px;
+    }
+    .field label span { color: var(--muted); font-weight: 400; font-size: 11px; }
+    .field input {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 14px; font-family: var(--mono); font-weight: 700;
+    }
+    .field input:focus { outline: none; border-color: var(--emerald); }
+    .hidden { display: none !important; }
+    .shock-banner {
+      border-radius: 14px; padding: 16px 18px; margin-bottom: 16px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .shock-banner.bleeding {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(18, 26, 38, 0.94));
+      border-color: rgba(244, 63, 94, 0.62);
+    }
+    .shock-banner.dead_sku {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.28), rgba(18, 26, 38, 0.96));
+      border-color: #fb7185;
+    }
+    .shock-banner.watch {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(18, 26, 38, 0.94));
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .shock-banner.scale {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(18, 26, 38, 0.94));
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+    .shock-row {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center;
+      margin-bottom: 10px;
+    }
+    .roas-box {
+      background: rgba(11, 16, 23, 0.65); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .roas-box small { display: block; font-size: 11.5px; color: var(--muted); }
+    .roas-box .num { font-family: var(--mono); font-size: 26px; font-weight: 900; line-height: 1.2; margin-top: 2px; }
+    .roas-box.naive .num { color: #94a3b8; text-decoration: line-through; text-decoration-color: rgba(244, 63, 94, 0.8); }
+    .roas-box.real .num { color: #fb7185; }
+    .roas-box.real.good .num { color: #34d399; }
+    .vs-pill {
+      font-family: var(--mono); font-size: 12px; font-weight: 800; padding: 5px 10px;
+      border-radius: 999px; background: rgba(244, 63, 94, 0.2); color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.45); white-space: nowrap;
+    }
+    .verdict-text { font-size: 13.5px; color: #f1f5f9; }
+    .verdict-text strong { color: #fff; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 13px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--muted); }
+    .kpi-val { font-family: var(--mono); font-size: 20px; font-weight: 800; margin: 3px 0 2px; color: #fff; }
+    .kpi-val.pos { color: #34d399; }
+    .kpi-val.neg { color: #fb7185; }
+    .kpi-val.warn { color: #fbbf24; }
+    .kpi-sub { font-size: 11.2px; color: var(--muted); }
+    .svg-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; overflow-x: auto; }
+    .wf-list { display: flex; flex-direction: column; gap: 7px; }
+    .wf-row { display: grid; grid-template-columns: 135px 1fr 86px; gap: 10px; align-items: center; font-size: 12.2px; }
+    .wf-bar-bg { height: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .wf-bar { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+    .wf-val { text-align: right; font-family: var(--mono); font-weight: 700; }
+    .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .insight {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px 13px;
+      font-size: 12.4px; color: #cbd5e1;
+    }
+    .insight h4 { margin: 0 0 6px; font-size: 13px; color: #fff; }
+    .insight.danger { border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.09); }
+    .insight.scale { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.09); }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(245, 158, 11, 0.1) 55%, var(--surface));
+      border: 1px solid rgba(16, 185, 129, 0.5); border-radius: 16px; padding: 22px 24px;
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: center; margin-top: 8px;
+    }
+    .cta-box h3 { margin: 0 0 8px; font-size: 19px; display: block; }
+    .cta-list { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: #d1fae5; }
+    .cta-list li { margin-bottom: 4px; }
+    .price-card {
+      background: rgba(11, 16, 23, 0.78); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; text-align: center;
+    }
+    .price-tag { font-family: var(--mono); font-size: 28px; font-weight: 900; color: #34d399; }
+    .price-sub { font-size: 12px; color: var(--muted); margin: 2px 0 12px; }
+    .cta-actions { display: flex; flex-direction: column; gap: 8px; }
+    footer {
+      margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted);
+    }
+    @media (max-width: 980px) {
+      .grid-main, .kpi-grid, .insight-grid, .cta-box { grid-template-columns: 1fr; }
+      .shock-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">ROAS</div>
+        <div>
+          <h1>2027 抖店/拼多多/TikTok 真实保本 ROAS 与退货率测算器</h1>
+          <small>100% 浏览器纯本地计算 · 进货底价与佣金零上传 · 覆盖国内 + 跨境 7 大电商平台</small>
+        </div>
+      </div>
+      <div class="nav">
+        <a class="btn" href="../">&larr; 返回免费工具合集</a>
+        <a class="btn btn-primary" href="#workbench-pro">升级多 SKU 离线商业工作台</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="pill">电商投手防破产核心工具 · 揭穿 2.14 伪保本 vs 5.54 真保本</span>
+      <h2>千川投产跑 4.50 以为在爆赚，算完退货率竟每单倒贴 &yen;8.28？</h2>
+      <p>
+        老公式 <code>1 &divide; 毛利率</code> 漏算了<strong>发货后退货沉没运费、运费险、仅退款 100% 货值全损、退货二次折损、平台+达人佣金与跨境汇损</strong>。
+        切换下方 7 大平台模板或输入你的真实参数，1 秒测出<strong>财务级真实保本 ROAS</strong>、<strong>最高出价 CPA 红线</strong>与<strong>退货率断崖曲线</strong>。
+      </p>
+      <div class="platform-bar" id="platformBar" aria-label="7大电商平台预设"></div>
+      <div class="fee-note" id="feeNoteBox"></div>
+    </section>
+
+    <div class="grid-main">
+      <!-- INPUT PANEL -->
+      <aside class="card">
+        <h3>单品核心参数 <span id="currencyBadge" style="font-size:12px;color:#6ee7b7;font-family:var(--mono);">CNY (¥)</span></h3>
+
+        <div class="sub-group">1. 售价与供应链成本</div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="inpPrice">实付客单价 <span id="lblSymPrice">¥</span></label>
+            <input id="inpPrice" type="number" min="0.01" step="1" />
+          </div>
+          <div class="field" id="wrapFx">
+            <label for="inpFx">汇率 <span>对 CNY</span></label>
+            <input id="inpFx" type="number" min="0.01" step="0.05" />
+          </div>
+          <div class="field">
+            <label for="inpCogs">采购成本 <span>¥/件</span></label>
+            <input id="inpCogs" type="number" min="0" step="1" />
+          </div>
+          <div class="field" id="wrapFirstMile">
+            <label for="inpFirstMile">跨境头程关税 <span>¥/件</span></label>
+            <input id="inpFirstMile" type="number" min="0" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="inpShipOut">发货物流/尾程 <span id="lblSymShip">¥</span></label>
+            <input id="inpShipOut" type="number" min="0" step="0.2" />
+          </div>
+          <div class="field">
+            <label for="inpPack">包材+运费险+杂费 <span>¥/发货单</span></label>
+            <input id="inpPack" type="number" min="0" step="0.2" />
+          </div>
+        </div>
+
+        <div class="sub-group">2. 退货黑洞与折损（核心杠杆）</div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="inpReturn">发货后退货率 <span>%</span></label>
+            <input id="inpReturn" type="number" min="0" max="95" step="1" />
+          </div>
+          <div class="field">
+            <label for="inpCancel">发货前秒退率 <span>%</span></label>
+            <input id="inpCancel" type="number" min="0" max="95" step="1" />
+          </div>
+          <div class="field">
+            <label for="inpRefundOnly">仅退款率 <span>% 货损100%</span></label>
+            <input id="inpRefundOnly" type="number" min="0" max="95" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="inpDamage">退货折损率 <span>% 报废率</span></label>
+            <input id="inpDamage" type="number" min="0" max="100" step="2" />
+          </div>
+          <div class="field">
+            <label for="inpRetHandle">退货处理/整烫 <span id="lblSymRet">¥</span></label>
+            <input id="inpRetHandle" type="number" min="0" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="inpMonthlyOrders">月预估单量 <span>单/月</span></label>
+            <input id="inpMonthlyOrders" type="number" min="0" step="100" />
+          </div>
+        </div>
+
+        <div class="sub-group">3. 平台扣点、税负与投流 ROAS</div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="inpPlatFee">平台佣金 <span>%</span></label>
+            <input id="inpPlatFee" type="number" min="0" max="60" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="inpAffFee">达人/联盟佣金 <span>%</span></label>
+            <input id="inpAffFee" type="number" min="0" max="60" step="1" />
+          </div>
+          <div class="field">
+            <label for="inpPayFee">支付/软件费 <span>%</span></label>
+            <input id="inpPayFee" type="number" min="0" max="30" step="0.2" />
+          </div>
+          <div class="field">
+            <label for="inpTax">综合税负/VAT <span>%</span></label>
+            <input id="inpTax" type="number" min="0" max="40" step="0.5" />
+          </div>
+          <div class="field" id="wrapFxLoss">
+            <label for="inpFxLoss">结汇汇损 <span>%</span></label>
+            <input id="inpFxLoss" type="number" min="0" max="15" step="0.2" />
+          </div>
+          <div class="field">
+            <label for="inpRoas">当前实投 ROAS <span>付费投产比</span></label>
+            <input id="inpRoas" type="number" min="0.1" step="0.1" />
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <button type="button" class="btn" id="btnCopy" style="width:100%;">📋 复制本单盈亏诊断报告（发团队/留档）</button>
+        </div>
+      </aside>
+
+      <!-- OUTPUT PANEL -->
+      <section>
+        <div id="shockBanner" class="shock-banner bleeding"></div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="card">
+          <h3>
+            退货率 &rarr; 真实保本 ROAS 指数断崖曲线
+            <span id="curveHint" style="font-size:12px;color:var(--muted);font-weight:400;"></span>
+          </h3>
+          <div class="svg-box" id="cliffSvgBox"></div>
+        </div>
+
+        <div class="card">
+          <h3>
+            单笔支付 GMV 利润瀑布拆解（统一折算 CNY）
+            <span id="wfSummary" style="font-size:12px;color:var(--muted);font-weight:400;"></span>
+          </h3>
+          <div class="wf-list" id="waterfallBox"></div>
+        </div>
+
+        <div class="card">
+          <h3>3 条立刻可落地的调优与止血指令</h3>
+          <div class="insight-grid" id="insightGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PRO UPGRADE CTA -->
+    <section class="cta-box" id="workbench-pro" aria-label="电商多SKU离线工作台升级推荐">
+      <div>
+        <span class="pill emerald" style="margin-bottom:8px;">单品算完保本线，全店几十上百个 SKU 怎么一键批量排雷？</span>
+        <h3>升级《2027 电商全平台利润与保本 ROI 离线精算工作台》&amp; 离线财务工具箱</h3>
+        <p style="margin:0;color:#cbd5e1;font-size:13.4px;">
+          本页免费版专注单 SKU 实时保本 ROAS 精算；需要管理整店多 SKU 利润表、双维红绿灯矩阵与多平台自动对账的运营/财务团队，可直接入手我们的离线永久买断工具：
+        </p>
+        <ul class="cta-list">
+          <li><strong>OfflineSheetPro v1.0 离线表格自动化工具箱（面包多现货秒发 &yen;29.9）</strong>：双击单文件 HTML 断网运行，支持多平台导出表一键合并去重、自动财务对账与多币种 SKU 利润核算</li>
+          <li><strong>全平台多 SKU 商业工作台（即将上线面包多 &yen;39.9）</strong>：含双维 7&times;7 SVG 红绿灯敏感度矩阵（客单价&times;退货率 / 退货率&times;ROAS）+ 3 套共 18 款行业 UTF-8 Excel CSV 批量模板</li>
+          <li><strong>100% 本地断网运行</strong>：进货成本、达人佣金与财务流水绝不上传第三方云端服务器</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div style="font-size:12px;color:#fbbf24;font-weight:700;">现货买断 · 零订阅年费</div>
+        <div class="price-tag">&yen;29.9</div>
+        <div class="price-sub">OfflineSheetPro 跨境运营与财务离线工具箱（面包多自动秒发）</div>
+        <div class="cta-actions">
+          <a id="ctaPrimary" class="btn btn-primary" href="https://mbd.pub/o/bread/YZaZmZ1raw==" target="_blank" rel="noopener noreferrer">立即购买 OfflineSheetPro &yen;29.9（面包多秒发）&rarr;</a>
+          <a class="btn btn-amber" href="../#mbd-store">查看全部 4 款面包多现货工具</a>
+          <a class="btn" href="../">返回全部 13 款免费工具</a>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">微信/支付宝付款后自动下载完整 ZIP，Win/Mac 浏览器双击即用。</div>
+      </div>
+    </section>
+
+    <footer>
+      <div>2027 电商真实保本 ROAS 与退货率测算器 · 纯本地财务模型测算参考，具体平台扣点以各平台当期结算账单为准。</div>
+      <div><a href="../">Free Tools Hub</a> &middot; <a href="../china-2027-offer-net-calc/">Offer 税后对比器</a> &middot; <a href="../china-2027-bonus-tax-calc/">年终奖盲区精算</a></div>
+    </footer>
+  </div>
+
+  <script>
+    const CHECKOUT_CONFIG = {
+      workbenchLiveUrl: 'CHECKOUT_URL_SLOT',
+      offlineSheetProLiveUrl: 'https://mbd.pub/o/bread/YZaZmZ1raw=='
+    };
+
+    (function wireCheckout() {
+      const el = document.getElementById('ctaPrimary');
+      const wb = String(CHECKOUT_CONFIG.workbenchLiveUrl || '').trim();
+      if (wb && wb !== 'CHECKOUT_URL_SLOT' && /^https?:\/\//i.test(wb)) {
+        el.href = wb;
+      } else {
+        el.href = CHECKOUT_CONFIG.offlineSheetProLiveUrl;
+      }
+    })();
+
+    // Exact 1:1 accounting presets from 38-ecommerce-roi-workbench/src/roi-engine.mjs
+    const PLATFORM_PRESETS = {
+      douyin: {
+        id: 'douyin', shortName: '🔥 抖店女装 (2.14 vs 5.54)', name: '抖音小店', currency: 'CNY', symbol: '¥', isCrossBorder: false, hot: true,
+        feeNote: '抖店类目佣金 2%–5%（服饰 5%）+ 精选联盟达人佣金 10%；运费险 ¥3.2 + 快递 ¥4.5 + 包材 ¥2.5 + 杂费 ¥1.0 按每笔发货单刚性扣除。',
+        defaults: { priceLocal: 199, fxRate: 1, cogsCny: 62, firstMileCny: 0, packTotalCny: 6.7, shippingOutLocal: 4.5, returnHandlingLocal: 1.5, cancelRatePct: 8, returnRatePct: 42, refundOnlyRatePct: 1, returnDamageRatePct: 8, platformFeePct: 5, affiliateFeePct: 10, paymentFeePct: 0, fxLossPct: 0, taxRatePct: 3, currentRoas: 4.5, monthlyOrders: 3000 }
+      },
+      pdd: {
+        id: 'pdd', shortName: '拼多多 3C 标品', name: '拼多多', currency: 'CNY', symbol: '¥', isCrossBorder: false, hot: false,
+        feeNote: '拼多多基础技术服务费 0.6% + 支付 0.4%，重点防范「发货后仅退款」3.5% 造成的 100% 货值与发货运费全损。',
+        defaults: { priceLocal: 59.9, fxRate: 1, cogsCny: 21, firstMileCny: 0, packTotalCny: 2.3, shippingOutLocal: 2.8, returnHandlingLocal: 1.0, cancelRatePct: 4, returnRatePct: 6, refundOnlyRatePct: 3.5, returnDamageRatePct: 15, platformFeePct: 0.6, affiliateFeePct: 0, paymentFeePct: 0.4, fxLossPct: 0, taxRatePct: 1.5, currentRoas: 3.2, monthlyOrders: 5000 }
+      },
+      tmall: {
+        id: 'tmall', shortName: '天猫/淘宝美妆', name: '天猫/淘宝', currency: 'CNY', symbol: '¥', isCrossBorder: false, hot: false,
+        feeNote: '淘宝与天猫均按确收订单收 0.6% 基础软件服务费；天猫另收 2%–5% 类目佣金（淘宝 C 店可将平台佣金改为 0%）。',
+        defaults: { priceLocal: 129, fxRate: 1, cogsCny: 32, firstMileCny: 0, packTotalCny: 5.3, shippingOutLocal: 3.8, returnHandlingLocal: 1.2, cancelRatePct: 5, returnRatePct: 14, refundOnlyRatePct: 1, returnDamageRatePct: 20, platformFeePct: 4.0, affiliateFeePct: 5, paymentFeePct: 0.6, fxLossPct: 0, taxRatePct: 3, currentRoas: 3.4, monthlyOrders: 2400 }
+      },
+      tiktok_my: {
+        id: 'tiktok_my', shortName: 'TikTok 马来 (MYR)', name: 'TikTok Shop 马来', currency: 'MYR', symbol: 'RM', isCrossBorder: true, hot: false,
+        feeNote: 'TikTok Shop 马来站佣金约 8% + 交易手续费 3.24%（含 SST）+ 达人 10%；跨境低客单退货折损率通常 60%–90%。',
+        defaults: { priceLocal: 54.9, fxRate: 1.65, cogsCny: 19.5, firstMileCny: 7.5, packTotalCny: 3.0, shippingOutLocal: 4.5, returnHandlingLocal: 2.0, cancelRatePct: 5, returnRatePct: 8, refundOnlyRatePct: 1.5, returnDamageRatePct: 75, platformFeePct: 8.0, affiliateFeePct: 10, paymentFeePct: 3.24, fxLossPct: 1.5, taxRatePct: 1.0, currentRoas: 3.8, monthlyOrders: 2800 }
+      },
+      tiktok_us: {
+        id: 'tiktok_us', shortName: 'TikTok 美区 (USD)', name: 'TikTok Shop 美区', currency: 'USD', symbol: '$', isCrossBorder: true, hot: false,
+        feeNote: 'TikTok Shop 美国站标准佣金 6%（含支付费），达人短视频/直播佣金普遍 10%–20%，尾程 FBT/USPS 约 $4.6/单。',
+        defaults: { priceLocal: 29.99, fxRate: 7.25, cogsCny: 34, firstMileCny: 18, packTotalCny: 5.5, shippingOutLocal: 4.6, returnHandlingLocal: 2.2, cancelRatePct: 4, returnRatePct: 10, refundOnlyRatePct: 2, returnDamageRatePct: 45, platformFeePct: 6.0, affiliateFeePct: 15, paymentFeePct: 0, fxLossPct: 1.2, taxRatePct: 0, currentRoas: 3.5, monthlyOrders: 1500 }
+      },
+      tiktok_uk: {
+        id: 'tiktok_uk', shortName: 'TikTok 英区 (GBP)', name: 'TikTok Shop 英区', currency: 'GBP', symbol: '£', isCrossBorder: true, hot: false,
+        feeNote: 'TikTok Shop 英国站标准佣金 9%，售价通常含 20% VAT（相当于含税售价 16.67% 代扣代缴税负），尾程约 £3.2/单。',
+        defaults: { priceLocal: 22.99, fxRate: 9.15, cogsCny: 24, firstMileCny: 16, packTotalCny: 4.5, shippingOutLocal: 3.2, returnHandlingLocal: 1.8, cancelRatePct: 4, returnRatePct: 11, refundOnlyRatePct: 1.5, returnDamageRatePct: 40, platformFeePct: 9.0, affiliateFeePct: 12, paymentFeePct: 0, fxLossPct: 1.2, taxRatePct: 16.67, currentRoas: 4.2, monthlyOrders: 1200 }
+      },
+      amazon_fba: {
+        id: 'amazon_fba', shortName: 'Amazon US FBA', name: 'Amazon FBA 北美', currency: 'USD', symbol: '$', isCrossBorder: true, hot: false,
+        feeNote: '亚马逊标准类目佣金 15%，FBA 尾程派送约 $4.75/单，同步自动折算保本 ACOS 与最高单笔 CPA。',
+        defaults: { priceLocal: 34.99, fxRate: 7.25, cogsCny: 42, firstMileCny: 22, packTotalCny: 7.5, shippingOutLocal: 4.75, returnHandlingLocal: 2.5, cancelRatePct: 2, returnRatePct: 9, refundOnlyRatePct: 1, returnDamageRatePct: 35, platformFeePct: 15.0, affiliateFeePct: 0, paymentFeePct: 0, fxLossPct: 1.0, taxRatePct: 0, currentRoas: 3.6, monthlyOrders: 1800 }
+      }
+    };
+
+    let activePlatform = 'douyin';
+    let lastReport = '';
+
+    function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+    function nval(id, fb = 0) {
+      const v = Number(document.getElementById(id).value);
+      return Number.isFinite(v) ? v : fb;
+    }
+
+    function calcOrder(inp) {
+      const preset = PLATFORM_PRESETS[inp.platform];
+      const fx = preset.isCrossBorder ? Math.max(0.01, inp.fxRate) : 1;
+      const grossGmv = inp.priceLocal * fx;
+      const rCancel = clamp(inp.cancelRatePct, 0, 95) / 100;
+      const rReturn = clamp(inp.returnRatePct, 0, 95) / 100;
+      const rRefundOnly = clamp(inp.refundOnlyRatePct, 0, 95) / 100;
+      const rDamage = clamp(inp.returnDamageRatePct, 0, 100) / 100;
+
+      const totalRefundRate = Math.min(1, rCancel + rReturn + rRefundOnly);
+      const shippedRate = Math.max(0, 1 - rCancel);
+      const effectiveRate = Math.max(0, 1 - totalRefundRate);
+
+      const effectiveRev = grossGmv * effectiveRate;
+      const refundDeduct = grossGmv - effectiveRev;
+
+      const landedUnit = inp.cogsCny + (preset.isCrossBorder ? inp.firstMileCny : 0);
+      const goodsCost = (effectiveRate + rRefundOnly + rReturn * rDamage) * landedUnit;
+
+      const shipOutCny = inp.shippingOutLocal * fx;
+      const retHandleCny = inp.returnHandlingLocal * fx;
+      // Note: packTotalCny bundles packaging + shippingInsurance + otherFixed per shipped order (exact sum match!)
+      const logisticsAndFixed = shippedRate * (shipOutCny + inp.packTotalCny) + rReturn * retHandleCny;
+
+      const platformFee = effectiveRev * (inp.platformFeePct / 100);
+      const affiliateFee = effectiveRev * (inp.affiliateFeePct / 100);
+      const paymentFee = effectiveRev * (inp.paymentFeePct / 100);
+      const channelFees = platformFee + affiliateFee + paymentFee;
+
+      const remittable = Math.max(0, effectiveRev - channelFees);
+      const fxLoss = preset.isCrossBorder ? remittable * (inp.fxLossPct / 100) : 0;
+      const taxCost = effectiveRev * (inp.taxRatePct / 100);
+      const taxAndFx = fxLoss + taxCost;
+
+      const preAdMargin = effectiveRev - (goodsCost + logisticsAndFixed + channelFees + taxAndFx);
+
+      // Naive (beginner) formula: ignores refunds, return shipping, shipping insurance (embedded in Douyin baseline 3.2), damage
+      // Match roi-engine.mjs exactly: naive deducts landedUnit + shipOutCny + packaging + otherFixed (excludes Douyin insurance ¥3.2)
+      const naiveIns = inp.platform === 'douyin' ? 3.2 : inp.platform === 'pdd' ? 0.6 : inp.platform === 'tmall' ? 1.6 : 0;
+      const naiveOtherFixed = inp.platform === 'douyin' ? 1.0 : inp.platform === 'pdd' ? 0.5 : inp.platform === 'tmall' ? 1.5 : 0;
+      const naiveNonInsPack = Math.max(0, inp.packTotalCny - naiveIns);
+      const naivePackOnly = Math.max(0, naiveNonInsPack - naiveOtherFixed);
+      const naiveFeeRate = (inp.platformFeePct + inp.affiliateFeePct + inp.paymentFeePct + inp.taxRatePct) / 100;
+      const naiveFx = preset.isCrossBorder ? Math.max(0, grossGmv * (1 - (inp.platformFeePct + inp.affiliateFeePct + inp.paymentFeePct) / 100)) * (inp.fxLossPct / 100) : 0;
+      const naiveMargin = grossGmv * (1 - naiveFeeRate) - landedUnit - shipOutCny - naiveNonInsPack - naiveFx;
+      const naiveRoas = naiveMargin > 0 ? grossGmv / naiveMargin : Infinity;
+
+      const isDead = preAdMargin <= 0 || effectiveRate <= 0;
+      const trueRoas = isDead ? Infinity : grossGmv / preAdMargin;
+      const breakevenAcos = isDead ? 0 : (preAdMargin / grossGmv) * 100;
+      const maxCpaCny = Math.max(0, preAdMargin);
+      const maxCpaLocal = maxCpaCny / fx;
+
+      const roas = Math.max(0.1, inp.currentRoas);
+      const adSpend = grossGmv / roas;
+      const netPaid = preAdMargin - adSpend;
+      const netMarginPct = grossGmv > 0 ? (netPaid / grossGmv) * 100 : 0;
+      const monthlyProfit = netPaid * inp.monthlyOrders;
+
+      const hiddenDrag = (rReturn + rRefundOnly) * (shipOutCny + naivePackOnly) + shippedRate * naiveIns + rReturn * retHandleCny + (rRefundOnly + rReturn * rDamage) * landedUnit;
+
+      let status = 'scale';
+      if (isDead) status = 'dead_sku';
+      else if (netPaid < -0.01) status = 'bleeding';
+      else if (netMarginPct < 5) status = 'watch';
+
+      return {
+        preset, fx, grossGmv, effectiveRate, refundDeduct, goodsCost, logisticsAndFixed,
+        channelFees, taxAndFx, preAdMargin, naiveRoas, trueRoas, isDead, breakevenAcos,
+        maxCpaCny, maxCpaLocal, roas, adSpend, netPaid, netMarginPct, monthlyProfit, hiddenDrag, status
+      };
+    }
+
+    function readInputs() {
+      const p = PLATFORM_PRESETS[activePlatform];
+      return {
+        platform: activePlatform,
+        priceLocal: Math.max(0.01, nval('inpPrice', p.defaults.priceLocal)),
+        fxRate: p.isCrossBorder ? Math.max(0.01, nval('inpFx', p.defaults.fxRate)) : 1,
+        cogsCny: Math.max(0, nval('inpCogs', p.defaults.cogsCny)),
+        firstMileCny: p.isCrossBorder ? Math.max(0, nval('inpFirstMile', p.defaults.firstMileCny)) : 0,
+        packTotalCny: Math.max(0, nval('inpPack', p.defaults.packTotalCny)),
+        shippingOutLocal: Math.max(0, nval('inpShipOut', p.defaults.shippingOutLocal)),
+        returnHandlingLocal: Math.max(0, nval('inpRetHandle', p.defaults.returnHandlingLocal)),
+        cancelRatePct: clamp(nval('inpCancel', p.defaults.cancelRatePct), 0, 95),
+        returnRatePct: clamp(nval('inpReturn', p.defaults.returnRatePct), 0, 95),
+        refundOnlyRatePct: clamp(nval('inpRefundOnly', p.defaults.refundOnlyRatePct), 0, 95),
+        returnDamageRatePct: clamp(nval('inpDamage', p.defaults.returnDamageRatePct), 0, 100),
+        platformFeePct: clamp(nval('inpPlatFee', p.defaults.platformFeePct), 0, 60),
+        affiliateFeePct: clamp(nval('inpAffFee', p.defaults.affiliateFeePct), 0, 60),
+        paymentFeePct: clamp(nval('inpPayFee', p.defaults.paymentFeePct), 0, 30),
+        fxLossPct: p.isCrossBorder ? clamp(nval('inpFxLoss', p.defaults.fxLossPct), 0, 15) : 0,
+        taxRatePct: clamp(nval('inpTax', p.defaults.taxRatePct), 0, 40),
+        currentRoas: Math.max(0.1, nval('inpRoas', p.defaults.currentRoas)),
+        monthlyOrders: Math.max(0, Math.round(nval('inpMonthlyOrders', p.defaults.monthlyOrders)))
+      };
+    }
+
+    function applyPreset(id) {
+      activePlatform = id;
+      const p = PLATFORM_PRESETS[id];
+      const d = p.defaults;
+      document.getElementById('inpPrice').value = d.priceLocal;
+      document.getElementById('inpFx').value = d.fxRate;
+      document.getElementById('inpCogs').value = d.cogsCny;
+      document.getElementById('inpFirstMile').value = d.firstMileCny;
+      document.getElementById('inpPack').value = d.packTotalCny;
+      document.getElementById('inpShipOut').value = d.shippingOutLocal;
+      document.getElementById('inpRetHandle').value = d.returnHandlingLocal;
+      document.getElementById('inpCancel').value = d.cancelRatePct;
+      document.getElementById('inpReturn').value = d.returnRatePct;
+      document.getElementById('inpRefundOnly').value = d.refundOnlyRatePct;
+      document.getElementById('inpDamage').value = d.returnDamageRatePct;
+      document.getElementById('inpPlatFee').value = d.platformFeePct;
+      document.getElementById('inpAffFee').value = d.affiliateFeePct;
+      document.getElementById('inpPayFee').value = d.paymentFeePct;
+      document.getElementById('inpFxLoss').value = d.fxLossPct;
+      document.getElementById('inpTax').value = d.taxRatePct;
+      document.getElementById('inpRoas').value = d.currentRoas;
+      document.getElementById('inpMonthlyOrders').value = d.monthlyOrders;
+
+      document.getElementById('wrapFx').classList.toggle('hidden', !p.isCrossBorder);
+      document.getElementById('wrapFirstMile').classList.toggle('hidden', !p.isCrossBorder);
+      document.getElementById('wrapFxLoss').classList.toggle('hidden', !p.isCrossBorder);
+      document.getElementById('currencyBadge').textContent = `${p.currency} (${p.symbol})`;
+      document.getElementById('lblSymPrice').textContent = p.symbol;
+      document.getElementById('lblSymShip').textContent = p.symbol;
+      document.getElementById('lblSymRet').textContent = p.symbol;
+      document.getElementById('feeNoteBox').textContent = '📌 ' + p.name + ' 2026–2027 费率提示：' + p.feeNote;
+
+      renderPlatformBar();
+      renderAll();
+    }
+
+    function renderPlatformBar() {
+      const bar = document.getElementById('platformBar');
+      bar.innerHTML = Object.values(PLATFORM_PRESETS).map((p) => {
+        const cls = ['plat-btn', p.hot ? 'hot' : '', p.id === activePlatform ? 'active' : ''].join(' ').trim();
+        return `<button type="button" class="${cls}" data-plat="${p.id}">${p.shortName}</button>`;
+      }).join('');
+      bar.querySelectorAll('.plat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.plat));
+      });
+    }
+
+    function renderCliffChart(inp, cur) {
+      const W = 680, H = 228, padL = 56, padR = 24, padT = 22, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxRet = Math.max(65, Math.min(80, Math.ceil((inp.returnRatePct + 15) / 5) * 5));
+
+      const pts = [];
+      let deadStart = null;
+      for (let r = 0; r <= maxRet; r += 1) {
+        const sim = calcOrder({ ...inp, returnRatePct: r });
+        if (sim.isDead || sim.trueRoas > 20) {
+          if (deadStart === null) deadStart = r;
+          continue;
+        }
+        pts.push({ r, roas: sim.trueRoas });
+      }
+      const maxY = Math.min(18, Math.max(8, Math.ceil(Math.max(inp.currentRoas * 1.4, cur.isDead ? 10 : cur.trueRoas * 1.35))));
+      const sx = (r) => padL + (r / maxRet) * plotW;
+      const sy = (y) => padT + plotH - (Math.min(maxY, Math.max(0, y)) / maxY) * plotH;
+
+      let grid = '';
+      for (let i = 0; i <= 4; i++) {
+        const v = (maxY * i) / 4;
+        const y = sy(v);
+        grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#1e2c3e" stroke-dasharray="3,3" />`;
+        grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#8fa3bd" font-size="10.5">${v.toFixed(1)}</text>`;
+      }
+      for (let r = 0; r <= maxRet; r += 10) {
+        const x = sx(r);
+        grid += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#8fa3bd" font-size="10.5">${r}%</text>`;
+      }
+
+      let deadRect = '';
+      if (deadStart !== null && deadStart <= maxRet) {
+        const dx = sx(deadStart);
+        deadRect = `<rect x="${dx.toFixed(1)}" y="${padT}" width="${Math.max(2, W - padR - dx).toFixed(1)}" height="${plotH}" fill="rgba(244,63,94,0.18)" />`
+          + `<text x="${Math.min(W - padR - 4, dx + 6).toFixed(1)}" y="${padT + 15}" fill="#fda4af" font-size="10.5" font-weight="700">死单禁区 (&gt;${deadStart}%)</text>`;
+      }
+
+      const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.r).toFixed(1)},${sy(p.roas).toFixed(1)}`).join(' ');
+      const curRoasY = sy(inp.currentRoas);
+      const naiveY = Number.isFinite(cur.naiveRoas) ? sy(cur.naiveRoas) : null;
+
+      let marker = '';
+      const cx = sx(Math.min(maxRet, inp.returnRatePct));
+      const cy = cur.isDead ? padT + 14 : sy(Math.min(maxY, cur.trueRoas));
+      const dotColor = cur.status === 'scale' ? '#10b981' : cur.status === 'watch' ? '#f59e0b' : '#f43f5e';
+      // Place label to the left of the marker whenever x is past 35% of plot so rising curve on the right never touches text
+      const placeLeft = cx > padL + plotW * 0.35;
+      const lblX = placeLeft ? cx - 12 : cx + 10;
+      const anchor = placeLeft ? 'end' : 'start';
+      const lblY = Math.max(padT + 26, cy - 10);
+      marker = `
+        <line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${padT + plotH}" stroke="${dotColor}" stroke-dasharray="4,3" />
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="${dotColor}" stroke="#fff" stroke-width="2" />
+        <text x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${anchor}" fill="#fff" font-size="11" font-weight="800">
+          当前 ${inp.returnRatePct}% 退货 -> 真保本 ${cur.isDead ? '∞(死单)' : cur.trueRoas.toFixed(2)}
+        </text>`;
+
+      document.getElementById('curveHint').textContent = `退货率 0% – ${maxRet}% 区间实时拟合 · 虚线为当前实投 ROAS (${inp.currentRoas.toFixed(2)})`;
+      document.getElementById('cliffSvgBox').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="退货率与真实保本ROAS断崖曲线">
+          ${grid}
+          ${deadRect}
+          ${naiveY !== null ? `<line x1="${padL}" y1="${naiveY.toFixed(1)}" x2="${W - padR}" y2="${naiveY.toFixed(1)}" stroke="#64748b" stroke-dasharray="4,4" stroke-width="1.4" />
+          <text x="${W - padR - 4}" y="${(naiveY - 5).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="10">小白伪保本 ${cur.naiveRoas.toFixed(2)}</text>` : ''}
+          <line x1="${padL}" y1="${curRoasY.toFixed(1)}" x2="${W - padR}" y2="${curRoasY.toFixed(1)}" stroke="#38bdf8" stroke-dasharray="5,3" stroke-width="1.6" />
+          <text x="${padL + 6}" y="${(curRoasY - 5).toFixed(1)}" fill="#7dd3fc" font-size="10.5" font-weight="700">当前实投 ROAS ${inp.currentRoas.toFixed(2)}</text>
+          ${pathD ? `<path d="${pathD}" fill="none" stroke="#f59e0b" stroke-width="2.6" />` : ''}
+          ${marker}
+          <text x="${padL}" y="${padT - 7}" fill="#93a7bf" font-size="10.5">Y轴: 真实保本 ROAS (越高越难赚钱) · X轴: 发货后退货率 (%)</text>
+        </svg>`;
+    }
+
+    function renderAll() {
+      const inp = readInputs();
+      const r = calcOrder(inp);
+      const sym = r.preset.symbol;
+
+      const gapPct = Number.isFinite(r.naiveRoas) && Number.isFinite(r.trueRoas) && r.naiveRoas > 0
+        ? Math.round(((r.trueRoas - r.naiveRoas) / r.naiveRoas) * 100)
+        : null;
+
+      const banner = document.getElementById('shockBanner');
+      banner.className = 'shock-banner ' + r.status;
+      const verdictLine = r.isDead
+        ? `🚨 <strong>红线警报（广告前死单）</strong>：即使广告费为 ¥0，每单仍亏损 <strong>¥${Math.abs(r.preAdMargin).toFixed(2)}</strong>，严禁投流！请先压退货率或提价。`
+        : r.netPaid < -0.01
+          ? `🚨 <strong>投流失血预警</strong>：实投 ROAS <strong>${r.roas.toFixed(2)}</strong> 低于真实保本线 <strong>${r.trueRoas.toFixed(2)}</strong>！纯付费每出一单倒贴 <strong>¥${Math.abs(r.netPaid).toFixed(2)}</strong>，按月销 ${inp.monthlyOrders.toLocaleString('zh-CN')} 单预估月亏 <strong>¥${Math.round(Math.abs(r.monthlyProfit)).toLocaleString('zh-CN')}</strong>。`
+          : r.status === 'watch'
+            ? `⚠️ <strong>微利临界区</strong>：实投 ROAS <strong>${r.roas.toFixed(2)}</strong> 仅略高于保本线 <strong>${r.trueRoas.toFixed(2)}</strong>，单笔净赚 <strong>+¥${r.netPaid.toFixed(2)}</strong>（净利率 ${r.netMarginPct.toFixed(1)}%），退货稍涨就会转亏。`
+            : `✅ <strong>放量绿区</strong>：实投 ROAS <strong>${r.roas.toFixed(2)}</strong> 高出真实保本线 <strong>+${(r.roas - r.trueRoas).toFixed(2)}</strong>，单笔纯付费净赚 <strong>+¥${r.netPaid.toFixed(2)}</strong>（月预估净利 <strong>+¥${Math.round(r.monthlyProfit).toLocaleString('zh-CN')}</strong>）。`;
+
+      banner.innerHTML = `
+        <div class="shock-row">
+          <div class="roas-box naive">
+            <small>❌ 小白公式伪保本 ROAS（忽略退货/运费险/折损）</small>
+            <div class="num">${Number.isFinite(r.naiveRoas) ? r.naiveRoas.toFixed(2) : '∞'}</div>
+          </div>
+          <div class="vs-pill">${gapPct !== null ? `真实飙升 +${gapPct}%` : '广告前死单'}</div>
+          <div class="roas-box real ${r.status === 'scale' ? 'good' : ''}">
+            <small>✅ 真实财务保本 ROAS（${r.preset.name}全成本口径）</small>
+            <div class="num">${r.isDead ? '∞ 死单' : r.trueRoas.toFixed(2)}</div>
+          </div>
+        </div>
+        <div class="verdict-text">${verdictLine}</div>`;
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi">
+          <div class="kpi-label">单笔纯付费净利</div>
+          <div class="kpi-val ${r.netPaid >= 0 ? 'pos' : 'neg'}">${r.netPaid >= 0 ? '+' : '-'}¥${Math.abs(r.netPaid).toFixed(2)}</div>
+          <div class="kpi-sub">占实付 GMV ${r.netMarginPct.toFixed(1)}%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">最高保本出价 CPA</div>
+          <div class="kpi-val warn">¥${r.maxCpaCny.toFixed(2)}</div>
+          <div class="kpi-sub">${r.preset.isCrossBorder ? `${sym}${r.maxCpaLocal.toFixed(2)} · ` : ''}保本 ACOS ${r.breakevenAcos.toFixed(1)}%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">退货黑洞隐形损耗</div>
+          <div class="kpi-val neg">¥${r.hiddenDrag.toFixed(2)}/单</div>
+          <div class="kpi-sub">有效确收率 ${(r.effectiveRate * 100).toFixed(1)}%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">月预估纯付费盈亏</div>
+          <div class="kpi-val ${r.monthlyProfit >= 0 ? 'pos' : 'neg'}">${r.monthlyProfit >= 0 ? '+' : '-'}¥${Math.round(Math.abs(r.monthlyProfit)).toLocaleString('zh-CN')}</div>
+          <div class="kpi-sub">按月销 ${inp.monthlyOrders.toLocaleString('zh-CN')} 单计</div>
+        </div>`;
+
+      renderCliffChart(inp, r);
+
+      // Waterfall bars
+      const wfItems = [
+        { label: '实付客单 GMV', val: r.grossGmv, color: '#38bdf8' },
+        { label: '退货/秒退扣减', val: -r.refundDeduct, color: '#f43f5e' },
+        { label: '货品成本+货损', val: -r.goodsCost, color: '#fb923c' },
+        { label: '物流+包材+运费险', val: -r.logisticsAndFixed, color: '#f59e0b' },
+        { label: '平台+达人+支付费', val: -r.channelFees, color: '#a78bfa' },
+        { label: '税费+汇损', val: -r.taxAndFx, color: '#94a3b8' },
+        { label: `广告费(ROAS ${r.roas.toFixed(2)})`, val: -r.adSpend, color: '#e11d48' },
+        { label: '单笔纯付费净利', val: r.netPaid, color: r.netPaid >= 0 ? '#10b981' : '#f43f5e' }
+      ];
+      document.getElementById('wfSummary').textContent = `实付 GMV ¥${r.grossGmv.toFixed(2)} · 广告前贡献毛利 ¥${r.preAdMargin.toFixed(2)}`;
+      document.getElementById('waterfallBox').innerHTML = wfItems.map((it) => {
+        const pct = Math.min(100, Math.max(2, (Math.abs(it.val) / Math.max(1, r.grossGmv)) * 100));
+        const txt = (it.val >= 0 ? '+' : '-') + '¥' + Math.abs(it.val).toFixed(2);
+        return `<div class="wf-row">
+          <span style="color:#cbd5e1;">${it.label}</span>
+          <div class="wf-bar-bg"><div class="wf-bar" style="width:${pct.toFixed(1)}%;background:${it.color};"></div></div>
+          <span class="wf-val" style="color:${it.color};">${txt}</span>
+        </div>`;
+      }).join('');
+
+      // 3 Actionable insights
+      const retDrop = Math.max(0, inp.returnRatePct - 5);
+      const simRet = calcOrder({ ...inp, returnRatePct: retDrop });
+      const retGain = simRet.netPaid - r.netPaid;
+      const raisedPrice = Number((inp.priceLocal * 1.08).toFixed(inp.priceLocal >= 100 ? 0 : 2));
+      const simPrice = calcOrder({ ...inp, priceLocal: raisedPrice });
+      const priceGain = simPrice.netPaid - r.netPaid;
+
+      document.getElementById('insightGrid').innerHTML = `
+        <div class="insight">
+          <h4>1. 退货率压降 5%（${inp.returnRatePct}% &rarr; ${retDrop}%）</h4>
+          <div>单笔净利提升 <strong style="color:#34d399">+¥${retGain.toFixed(2)}</strong>，真实保本 ROAS ${Number.isFinite(simRet.trueRoas) ? `降至 <strong>${simRet.trueRoas.toFixed(2)}</strong>` : '仍需配合提价'}，按月销 ${inp.monthlyOrders} 单可多留住 <strong>¥${Math.round(retGain * inp.monthlyOrders).toLocaleString('zh-CN')}/月</strong>。</div>
+        </div>
+        <div class="insight">
+          <h4>2. 客单价微提 +8%（${sym}${inp.priceLocal} &rarr; ${sym}${raisedPrice}）</h4>
+          <div>单笔净利增加 <strong style="color:#34d399">+¥${priceGain.toFixed(2)}</strong>，真实保本 ROAS ${Number.isFinite(simPrice.trueRoas) ? `降至 <strong>${simPrice.trueRoas.toFixed(2)}</strong>` : '尚未转正'}，适合通过主图升级或组合装拉高客单。</div>
+        </div>
+        <div class="insight ${r.netPaid < 0 ? 'danger' : 'scale'}">
+          <h4>3. ${r.netPaid < 0 ? '投流止血指令' : '安全放量红线'}</h4>
+          <div>${r.isDead ? '当前未投流已亏损，立刻暂停付费计划并排查退货/供应链成本！' : r.netPaid < 0 ? `立刻将单笔最高出价压至 <strong>¥${r.maxCpaCny.toFixed(2)}</strong>（${sym}${r.maxCpaLocal.toFixed(2)}）以内，或将目标 ROAS 调高至 <strong>${r.trueRoas.toFixed(2)}</strong> 以上再放量。` : `严守 CPA &le; <strong>¥${r.maxCpaCny.toFixed(2)}</strong> 红线与保本 ROAS <strong>${r.trueRoas.toFixed(2)}</strong>，当前具备放量安全垫。`}</div>
+        </div>`;
+
+      lastReport = [
+        `【2027 电商真实保本 ROAS 诊断 · ${r.preset.name}】`,
+        `客单价：${sym}${inp.priceLocal}（折 ¥${r.grossGmv.toFixed(2)}）| 退货率：${inp.returnRatePct}% | 秒退：${inp.cancelRatePct}% | 仅退款：${inp.refundOnlyRatePct}%`,
+        `小白伪保本 ROAS：${Number.isFinite(r.naiveRoas) ? r.naiveRoas.toFixed(2) : '∞'} -> 真实财务保本 ROAS：${r.isDead ? '∞(广告前死单)' : r.trueRoas.toFixed(2)}`,
+        `实投 ROAS ${r.roas.toFixed(2)} 下单笔纯付费净利：${r.netPaid >= 0 ? '+' : '-'}¥${Math.abs(r.netPaid).toFixed(2)} | 最高保本 CPA：¥${r.maxCpaCny.toFixed(2)} | 退货黑洞损耗：¥${r.hiddenDrag.toFixed(2)}/单`
+      ].join('\n');
+    }
+
+    ['inpPrice','inpFx','inpCogs','inpFirstMile','inpPack','inpShipOut','inpRetHandle','inpCancel','inpReturn','inpRefundOnly','inpDamage','inpPlatFee','inpAffFee','inpPayFee','inpFxLoss','inpTax','inpRoas','inpMonthlyOrders'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderAll);
+    });
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const btn = document.getElementById('btnCopy');
+      try {
+        await navigator.clipboard.writeText(lastReport);
+        btn.textContent = '✅ 已复制诊断报告到剪贴板';
+      } catch {
+        btn.textContent = '⚠️ 浏览器未授权剪贴板，请直接截图保存';
+      }
+      setTimeout(() => { btn.textContent = '📋 复制本单盈亏诊断报告（发团队/留档）'; }, 2200);
+    });
+
+    applyPreset('douyin');
+  </script>
+</body>
+</html>
