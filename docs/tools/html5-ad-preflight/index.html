@@ -525,12 +525,13 @@
 
     async function runPreflight() {
       const html = document.getElementById('inpCode').value || '';
+      const activeHtml = html.replace(/<!--[\s\S]*?-->/g, '');
       const sizeInfo = await measureEffectiveBytes(html);
       const kb = sizeInfo.bytes / 1024;
 
-      // Parse ad.size meta
-      const adSizeMatch = html.match(/<meta\b[^>]*name\s*=\s*["']ad\.size["'][^>]*content\s*=\s*["']([^"']+)["']/i)
-        || html.match(/<meta\b[^>]*content\s*=\s*["']([^"']+)["'][^>]*name\s*=\s*["']ad\.size["']/i);
+      // Parse ad.size meta (ignoring commented-out tags)
+      const adSizeMatch = activeHtml.match(/<meta\b[^>]*name\s*=\s*["']ad\.size["'][^>]*content\s*=\s*["']([^"']+)["']/i)
+        || activeHtml.match(/<meta\b[^>]*content\s*=\s*["']([^"']+)["'][^>]*name\s*=\s*["']ad\.size["']/i);
       let adW = 0, adH = 0;
       if (adSizeMatch) {
         const wm = adSizeMatch[1].match(/width\s*=\s*(\d+)/i);
@@ -543,14 +544,14 @@
       const isIabStandard = hasAdSize && IAB_SIZES.has(sizeKey);
 
       // ClickTag detection
-      const hasClickTagVar = /\b(var|let|const|window\.)\s*clickTag\b/i.test(html) || /\bEnabler\.exit\b|\bAPPNEXUS\.getClickTag\b/i.test(html);
-      const hasClickBinding = /window\.open\s*\(\s*(window\.)?clickTag\b/i.test(html) || /\bEnabler\.exit\b/i.test(html);
-      const hasHardcodedOpen = /window\.open\s*\(\s*["']https?:\/\//i.test(html);
+      const hasClickTagVar = /\b(var|let|const|window\.)\s*clickTag\b/i.test(activeHtml) || /\bEnabler\.exit\b|\bAPPNEXUS\.getClickTag\b/i.test(activeHtml);
+      const hasClickBinding = /window\.open\s*\(\s*(window\.)?clickTag\b/i.test(activeHtml) || /\bEnabler\.exit\b/i.test(activeHtml);
+      const hasHardcodedOpen = /window\.open\s*\(\s*["']https?:\/\//i.test(activeHtml);
 
       // Animation & external URLs
-      const anim = analyzeCssAnimation(html);
+      const anim = analyzeCssAnimation(activeHtml);
       const animExceeded = anim.hasInfinite || anim.maxSec > 30;
-      const externalUrls = detectExternalAssetUrls(html);
+      const externalUrls = detectExternalAssetUrls(activeHtml);
 
       // ZIP checks if uploaded
       const hasRootIndex = !uploadedZipState || uploadedZipState.entries.some((e) => /(^|\/)index\.html?$/i.test(e.name));
