@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 中国年终奖个税盲区一键精算器（3.6万 vs 3.7万跳档预警）— 清序 2027</title>
+  <meta name="description" content="免费纯本地 2027 中国年终奖个税精算器：实测 3.6万 vs 3.7万多发1000反少到手1410元跳档陷阱，一键对比单独计税、并入综合所得与智能拆分最优省税方案，附六大年终奖盲区曲线图与速查表。" />
+  <meta name="keywords" content="2027年终奖个税计算器,年终奖个税盲区,36000 vs 37000年终奖,年终奖单独计税还是并入综合所得,2027个人所得税汇算清缴,清序2027" />
+  <link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/china-2027-bonus-tax-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 中国年终奖个税盲区一键精算器 — 避开多发1000反少拿1410陷阱" />
+  <meta property="og:description" content="100% 浏览器本地零联网计算，即时对比单独计税、并入综合所得与最优拆分方案，自动标记 2027 六大跳档盲区。" />
+  <meta property="og:url" content="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/china-2027-bonus-tax-calc/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 中国年终奖个税盲区一键精算器 — 清序 2027" />
+  <meta name="twitter:description" content="实测 3.6万 vs 3.7万跳档断崖，自动穷举最优合法省税拆分组合。" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 中国年终奖个税盲区一键精算器",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser (100% Client-Side)",
+    "inLanguage": "zh-CN",
+    "url": "https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/china-2027-bonus-tax-calc/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CNY"
+    },
+    "description": "依据财政部税务总局延续至2027年底的全年一次性奖金优惠政策，一键精算单独计税、并入综合所得与最优拆分组合，精准预警六大跳档盲区。"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0c1118;
+      --surface: #131b26;
+      --surface-2: #192434;
+      --border: #26354a;
+      --text: #eef3f9;
+      --muted: #93a6be;
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.15);
+      --red: #f43f5e;
+      --red-dim: rgba(244, 63, 94, 0.15);
+      --sky: #38bdf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(880px 420px at 88% -8%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(760px 380px at 10% -6%, rgba(244, 63, 94, 0.1), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 22px 18px 68px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #fff;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+    }
+    .brand h1 { margin: 0; font-size: 17px; }
+    .brand small { display: block; font-size: 12px; color: var(--muted); }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border-radius: 9px; font-weight: 600; font-size: 13px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      cursor: pointer; transition: 0.15s ease; text-decoration: none !important;
+    }
+    .btn:hover { border-color: var(--emerald); background: #213045; }
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: #34d399; color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-amber {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border-color: #fbbf24; color: #161000;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--emerald-dim); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .hero { padding: 26px 0 18px; }
+    .hero h2 { margin: 12px 0 8px; font-size: clamp(24px, 3.8vw, 36px); line-height: 1.18; }
+    .hero p { margin: 0; color: var(--muted); max-width: 820px; font-size: 14.5px; }
+    .preset-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 0; }
+    .preset-btn {
+      background: var(--surface); border: 1px solid var(--border); color: #cbd5e1;
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--emerald); background: var(--emerald-dim); color: #6ee7b7;
+    }
+    .preset-btn.trap { border-color: rgba(244, 63, 94, 0.45); color: #fda4af; background: var(--red-dim); }
+    .grid-main { display: grid; grid-template-columns: 360px 1fr; gap: 18px; align-items: start; margin-top: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 12px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .hint { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: #cbd5e1; margin-bottom: 5px; }
+    .field label span { color: var(--muted); font-weight: 400; font-size: 11.5px; }
+    .field input {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 10px 12px; font-size: 15px; font-family: var(--mono); font-weight: 700;
+    }
+    .field input:focus { outline: none; border-color: var(--emerald); }
+    .ded-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .ded-chip {
+      font-size: 11.5px; padding: 4px 8px; border-radius: 7px; cursor: pointer;
+      background: var(--surface-2); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .ded-chip.on { background: var(--emerald-dim); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    .alert {
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; font-size: 13.5px;
+      border: 1px solid var(--border);
+    }
+    .alert.danger { background: var(--red-dim); border-color: rgba(244, 63, 94, 0.55); color: #ffe4e6; }
+    .alert.good { background: var(--emerald-dim); border-color: rgba(16, 185, 129, 0.5); color: #d1fae5; }
+    .alert strong { color: #fff; }
+    .compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .plan {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 15px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .plan.best {
+      border-color: var(--emerald);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), var(--surface-2) 70%);
+    }
+    .plan-badge {
+      display: inline-block; font-size: 11px; font-weight: 700; font-family: var(--mono);
+      padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; width: fit-content;
+      background: rgba(148, 163, 184, 0.16); color: #cbd5e1;
+    }
+    .plan.best .plan-badge { background: var(--emerald); color: #052e16; }
+    .plan h4 { margin: 0 0 6px; font-size: 14.5px; }
+    .big-num { font-family: var(--mono); font-size: 22px; font-weight: 800; color: #fff; margin: 4px 0 8px; }
+    .kv { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding: 4px 0; border-top: 1px dashed rgba(255,255,255,0.08); }
+    .kv strong { color: var(--text); font-family: var(--mono); }
+    .svg-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 11.5px; background: var(--surface-2); }
+    td.mono { font-family: var(--mono); }
+    tr.hit { background: var(--red-dim); }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(245, 158, 11, 0.1) 55%, var(--surface));
+      border: 1px solid rgba(16, 185, 129, 0.5); border-radius: 16px; padding: 22px 24px;
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; align-items: center; margin-top: 8px;
+    }
+    .cta-box h3 { margin: 0 0 8px; font-size: 19px; display: block; }
+    .cta-list { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: #d1fae5; }
+    .cta-list li { margin-bottom: 4px; }
+    .price-card {
+      background: rgba(12, 17, 24, 0.76); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; text-align: center;
+    }
+    .price-tag { font-family: var(--mono); font-size: 30px; font-weight: 900; color: #34d399; }
+    .price-sub { font-size: 12px; color: var(--muted); margin: 2px 0 12px; }
+    .cta-actions { display: flex; flex-direction: column; gap: 8px; }
+    footer {
+      margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted);
+    }
+    @media (max-width: 920px) {
+      .grid-main, .compare-grid, .cta-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">清序</div>
+        <div>
+          <h1>2027 中国年终奖个税盲区一键精算器</h1>
+          <small>100% 浏览器本地计算 · 零联网零上传 · 财政部 2023 年第 30 号公告（延续至 2027-12-31）</small>
+        </div>
+      </div>
+      <div class="nav">
+        <a class="btn" href="../">&larr; 返回免费工具合集</a>
+        <a class="btn btn-primary" href="#qingxu-pro">升级《清序 2027》完整套件 &yen;29.9</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="pill">2026 跨年 &amp; 2027 汇算清缴必备 · 实时抓出跳档倒挂</span>
+      <h2>多发 1,000 元年终奖，为什么实际到手反而少了 1,410 元？</h2>
+      <p>
+        输入你的年薪、年终奖与五险一金/专项附加扣除，1 秒自动对比<strong>单独计税（方案 A）</strong>、<strong>并入综合所得（方案 B）</strong>，
+        并为你穷举<strong>智能拆分发放（方案 C）</strong>的合法最高到手组合，直接标出全部 6 大年终奖个税断崖盲区。
+      </p>
+      <div class="preset-bar" aria-label="快捷测算场景">
+        <button class="preset-btn trap active" data-preset="37000">🔥 实测 ¥37,000 第一盲区陷阱</button>
+        <button class="preset-btn" data-preset="36000">✅ ¥36,000 安全临界点对照</button>
+        <button class="preset-btn" data-preset="150000">⚠️ ¥150,000 第二盲区</button>
+        <button class="preset-btn" data-preset="310000">⚠️ ¥310,000 第三盲区</button>
+        <button class="preset-btn" data-preset="60000">💼 年薪12万 + 6万年终奖</button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <!-- INPUT PANEL -->
+      <aside class="card">
+        <h3>收入与扣除参数 <span style="font-size:11.5px;color:var(--muted);font-weight:400;">单位：元/年</span></h3>
+        <div class="field">
+          <label for="inpSalary">全年税前工资薪金 <span>不含年终奖</span></label>
+          <input id="inpSalary" type="number" min="0" step="1000" value="180000" />
+        </div>
+        <div class="field">
+          <label for="inpBonus">税前年终奖总额 <span>默认 37,000 演示跳档</span></label>
+          <input id="inpBonus" type="number" min="0" step="500" value="37000" />
+        </div>
+        <div class="field">
+          <label for="inpSocial">全年五险一金个人缴纳 <span>社保+公积金个人部分</span></label>
+          <input id="inpSocial" type="number" min="0" step="500" value="28000" />
+        </div>
+        <div class="field">
+          <label for="inpDeduct">全年专项附加扣除 <span>可点下方快捷勾选</span></label>
+          <input id="inpDeduct" type="number" min="0" step="1200" value="24000" />
+          <div class="ded-chips" id="dedChips">
+            <button type="button" class="ded-chip" data-add="18000">租房一线 +18,000</button>
+            <button type="button" class="ded-chip" data-add="12000">首套房贷 +12,000</button>
+            <button type="button" class="ded-chip on" data-add="24000">1名子女/婴幼儿 +24,000</button>
+            <button type="button" class="ded-chip" data-add="36000">独生赡养老人 +36,000</button>
+            <button type="button" class="ded-chip" data-add="4800">继续教育 +4,800</button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);border-top:1px dashed var(--border);padding-top:10px;margin-top:8px;">
+          基础减除费用已自动按 <code>¥60,000/年</code>（¥5,000/月）计入。所有测算仅在本机浏览器内存完成。
+        </div>
+        <div style="margin-top:12px;">
+          <button type="button" class="btn" id="btnCopySummary" style="width:100%;">📋 复制测算结论（方便发 HR / 留档）</button>
+        </div>
+      </aside>
+
+      <!-- OUTPUT PANEL -->
+      <section>
+        <div id="blindAlertBox"></div>
+
+        <div class="compare-grid" id="compareGrid"></div>
+
+        <div class="card">
+          <h3>
+            年终奖单独计税「税后到手断崖曲线图」
+            <span id="chartRangeLabel" style="font-size:12px;color:var(--muted);font-weight:400;"></span>
+          </h3>
+          <p class="hint">红色阴影区间即「多发反而少拿」的跳档盲区（锯齿向下跌落），亮红圆点为你当前输入的年终奖位置。</p>
+          <div class="svg-box" id="cliffChartBox"></div>
+        </div>
+
+        <div class="card">
+          <h3>2027 全年一次性奖金 6 大跳档盲区速查表</h3>
+          <p class="hint">依据《财政部 税务总局关于延续实施全年一次性奖金个人所得税政策的公告》（2023年第30号），单独计税优惠延续执行至 2027 年 12 月 31 日。</p>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>盲区序号</th>
+                  <th>危险金额区间（单独计税）</th>
+                  <th>安全临界封顶额</th>
+                  <th>临界点税率 → 跳档后</th>
+                  <th>盲区内最大倒挂损失</th>
+                </tr>
+              </thead>
+              <tbody id="blindTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PRO CTA -->
+    <section class="cta-box" id="qingxu-pro" aria-label="清序 2027 完整套件介绍">
+      <div>
+        <span class="pill" style="margin-bottom:8px;">年终奖算完税，怎么真正存下 2027 第一笔大钱？</span>
+        <h3>升级《清序 2027 · 极简财务掌控与年度目标手账全能系统》</h3>
+        <p style="margin:0;color:#cbd5e1;font-size:13.5px;">
+          一次买断永久使用，告别动辄 ¥68–¥168/年的记账 App 订阅费与广告。全套 42 个精校文件（拍下自动发货，附 3 分钟零门槛图文教程）：
+        </p>
+        <ul class="cta-list">
+          <li><strong>26 页平板超链接电子手账 PDF</strong>：含 635 个真实可点击内部跳转链接（GoodNotes / Notability / 享做笔记通用），核对 2027 丁未年全节假日</li>
+          <li><strong>单文件离线交互财务记账看板 HTML</strong>：12 个月收支柱状图 + 支出环形图 + 预算红绿灯 + 52 周互动攒钱矩阵 + 订阅止损器 + Excel(CSV) 无乱码导出</li>
+          <li><strong>8 页 A4 极简省墨可打印套装 PDF</strong>：含全年一页历、52 周存下 ¥13,780 涂色海报、习惯打卡表</li>
+          <li><strong>36 枚原创透明底免抠 PNG 手账贴纸</strong>：360×360px 直接拖入平板笔记使用</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div style="font-size:12px;color:#fbbf24;font-weight:700;">跨年买断价 · 无任何续费</div>
+        <div class="price-tag">&yen;29.9</div>
+        <div class="price-sub">4 大核心模块完整 ZIP · 全设备离线永久可用</div>
+        <div class="cta-actions">
+          <a id="ctaMbd" class="btn btn-primary" href="https://mbd.pub/" target="_blank" rel="noopener noreferrer">前往面包多获取完整版（微信/支付宝）&rarr;</a>
+          <a id="ctaSecondary" class="btn btn-amber" href="../" rel="noopener">查看全部 11 款免费效率工具</a>
+        </div>
+        <div id="ctaNote" style="font-size:11px;color:var(--muted);margin-top:8px;">支持电脑 / iPad / 手机全端离线运行，100% 开源字体原创版权。</div>
+      </div>
+    </section>
+
+    <footer>
+      <div>清序 2027 · 本工具仅作个税规则测算与财务规划参考，具体汇算清缴金额以国家税务总局「个人所得税」App 最终申报结果为准。</div>
+      <div><a href="../">Free Tools Hub</a> &middot; <a href="../../">OutboundArmor Root</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // Configurable checkout URL slots (paste live 面包多 product URL when ready; zero 404 fallback)
+    const CHECKOUT_CONFIG = {
+      mbdLiveUrl: 'CHECKOUT_URL_SLOT',
+      mbdFallbackUrl: 'https://mbd.pub/'
+    };
+
+    (function wireCheckout() {
+      const link = document.getElementById('ctaMbd');
+      const live = String(CHECKOUT_CONFIG.mbdLiveUrl || '').trim();
+      const valid = live && live !== 'CHECKOUT_URL_SLOT' && /^https?:\/\//i.test(live);
+      link.href = valid ? live : CHECKOUT_CONFIG.mbdFallbackUrl;
+    })();
+
+    const ANNUAL_BRACKETS = [
+      { max: 36000, rate: 0.03, quick: 0 },
+      { max: 144000, rate: 0.10, quick: 2520 },
+      { max: 300000, rate: 0.20, quick: 16920 },
+      { max: 420000, rate: 0.25, quick: 31920 },
+      { max: 660000, rate: 0.30, quick: 52920 },
+      { max: 960000, rate: 0.35, quick: 85920 },
+      { max: Infinity, rate: 0.45, quick: 181920 }
+    ];
+
+    const BONUS_BRACKETS = [
+      { maxM: 3000, rate: 0.03, quick: 0 },
+      { maxM: 12000, rate: 0.10, quick: 210 },
+      { maxM: 25000, rate: 0.20, quick: 1410 },
+      { maxM: 35000, rate: 0.25, quick: 2660 },
+      { maxM: 55000, rate: 0.30, quick: 4410 },
+      { maxM: 80000, rate: 0.35, quick: 7160 },
+      { maxM: Infinity, rate: 0.45, quick: 15160 }
+    ];
+
+    const BLIND_ZONES = [
+      { id: 1, min: 36000.01, max: 38566.67, safeCap: 36000, fromRate: '3%', toRate: '10%', maxDrop: 2310 },
+      { id: 2, min: 144000.01, max: 160500.00, safeCap: 144000, fromRate: '10%', toRate: '20%', maxDrop: 13200 },
+      { id: 3, min: 300000.01, max: 318333.33, safeCap: 300000, fromRate: '20%', toRate: '25%', maxDrop: 13750 },
+      { id: 4, min: 420000.01, max: 447500.00, safeCap: 420000, fromRate: '25%', toRate: '30%', maxDrop: 19250 },
+      { id: 5, min: 660000.01, max: 706538.46, safeCap: 660000, fromRate: '30%', toRate: '35%', maxDrop: 30250 },
+      { id: 6, min: 960000.01, max: 1120000.00, safeCap: 960000, fromRate: '35%', toRate: '45%', maxDrop: 88000 }
+    ];
+
+    const SAFE_CAPS = [0, 36000, 144000, 300000, 420000, 660000, 960000];
+
+    function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+    function fmt(n) {
+      return '¥' + Number(n || 0).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function fmtInt(n) {
+      return '¥' + Math.round(Number(n || 0)).toLocaleString('zh-CN');
+    }
+
+    function calcAnnualTax(taxable) {
+      const t = Math.max(0, taxable);
+      if (t <= 0) return { tax: 0, rate: 0 };
+      const b = ANNUAL_BRACKETS.find((x) => t <= x.max);
+      return { tax: round2(Math.max(0, t * b.rate - b.quick)), rate: b.rate };
+    }
+
+    function calcBonusTax(bonus) {
+      const amt = Math.max(0, bonus);
+      if (amt <= 0) return { tax: 0, rate: 0 };
+      const b = BONUS_BRACKETS.find((x) => amt / 12 <= x.maxM);
+      return { tax: round2(Math.max(0, amt * b.rate - b.quick)), rate: b.rate };
+    }
+
+    function findOptimalSplit(sal, bon, soc, ded) {
+      const candidates = new Set([0, bon]);
+      for (const cap of SAFE_CAPS) {
+        if (cap > 0 && cap < bon) candidates.add(cap);
+      }
+      // Also test comprehensive bracket boundary fills
+      const baseTaxable = sal - 60000 - soc - ded;
+      for (const br of ANNUAL_BRACKETS) {
+        if (!Number.isFinite(br.max)) continue;
+        const mergeFill = br.max - baseTaxable;
+        if (mergeFill > 0 && mergeFill < bon) {
+          candidates.add(round2(bon - mergeFill));
+        }
+      }
+      // Fine grid sample for completeness
+      const step = Math.max(500, Math.floor(bon / 80));
+      for (let s = 0; s <= bon; s += step) candidates.add(s);
+
+      let best = null;
+      for (const standalonePart of candidates) {
+        const mergedPart = round2(bon - standalonePart);
+        const salTax = calcAnnualTax(Math.max(0, sal + mergedPart - 60000 - soc - ded)).tax;
+        const bonTax = calcBonusTax(standalonePart).tax;
+        const totalTax = round2(salTax + bonTax);
+        if (!best || totalTax < best.totalTax) {
+          best = { standalonePart, mergedPart, salTax, bonTax, totalTax };
+        }
+      }
+      return best;
+    }
+
+    function renderCliffSvg(bon) {
+      const bz = BLIND_ZONES.find((z) => bon >= z.min && bon <= z.max);
+      let xMin = 0;
+      let xMax = 60000;
+      if (bon > 50000 && bon <= 200000) { xMin = 100000; xMax = 200000; }
+      else if (bon > 200000 && bon <= 360000) { xMin = 260000; xMax = 360000; }
+      else if (bon > 360000 && bon <= 500000) { xMin = 380000; xMax = 500000; }
+      else if (bon > 500000 && bon <= 760000) { xMin = 600000; xMax = 760000; }
+      else if (bon > 760000) { xMin = 880000; xMax = Math.max(1200000, Math.ceil(bon / 100000) * 100000 + 80000); }
+      if (bz) {
+        xMin = Math.max(0, Math.floor((bz.safeCap * 0.78) / 1000) * 1000);
+        xMax = Math.ceil((bz.max * 1.15) / 1000) * 1000;
+      }
+
+      document.getElementById('chartRangeLabel').textContent =
+        '展示区间：' + fmtInt(xMin) + ' – ' + fmtInt(xMax);
+
+      const W = 680, H = 220, padL = 62, padR = 20, padT = 20, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const pts = [];
+      const samples = 180;
+      const criticals = [36000, 36001, 144000, 144001, 300000, 300001, 420000, 420001, 660000, 660001, 960000, 960001];
+      const xs = [];
+      for (let i = 0; i <= samples; i++) xs.push(xMin + ((xMax - xMin) * i) / samples);
+      for (const c of criticals) if (c >= xMin && c <= xMax) xs.push(c);
+      if (bon >= xMin && bon <= xMax) xs.push(bon);
+      xs.sort((a, b) => a - b);
+
+      let yMin = Infinity, yMax = -Infinity;
+      for (const x of xs) {
+        const net = x - calcBonusTax(x).tax;
+        if (net < yMin) yMin = net;
+        if (net > yMax) yMax = net;
+        pts.push({ x, net });
+      }
+      const yPad = Math.max(800, (yMax - yMin) * 0.12);
+      yMin = Math.max(0, yMin - yPad);
+      yMax = yMax + yPad;
+
+      const sx = (x) => padL + ((x - xMin) / Math.max(1, xMax - xMin)) * plotW;
+      const sy = (y) => padT + plotH - ((y - yMin) / Math.max(1, yMax - yMin)) * plotH;
+
+      let zonesSvg = '';
+      for (const z of BLIND_ZONES) {
+        if (z.max < xMin || z.min > xMax) continue;
+        const zx1 = sx(Math.max(xMin, z.min));
+        const zx2 = sx(Math.min(xMax, z.max));
+        zonesSvg += `<rect x="${zx1.toFixed(1)}" y="${padT}" width="${Math.max(2, zx2 - zx1).toFixed(1)}" height="${plotH}" fill="rgba(244,63,94,0.22)" />`;
+        zonesSvg += `<text x="${((zx1 + zx2) / 2).toFixed(1)}" y="${padT + 14}" text-anchor="middle" fill="#fda4af" font-size="10.5" font-weight="700">盲区${z.id}</text>`;
+      }
+
+      const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.x).toFixed(1)},${sy(p.net).toFixed(1)}`).join(' ');
+
+      let gridSvg = '';
+      for (let i = 0; i <= 4; i++) {
+        const valY = yMin + ((yMax - yMin) * i) / 4;
+        const py = sy(valY);
+        gridSvg += `<line x1="${padL}" y1="${py.toFixed(1)}" x2="${W - padR}" y2="${py.toFixed(1)}" stroke="#1e2b3d" stroke-dasharray="3,3" />`;
+        gridSvg += `<text x="${padL - 8}" y="${(py + 4).toFixed(1)}" text-anchor="end" fill="#8fa3bd" font-size="10.5">${Math.round(valY / 1000)}k</text>`;
+      }
+      for (let i = 0; i <= 4; i++) {
+        const valX = xMin + ((xMax - xMin) * i) / 4;
+        const px = sx(valX);
+        gridSvg += `<text x="${px.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#8fa3bd" font-size="10.5">¥${Math.round(valX / 1000)}k</text>`;
+      }
+
+      let markerSvg = '';
+      if (bon >= xMin && bon <= xMax) {
+        const curNet = bon - calcBonusTax(bon).tax;
+        const mx = sx(bon), my = sy(curNet);
+        markerSvg = `
+          <line x1="${mx.toFixed(1)}" y1="${padT}" x2="${mx.toFixed(1)}" y2="${padT + plotH}" stroke="#f43f5e" stroke-dasharray="4,3" />
+          <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5.5" fill="#f43f5e" stroke="#fff" stroke-width="2" />
+          <text x="${Math.min(W - 95, Math.max(padL + 10, mx + 8)).toFixed(1)}" y="${Math.max(padT + 26, my - 8).toFixed(1)}" fill="#fff" font-size="11" font-weight="700">当前实得 ${fmtInt(curNet)}</text>
+        `;
+      }
+
+      document.getElementById('cliffChartBox').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="年终奖单独计税税后到手曲线图">
+          ${gridSvg}
+          ${zonesSvg}
+          <path d="${pathD}" fill="none" stroke="#10b981" stroke-width="2.5" />
+          ${markerSvg}
+          <text x="${padL}" y="${padT - 6}" fill="#93a6be" font-size="10.5">Y轴: 年终奖税后到手 (元) · X轴: 税前年终奖 (元)</text>
+        </svg>`;
+    }
+
+    let lastSummaryText = '';
+
+    function computeAll() {
+      const sal = Math.max(0, Number(document.getElementById('inpSalary').value) || 0);
+      const bon = Math.max(0, Number(document.getElementById('inpBonus').value) || 0);
+      const soc = Math.max(0, Number(document.getElementById('inpSocial').value) || 0);
+      const ded = Math.max(0, Number(document.getElementById('inpDeduct').value) || 0);
+      const gross = sal + bon;
+
+      // Plan A: Standalone bonus
+      const salTaxA = calcAnnualTax(Math.max(0, sal - 60000 - soc - ded));
+      const bonTaxA = calcBonusTax(bon);
+      const totalTaxA = round2(salTaxA.tax + bonTaxA.tax);
+      const netA = round2(gross - soc - totalTaxA);
+      const bonNetA = round2(bon - bonTaxA.tax);
+
+      // Plan B: Merged into comprehensive income
+      const mergedTaxB = calcAnnualTax(Math.max(0, sal + bon - 60000 - soc - ded));
+      const totalTaxB = mergedTaxB.tax;
+      const netB = round2(gross - soc - totalTaxB);
+
+      // Plan C: Optimal Split (standalone + merged)
+      const opt = findOptimalSplit(sal, bon, soc, ded);
+      const netC = round2(gross - soc - opt.totalTax);
+      const maxTax = Math.max(totalTaxA, totalTaxB);
+      const minAB = Math.min(totalTaxA, totalTaxB);
+      const splitExtraSave = round2(minAB - opt.totalTax);
+
+      // Determine winner
+      const bestTax = Math.min(totalTaxA, totalTaxB, opt.totalTax);
+      const aBest = totalTaxA === bestTax;
+      const bBest = !aBest && totalTaxB === bestTax;
+      const cBest = !aBest && !bBest;
+
+      // Blind zone check
+      const bz = BLIND_ZONES.find((z) => bon >= z.min && bon <= z.max);
+      let alertHtml = '';
+      if (bz) {
+        const capTax = calcBonusTax(bz.safeCap).tax;
+        const capNet = round2(bz.safeCap - capTax);
+        const dropAmt = round2(capNet - bonNetA);
+        const extraGross = round2(bon - bz.safeCap);
+        alertHtml += `
+          <div class="alert danger">
+            <strong>⚠️ 警报：已命中第 ${bz.id} 档年终奖跳档盲区（${fmtInt(bz.safeCap)} 临界断崖）！</strong><br/>
+            当前年终奖 <strong>${fmt(bon)}</strong> 若单独计税，适用税率从 <strong>${bz.fromRate}</strong> 跳至 <strong>${bz.toRate}</strong>，单项纳税 <strong>${fmt(bonTaxA.tax)}</strong>，税后到手 <strong>${fmt(bonNetA)}</strong>。<br/>
+            对比发 <strong>${fmtInt(bz.safeCap)}</strong>（税后 <strong>${fmt(capNet)}</strong>）：<strong>多发了 ${fmt(extraGross)}，实际到手反而少了 ${fmt(dropAmt)}！</strong>
+            ${splitExtraSave > 0 ? `<br/>💡 <strong>破局方案</strong>：与 HR 沟通将其中 <strong>${fmtInt(opt.standalonePart)}</strong> 按年终奖单独计税、剩余 <strong>${fmtInt(opt.mergedPart)}</strong> 并入月薪/综合所得发放，合法立省个税 <strong>${fmt(round2(totalTaxA - opt.totalTax))}</strong>！` : ''}
+          </div>`;
+      } else {
+        const bestLabel = aBest ? '方案 A（年终奖单独计税）' : bBest ? '方案 B（并入综合所得）' : '方案 C（智能拆分组合）';
+        const savedVsWorst = round2(maxTax - bestTax);
+        alertHtml += `
+          <div class="alert good">
+            <strong>✅ 未触发年终奖跳档倒挂盲区</strong> — 当前输入下推荐 <strong>${bestLabel}</strong>，全年预计合计缴税 <strong>${fmt(bestTax)}</strong>，比次优方案最多省税 <strong>${fmt(savedVsWorst)}</strong>。
+          </div>`;
+      }
+      document.getElementById('blindAlertBox').innerHTML = alertHtml;
+
+      document.getElementById('compareGrid').innerHTML = `
+        <div class="plan ${aBest ? 'best' : ''}">
+          <div>
+            <span class="plan-badge">${aBest ? '★ 当前最优' : '方案 A'}</span>
+            <h4>年终奖全部单独计税</h4>
+            <div class="big-num">${fmt(netA)}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">全年税后实发到手（已扣社保与个税）</div>
+          </div>
+          <div>
+            <div class="kv"><span>工资薪金个税 (${Math.round(salTaxA.rate * 100)}%)</span><strong>${fmt(salTaxA.tax)}</strong></div>
+            <div class="kv"><span>年终奖个税 (${Math.round(bonTaxA.rate * 100)}%)</span><strong>${fmt(bonTaxA.tax)}</strong></div>
+            <div class="kv"><span>全年合计缴税</span><strong style="color:#fda4af">${fmt(totalTaxA)}</strong></div>
+          </div>
+        </div>
+        <div class="plan ${bBest ? 'best' : ''}">
+          <div>
+            <span class="plan-badge">${bBest ? '★ 当前最优' : '方案 B'}</span>
+            <h4>全部并入综合所得</h4>
+            <div class="big-num">${fmt(netB)}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">次年 3–6 月汇算清缴可自由切换</div>
+          </div>
+          <div>
+            <div class="kv"><span>合并应纳税所得额</span><strong>${fmt(Math.max(0, sal + bon - 60000 - soc - ded))}</strong></div>
+            <div class="kv"><span>最高边际税率</span><strong>${Math.round(mergedTaxB.rate * 100)}%</strong></div>
+            <div class="kv"><span>全年合计缴税</span><strong style="color:#fda4af">${fmt(totalTaxB)}</strong></div>
+          </div>
+        </div>
+        <div class="plan ${cBest ? 'best' : ''}">
+          <div>
+            <span class="plan-badge">${cBest ? '★ 智能拆分最省税' : '方案 C · 拆分参考'}</span>
+            <h4>最优拆分（单独 + 并入）</h4>
+            <div class="big-num">${fmt(netC)}</div>
+            <div style="font-size:11.5px;color:${splitExtraSave > 0 ? '#6ee7b7' : 'var(--muted)'};margin-bottom:8px;">
+              ${splitExtraSave > 0 ? '比 A/B 均多拿回 ' + fmt(splitExtraSave) : '与上方最优整发方案一致'}
+            </div>
+          </div>
+          <div>
+            <div class="kv"><span>单独计税部分</span><strong>${fmtInt(opt.standalonePart)}</strong></div>
+            <div class="kv"><span>并入月薪/综合部分</span><strong>${fmtInt(opt.mergedPart)}</strong></div>
+            <div class="kv"><span>全年合计缴税</span><strong style="color:#6ee7b7">${fmt(opt.totalTax)}</strong></div>
+          </div>
+        </div>`;
+
+      renderCliffSvg(bon);
+
+      document.getElementById('blindTableBody').innerHTML = BLIND_ZONES.map((z) => {
+        const isHit = bz && bz.id === z.id;
+        return `<tr class="${isHit ? 'hit' : ''}">
+          <td><strong>第 ${z.id} 盲区${isHit ? ' (已命中!)' : ''}</strong></td>
+          <td class="mono">¥${z.min.toLocaleString('zh-CN', { minimumFractionDigits: 2 })} – ¥${z.max.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</td>
+          <td class="mono" style="color:#6ee7b7;font-weight:700;">${fmtInt(z.safeCap)}</td>
+          <td class="mono">${z.fromRate} &rarr; ${z.toRate}</td>
+          <td class="mono" style="color:#fda4af;">最多倒亏 ¥${z.maxDrop.toLocaleString('zh-CN')}</td>
+        </tr>`;
+      }).join('');
+
+      lastSummaryText = [
+        '【2027 年终奖个税精算结果 · 清序 2027】',
+        `年薪：${fmtInt(sal)} | 年终奖：${fmtInt(bon)} | 五险一金：${fmtInt(soc)} | 专项附加扣除：${fmtInt(ded)}`,
+        `方案A（全部单独计税）：总个税 ${fmt(totalTaxA)}，全年到手 ${fmt(netA)}`,
+        `方案B（全部并入综合所得）：总个税 ${fmt(totalTaxB)}，全年到手 ${fmt(netB)}`,
+        `方案C（最优拆分 ${fmtInt(opt.standalonePart)} 单独 + ${fmtInt(opt.mergedPart)} 并入）：总个税 ${fmt(opt.totalTax)}，全年到手 ${fmt(netC)}`,
+        bz ? `⚠️ 已触发第${bz.id}盲区（安全临界额 ${fmtInt(bz.safeCap)}），拆分较方案A可合法多拿 ${fmt(round2(totalTaxA - opt.totalTax))}。` : '✅ 未落入年终奖跳档盲区。'
+      ].join('\n');
+    }
+
+    // Bind events
+    ['inpSalary', 'inpBonus', 'inpSocial', 'inpDeduct'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', computeAll);
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = Number(btn.dataset.preset);
+        if (p === 60000) {
+          document.getElementById('inpSalary').value = 120000;
+          document.getElementById('inpBonus').value = 60000;
+          document.getElementById('inpSocial').value = 21000;
+          document.getElementById('inpDeduct').value = 18000;
+        } else {
+          document.getElementById('inpSalary').value = p >= 150000 ? 320000 : 180000;
+          document.getElementById('inpBonus').value = p;
+          document.getElementById('inpSocial').value = p >= 150000 ? 48000 : 28000;
+          document.getElementById('inpDeduct').value = 24000;
+        }
+        computeAll();
+      });
+    });
+
+    document.querySelectorAll('.ded-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('on');
+        let sum = 0;
+        document.querySelectorAll('.ded-chip.on').forEach((c) => { sum += Number(c.dataset.add || 0); });
+        document.getElementById('inpDeduct').value = sum;
+        computeAll();
+      });
+    });
+
+    document.getElementById('btnCopySummary').addEventListener('click', async () => {
+      const btn = document.getElementById('btnCopySummary');
+      try {
+        await navigator.clipboard.writeText(lastSummaryText);
+        btn.textContent = '✅ 已复制测算结果到剪贴板';
+      } catch {
+        btn.textContent = '⚠️ 浏览器未授权剪贴板，请手动复制上方数字';
+      }
+      setTimeout(() => { btn.textContent = '📋 复制测算结论（方便发 HR / 留档）'; }, 2200);
+    });
+
+    computeAll();
+  </script>
+</body>
+</html>

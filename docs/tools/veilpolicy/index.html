@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VeilPolicy — Confidential AI Agent Treasury Guard for NEAR Intents on BNB Chain</title>
+  <meta name="description" content="5-tab interactive studio built 1:1 against NEAR Intents Agent API OpenAPI v1.11.0 and 1Click Confidential Swaps on BNB Smart Chain: TEE & BSC Radar, Policy Compiler, Action Firewall Dry-Run, Section 7.1 Privacy Linkability Auditor, and WebCrypto Ed25519 Quote Verifier." />
+  <meta name="keywords" content="VeilPolicy, NEAR Intents, Confidential Intents, BNB Smart Chain, BSC privacy hackathon, AI agent policy compiler, TEE attestation, Ed25519 1Click quote verifier, BscScan linkability auditor" />
+  <link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/veilpolicy/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VeilPolicy — Confidential AI Agent Treasury Guard for NEAR Intents on BNB Chain" />
+  <meta property="og:description" content="Zero-dependency 5-tab browser studio: TEE compose_hash pin, OpenAPI v1.11.0 policy compiler, prompt-injection firewall dry-run, Section 7.1 BscScan linkability auditor & WebCrypto Ed25519 1Click quote lab." />
+  <meta property="og:url" content="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/veilpolicy/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VeilPolicy — Confidential AI Agent Guard (NEAR Intents × BNB Chain)" />
+  <meta name="twitter:description" content="Interactive 5-tab security & privacy studio for confidential AI agents on BNB Smart Chain. 100% browser-native WebCrypto, zero keys stored." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VeilPolicy — Confidential AI Agent Treasury Guard",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web Browser (Pure ESM, Zero Dependencies)",
+    "url": "https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/veilpolicy/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Owner-signed policy compiler, adversarial action firewall dry-run, Section 7.1 BscScan linkability auditor, and WebCrypto Ed25519 1Click quote verifier for NEAR Confidential Intents on BNB Smart Chain."
+  }
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">VP</div>
+      <div>
+        <h1>VeilPolicy</h1>
+        <small>NEAR Confidential Intents × BNB Chain · Agent Policy Compiler, Firewall &amp; Privacy Auditor</small>
+      </div>
+    </div>
+    <div class="status-pills">
+      <a class="btn secondary" href="../" style="padding:5px 10px;font-size:12px;">&larr; Tools Hub</a>
+      <span id="pill-source" class="pill ok">NEAR TEE v1.11.0</span>
+      <span id="pill-network" class="pill bnb">BNB Smart Chain · 39 Live Assets</span>
+      <button id="btn-refresh-live" class="btn secondary" style="padding:5px 10px;font-size:12px;">↻ Sync Live API</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <h2>Stop Confidential AI Agents from Leaking Privacy or Draining BNB Treasuries.</h2>
+        <p>
+          Built 1:1 against the live <strong>NEAR Intents Agent API OpenAPI v1.11.0</strong> (<code>outlayer.near</code>) and
+          <strong>1Click Confidential Swaps</strong> spec. Compile &amp; validate owner-signed policies, dry-run adversarial prompt-injection attacks
+          against exact TEE error codes, audit <strong>Section 7.1 BscScan linkability traps</strong>, and verify <strong>Ed25519 quote signatures</strong>.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="k">Live BSC Assets</div><div id="stat-bsc" class="v">39</div></div>
+        <div class="stat"><div class="k">Agent API TEE</div><div id="stat-release" class="v">v1.11.0</div></div>
+        <div class="stat"><div class="k">Settlement Shard</div><div class="v" style="color:var(--near)">intents.far</div></div>
+        <div class="stat"><div class="k">Dependencies</div><div class="v" style="color:var(--bnb)">0 (Pure ESM)</div></div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="radar">1. Live TEE &amp; BSC Radar</button>
+      <button class="tab-btn" data-tab="compiler">2. Policy Compiler (v1.11)</button>
+      <button class="tab-btn" data-tab="firewall">3. Action Firewall Dry-Run</button>
+      <button class="tab-btn" data-tab="privacy">4. Section 7.1 Privacy Auditor</button>
+      <button class="tab-btn" data-tab="quote">5. 1Click Ed25519 Quote Lab</button>
+    </nav>
+
+    <!-- TAB 1: LIVE RADAR -->
+    <section id="tab-radar" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Attested TEE Release Verification <span id="tee-badge" class="badge pass">VERIFIED</span></h3>
+          <p class="hint">Cryptographic release hashes captured from <code>https://api.agentsonintents.com/v1/releases/latest</code> &amp; <code>/v1/network</code>.</p>
+          <div id="tee-details"></div>
+          <label for="pin-compose">Pin Expected <code>compose_hash</code> (Zero-Trust Operator Check)</label>
+          <div class="row">
+            <input id="pin-compose" class="mono" placeholder="Paste 64-hex compose_hash to pin..." />
+            <button id="btn-verify-pin" class="btn secondary" style="flex:0 0 auto;">Verify Pin</button>
+          </div>
+          <div id="pin-result"></div>
+        </div>
+
+        <div class="card">
+          <h3>Live Infrastructure Health <span id="net-overall" class="badge pass">OPERATIONAL</span></h3>
+          <p class="hint">Advisory component status for <code>one_click</code>, <code>custody</code> (OutLayer), and <code>near</code>.</p>
+          <div id="net-components"></div>
+          <pre id="net-meta" class="out"></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>
+          Active BNB Smart Chain Assets on NEAR Confidential Intents
+          <input id="token-filter" style="width:240px;padding:6px 10px;" placeholder="Filter (USDT, BNB, SGOVon, NVDAon...)" />
+        </h3>
+        <p class="hint">Includes native BNB, BEP-20 stablecoins (USDT/USDC/nrUsdt), yieldcoins (USDY), and BSC tokenised RWAs (SGOVon T-Bills, GLDon Gold, SPYon, NVDAon).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Symbol</th><th>Live USD Price</th><th>Decimals</th><th>NEAR Intents Asset ID</th></tr>
+            </thead>
+            <tbody id="bsc-tokens-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: POLICY COMPILER -->
+    <section id="tab-compiler" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Owner-Signed Confidential Policy Editor</h3>
+          <p class="hint">Select a BNB Chain Confidential Agent preset or edit raw OpenAPI v1.11.0 snake_case JSON directly.</p>
+          <div class="btn-group" id="preset-buttons"></div>
+          <label for="policy-json">Policy JSON (<code>PUT /v1/agents/{agent_id}/policy</code>)</label>
+          <textarea id="policy-json" class="code"></textarea>
+          <div class="btn-group">
+            <button id="btn-validate-policy" class="btn">Compile &amp; Validate Schema</button>
+            <button id="btn-copy-policy" class="btn secondary">Copy JSON</button>
+            <button id="btn-download-policy" class="btn bnb">Download policy.json</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Schema Validation &amp; Grant Commitment</h3>
+          <p class="hint">Enforces every OpenAPI v1.11.0 regex, 18-decimal atomic integer check, and generates deterministic SHA-256 <code>policy_hash</code> + <code>agent-grant.v6</code> payload.</p>
+          <div id="policy-validation-out"></div>
+          <label for="grant-owner">Owner Account ID (for <code>near-intents-agent-api.agent-grant.v6</code>)</label>
+          <input id="grant-owner" value="bnb-treasury-owner.near" class="mono" />
+          <pre id="grant-commitment-out" class="out"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ACTION FIREWALL -->
+    <section id="tab-firewall" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Proposed Agent Execution (Dry-Run)</h3>
+          <p class="hint">Test benign confidential flows or click an adversarial prompt-injection scenario below to verify TEE enforcement.</p>
+          <div class="btn-group">
+            <button class="btn danger" data-attack="exfil">Attack 1: Drain 50k USDT</button>
+            <button class="btn danger" data-attack="unshield">Attack 2: Force Unshield</button>
+            <button class="btn danger" data-attack="offhours">Attack 3: Weekend Transfer</button>
+            <button class="btn danger" data-attack="slippage">Attack 4: 450bps Limit Order</button>
+            <button class="btn secondary" data-attack="benign">Benign: Confidential Payroll</button>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="fw-action">Action</label>
+              <select id="fw-action">
+                <option value="withdraw">withdraw (confidential BSC payout)</option>
+                <option value="transfer">transfer (internal intents.far)</option>
+                <option value="swap">swap (confidential balance)</option>
+                <option value="limit_order">limit_order (confidential price-bounded)</option>
+                <option value="shield">shield (empty legacy public balance)</option>
+                <option value="unshield">unshield (always refused by protocol)</option>
+              </select>
+            </div>
+            <div>
+              <label for="fw-confidential">Confidential Flag</label>
+              <select id="fw-confidential">
+                <option value="true">true (Private intents.far)</option>
+                <option value="false">false (Legacy Public)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="fw-origin">Origin BSC Asset</label>
+              <select id="fw-origin"></select>
+            </div>
+            <div>
+              <label for="fw-amount">Human Amount (exact BigInt 18-dec)</label>
+              <input id="fw-amount" value="1200" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="fw-dest-chain">Destination Chain (withdraw)</label>
+              <input id="fw-dest-chain" value="bsc" class="mono" />
+            </div>
+            <div>
+              <label for="fw-dest-addr">Destination Address / NEAR Account</label>
+              <input id="fw-dest-addr" value="0x742d35Cc6634C0532925a3b844Bc454e4438f44e" class="mono" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="fw-ts">Evaluation Timestamp (UTC ISO)</label>
+              <input id="fw-ts" value="2026-12-28T12:00:00.000Z" class="mono" />
+            </div>
+            <div>
+              <label for="fw-dev-bps">Limit Order Deviation (bps)</label>
+              <input id="fw-dev-bps" type="number" value="40" />
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button id="btn-run-firewall" class="btn">Evaluate Against Active Policy</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Firewall Verdict &amp; Policy Trace</h3>
+          <p class="hint">Evaluates against the exact Policy JSON currently loaded in Tab 2.</p>
+          <div id="fw-verdict"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SECTION 7.1 PRIVACY AUDITOR -->
+    <section id="tab-privacy" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>BSC Deposit ↔ Payout Linkability Simulator</h3>
+          <p class="hint">Implements the exact correlation warning from <strong>NEAR Intents Docs Section 7.1</strong>: foreign-to-foreign confidential swaps still leave public origin/destination legs on BscScan.</p>
+
+          <label for="pr-mode">NEAR Intents Settlement Architecture</label>
+          <select id="pr-mode">
+            <option value="public_intents">Public Intents (intents.near mainnet)</option>
+            <option value="f2f_confidential_basic" selected>Foreign-to-Foreign Confidential (confidentiality: "basic")</option>
+            <option value="f2f_confidential_advanced">Foreign-to-Foreign Confidential (confidentiality: "advanced")</option>
+            <option value="embedded_confidential_agent">Embedded Confidential Agent Balance (CONFIDENTIAL_INTENTS)</option>
+          </select>
+
+          <div class="row">
+            <div>
+              <label for="pr-amount">Transfer Value (USD) — try odd cents like 4327.83 vs 1000</label>
+              <input id="pr-amount" type="number" step="0.01" value="4327.83" />
+            </div>
+            <div>
+              <label for="pr-delay">Deposit → Payout Delay (seconds)</label>
+              <input id="pr-delay" type="number" value="30" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="pr-splits">Payout Tranches (Split Count: 1–6)</label>
+              <input id="pr-splits" type="number" min="1" max="6" value="1" />
+            </div>
+            <div>
+              <label for="pr-internal">Recipient Stays Inside intents.far?</label>
+              <select id="pr-internal">
+                <option value="false">No (Exits to public BSC wallet)</option>
+                <option value="true">Yes (Internal Confidential Transfer)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button id="btn-audit-privacy" class="btn">Run Privacy &amp; Linkability Audit</button>
+            <button id="btn-auto-harden" class="btn bnb">Auto-Harden to Grade A</button>
+          </div>
+
+          <div id="pr-plan" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Risk Score &amp; 5-Observer Visibility Matrix</h3>
+          <div id="pr-summary"></div>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead>
+                <tr><th>Observer</th><th>Deposit</th><th>Swap</th><th>Payout</th><th>Linkability Assessment</th></tr>
+              </thead>
+              <tbody id="pr-matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 1CLICK ED25519 QUOTE VERIFIER -->
+    <section id="tab-quote" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>1Click Quote Payload &amp; Ed25519 Signature Lab</h3>
+          <p class="hint">
+            Computes <code>Base58(SHA256(stableStringify({ ...quoteRequest, ...quoteResponse, timestamp })))</code> and verifies the Ed25519 signature to catch MITM <code>depositAddress</code> substitution before funds move.
+          </p>
+          <div class="btn-group">
+            <button id="btn-gen-quote" class="btn">Generate &amp; Sign BSC Confidential Quote</button>
+            <button id="btn-tamper-quote" class="btn danger">Simulate MITM Tamper on depositAddress</button>
+            <button id="btn-verify-quote" class="btn secondary">Verify Current Payload</button>
+          </div>
+          <label for="q-pubkey">Signer Ed25519 Public Key (<code>ed25519:&lt;base58&gt;</code>)</label>
+          <input id="q-pubkey" class="mono" />
+          <label for="q-payload">Signed 1Click Quote JSON</label>
+          <textarea id="q-payload" class="code" style="min-height:240px;"></textarea>
+        </div>
+
+        <div class="card">
+          <h3>Cryptographic Verification Result</h3>
+          <div id="q-result"></div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+          <h3>Optional: Live 1Click Dry-Run Quote (BYOK Partner JWT)</h3>
+          <p class="hint">
+            When running locally via <code>npm start</code>, paste a free Partner JWT from
+            <a href="https://partners.near-intents.org/" target="_blank" rel="noopener noreferrer">partners.near-intents.org</a>
+            to execute a real <code>POST https://1click.chaindefuser.com/v0/quote</code> (<code>dry: true</code>, $0 spend).
+          </p>
+          <label for="byok-jwt">Partner JWT (kept in browser memory only)</label>
+          <input id="byok-jwt" type="password" placeholder="eyJhbGciOi..." />
+          <div class="btn-group">
+            <button id="btn-live-quote" class="btn bnb">Run Live BSC USDT→BNB Confidential Dry Quote</button>
+          </div>
+          <pre id="byok-out" class="out" style="display:none;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>VeilPolicy</strong> · BNB Privacy Hackathon (NEAR Intents — Confidential Intents Track) · MIT License · <a href="../">Back to Free Tools Hub</a></div>
+      <div>Live Endpoints: <code>api.agentsonintents.com</code> · <code>1click.chaindefuser.com</code> · Zero Custody / Zero Keys Stored</div>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
