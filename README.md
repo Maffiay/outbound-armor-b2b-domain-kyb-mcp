@@ -1,5 +1,7 @@
 # OutboundArmor v1.2.2 — Bulk Email & Domain Verifier, Email Gateway & KYB MCP Server (Clay / Smartlead / n8n)
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/maffiay/outbound-armor-b2b-domain-kyb-mcp)
+
 **Zero-WAF Bulk Email & B2B Domain Verifier, Email Security Gateway (`Mimecast` / `Proofpoint` / `Barracuda` / `Cisco IronPort` / `Cloudflare Area 1`) & 95+ DNS SaaS Stack Probe — `$1.50 / 1,000` emails or domains.**
 
 > **[Try the Free Browser Email Gateway Checker (No Login, Live DoH)](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/)** — Check up to 10 B2B domains instantly in your browser for Mimecast, Proofpoint, Barracuda, Null MX (RFC 7505), SPF/DMARC/BIMI, and parked nameservers before burning `$30–$75 / 1,000` on Clay or Apollo enrichment.
