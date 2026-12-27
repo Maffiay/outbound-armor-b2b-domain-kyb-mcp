@@ -7,6 +7,7 @@
   <meta name="description" content="免费纯本地 2027 中国年终奖个税精算器：实测 3.6万 vs 3.7万多发1000反少到手1410元跳档陷阱，一键对比单独计税、并入综合所得与智能拆分最优省税方案，附六大年终奖盲区曲线图与速查表。" />
   <meta name="keywords" content="2027年终奖个税计算器,年终奖个税盲区,36000 vs 37000年终奖,年终奖单独计税还是并入综合所得,2027个人所得税汇算清缴,清序2027" />
   <link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/china-2027-bonus-tax-calc/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='800' fill='%23fff'%3E税%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="2027 中国年终奖个税盲区一键精算器 — 避开多发1000反少拿1410陷阱" />
   <meta property="og:description" content="100% 浏览器本地零联网计算，即时对比单独计税、并入综合所得与最优拆分方案，自动标记 2027 六大跳档盲区。" />
@@ -189,6 +190,26 @@
     .price-tag { font-family: var(--mono); font-size: 30px; font-weight: 900; color: #34d399; }
     .price-sub { font-size: 12px; color: var(--muted); margin: 2px 0 12px; }
     .cta-actions { display: flex; flex-direction: column; gap: 8px; }
+    .bridge-card {
+      margin-bottom: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.34);
+    }
+    .bridge-head { font-size: 13.5px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
+    .bridge-sub { font-size: 12px; color: #cbd5e1; margin-bottom: 9px; }
+    .bridge-links { display: flex; flex-wrap: wrap; gap: 7px; }
+    .bridge-pill {
+      display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; text-decoration: none; border: 1px solid rgba(148,163,184,0.35);
+      background: rgba(15, 23, 42, 0.85); color: #e2e8f0;
+    }
+    .bridge-pill:hover { border-color: #38bdf8; color: #fff; text-decoration: none; }
+    .bridge-pill.gold { background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fcd34d; color: #161000; }
+    .bridge-details { margin-top: 9px; padding-top: 8px; border-top: 1px dashed rgba(148,163,184,0.28); font-size: 12px; color: #cbd5e1; }
+    .bridge-details summary { cursor: pointer; font-weight: 700; color: #7dd3fc; }
+    .bridge-details ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
     footer {
       margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted);
@@ -271,6 +292,26 @@
 
         <div class="compare-grid" id="compareGrid"></div>
 
+        <div class="bridge-card" id="bonusBridgeCard" role="region" aria-label="算完即导出 Excel/WPS 完整版">
+          <div class="bridge-head" id="bonusBridgeHeadline">算完年终奖 · 立刻把 2027 全年薪资与流水账落到原生 Excel/WPS 表格长期复用</div>
+          <div class="bridge-sub">核心计算器永久免费；需要开箱即用的 <strong>3 套原生 .xlsx（12 张联动表 · 4,356 条公式，零 VBA 宏）</strong> 或 <strong>《清序 2027》26 页 635 跳转手账</strong>，面包多微信/支付宝秒发 ZIP：</div>
+          <div class="bridge-links">
+            <a class="bridge-pill" href="https://mbd.pub/o/bread/YZaZmZ1sbA==" target="_blank" rel="noopener noreferrer">财务 3合1 Excel ¥29.9 →</a>
+            <a class="bridge-pill" href="https://mbd.pub/o/bread/YZaZmZ1rZg==" target="_blank" rel="noopener noreferrer">《清序 2027》¥29.9 →</a>
+            <a class="bridge-pill" href="https://mbd.pub/o/bread/YZaZmZ1raQ==" target="_blank" rel="noopener noreferrer">年终述职 PPT 5套50页 ¥19.9 →</a>
+            <a class="bridge-pill gold" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
+          </div>
+          <details class="bridge-details">
+            <summary>展开核对付款后立即获得的完整文件、表数与公式清单</summary>
+            <ul>
+              <li><strong>01-2027全自动流水账与月度利润现金流仪表板.xlsx</strong>（4 表 · 815 条公式 · 4 账户对账 + 12 月 P&amp;L）</li>
+              <li><strong>02-2027新个税工资表与五险一金自动核算系统.xlsx</strong>（4 表 · 1,075 条公式 · 7 级累计预扣法 + A4 工资条）</li>
+              <li><strong>03-2027进销存与电商库存周转预警表.xlsx</strong>（4 表 · 2,466 条公式 · SKU 主档自动匹配 + 4 级库存预警）</li>
+              <li><strong>《清序 2027》42 文件全套</strong>（26 页 635 跳转点超链接 PDF + 8 页 A4 打印 + 55KB 离线财务看板 + 36 枚透明贴纸）</li>
+            </ul>
+          </details>
+        </div>
+
         <div class="card">
           <h3>
             年终奖单独计税「税后到手断崖曲线图」
@@ -323,7 +364,7 @@
         <div class="cta-actions">
           <a id="ctaMbd" class="btn btn-primary" href="https://mbd.pub/o/bread/YZaZmZ1rZg==" target="_blank" rel="noopener noreferrer">立即购买《清序 2027》完整版 &yen;29.9（面包多微信/支付宝秒发）&rarr;</a>
           <a id="ctaBundle" class="btn btn-bundle-upsell" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">🔥 或 &yen;69.9 打包带走全部 6 款工具（原价 &yen;179.4 · 立省 &yen;109.5）&rarr;</a>
-          <a id="ctaSecondary" class="btn" href="../" rel="noopener">查看全部 13 款免费效率工具</a>
+          <a id="ctaSecondary" class="btn" href="../" rel="noopener">查看全部 15 款免费效率工具</a>
         </div>
         <div id="ctaNote" style="font-size:11px;color:var(--muted);margin-top:8px;">付款后自动秒下 3.4MB 完整 ZIP，支持电脑 / iPad / 手机全端离线运行，100% 开源字体原创版权。</div>
       </div>
@@ -552,6 +593,13 @@
 
       // Determine winner
       const bestTax = Math.min(totalTaxA, totalTaxB, opt.totalTax);
+      const savedMax = round2(maxTax - bestTax);
+      const bh = document.getElementById('bonusBridgeHeadline');
+      if (bh) {
+        bh.textContent = savedMax > 0
+          ? `本次测算最多省税 ${fmt(savedMax)} · 算完即导出 2027 财务 3合1 原生 Excel/WPS（12 表 4,356 条公式）全年复用`
+          : `2027 年终奖已算清 · 算完即导出 2027 财务 3合1 原生 Excel/WPS（12 表 4,356 条公式）或《清序 2027》手账`;
+      }
       const aBest = totalTaxA === bestTax;
       const bBest = !aBest && totalTaxB === bestTax;
       const cBest = !aBest && !bBest;

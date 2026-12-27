@@ -7,6 +7,7 @@
   <meta name="description" content="免费纯本地 2027 电商真实保本 ROAS 与退货率精算器：支持抖店、拼多多、天猫淘宝、TikTok Shop（马来/美区/英区）与 Amazon FBA，一键揭穿 2.14 伪保本 vs 5.54 真保本陷阱，实时输出单笔纯付费净利、保本 ACOS、最高 CPA 红线与退货断崖曲线。" />
   <meta name="keywords" content="2027保本ROAS计算器,抖店退货率保本ROI,千川保本投产比,拼多多仅退款利润测算,TikTok Shop保本ROAS,Amazon FBA保本ACOS,电商单笔利润瀑布图" />
   <link rel="canonical" href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/ecommerce-roas-cliff-calc/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f59e0b'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' fill='%23111'%3EROI%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="2027 抖店/拼多多/TikTok 真实保本 ROAS 与退货率测算器" />
   <meta property="og:description" content="100% 浏览器离线零上传，戳破 1÷毛利率伪保本幻觉：完整计入退货率、秒退、仅退款、运费险、退货折损与跨境汇损。" />
@@ -239,6 +240,26 @@
     .price-tag { font-family: var(--mono); font-size: 28px; font-weight: 900; color: #34d399; }
     .price-sub { font-size: 12px; color: var(--muted); margin: 2px 0 12px; }
     .cta-actions { display: flex; flex-direction: column; gap: 8px; }
+    .bridge-card {
+      margin: 14px 0;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(245, 158, 11, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.36);
+    }
+    .bridge-head { font-size: 13.5px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
+    .bridge-sub { font-size: 12px; color: #cbd5e1; margin-bottom: 9px; }
+    .bridge-links { display: flex; flex-wrap: wrap; gap: 7px; }
+    .bridge-pill {
+      display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; text-decoration: none; border: 1px solid rgba(148,163,184,0.35);
+      background: rgba(15, 23, 42, 0.85); color: #e2e8f0;
+    }
+    .bridge-pill:hover { border-color: #10b981; color: #fff; text-decoration: none; }
+    .bridge-pill.gold { background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fcd34d; color: #161000; }
+    .bridge-details { margin-top: 9px; padding-top: 8px; border-top: 1px dashed rgba(148,163,184,0.28); font-size: 12px; color: #cbd5e1; }
+    .bridge-details summary { cursor: pointer; font-weight: 700; color: #6ee7b7; }
+    .bridge-details ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
     footer {
       margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted);
@@ -376,6 +397,26 @@
 
         <div class="kpi-grid" id="kpiGrid"></div>
 
+        <div class="bridge-card" id="roasBridgeCard" role="region" aria-label="整店多 SKU 热力矩阵与零乱码 Excel 模板">
+          <div class="bridge-head" id="roasBridgeHeadline">算完单品保本线 · 全店多 SKU 批量排雷与双维 7×7 红绿灯热力矩阵直接导出 Excel/WPS</div>
+          <div class="bridge-sub">买断 <strong>2027 电商全平台利润与保本 ROI 离线工作台</strong>（双维 7×7 热力矩阵 + 3 套 UTF-8 BOM 零乱码 CSV 共 18 款实战 SKU），100% 断网保护进货底价：</div>
+          <div class="bridge-links">
+            <a class="bridge-pill" href="https://mbd.pub/o/bread/YZaZmZ1sag==" target="_blank" rel="noopener noreferrer">电商 ROI 工作台 ¥39.9 →</a>
+            <a class="bridge-pill" href="https://mbd.pub/o/bread/YZaZmZ1raw==" target="_blank" rel="noopener noreferrer">OfflineSheetPro ¥29.9 →</a>
+            <a class="bridge-pill" href="https://mbd.pub/o/bread/YZaZmZ1sbA==" target="_blank" rel="noopener noreferrer">财务进销存 3合1 Excel ¥29.9 →</a>
+            <a class="bridge-pill gold" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
+          </div>
+          <details class="bridge-details">
+            <summary>展开核对电商工作台 + 进销存模板完整交付清单（微信/支付宝秒发）</summary>
+            <ul>
+              <li><strong>01-2027电商全平台利润与保本ROI精算工作台.html</strong>：7 平台费率 + 双维 7×7 交互式 SVG 红绿灯矩阵 + 多 SKU 批量排雷</li>
+              <li><strong>3 套 UTF-8 BOM Excel CSV 模板（18 款行业 SKU）</strong>：女装高退货 6 款 + 3C 标品 6 款 + TikTok/Amazon FBA 跨境 6 款</li>
+              <li><strong>OfflineSheetPro v1.0</strong>：多表合并去重 + GBK 乱码修复 + 敏感订单脱敏 + 按列拆分</li>
+              <li><strong>03-2027进销存与电商库存周转预警表.xlsx</strong>：2,466 条原生公式 · 5 大渠道毛利对比与断货预警（全家桶直含）</li>
+            </ul>
+          </details>
+        </div>
+
         <div class="card">
           <h3>
             退货率 &rarr; 真实保本 ROAS 指数断崖曲线
@@ -421,7 +462,7 @@
           <a id="ctaPrimary" class="btn btn-primary" href="https://mbd.pub/o/bread/YZaZmZ1sag==" target="_blank" rel="noopener noreferrer">立即购买完整工作台 &yen;39.9（面包多微信/支付宝秒发）&rarr;</a>
           <a id="ctaBundle" class="btn btn-bundle-upsell" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">🔥 或 &yen;69.9 打包带走全部 6 款工具（原价 &yen;179.4 · 立省 &yen;109.5）&rarr;</a>
           <a class="btn" href="https://mbd.pub/o/bread/YZaZmZ1raw==" target="_blank" rel="noopener noreferrer">配套 OfflineSheetPro 多表对账工具箱 &yen;29.9</a>
-          <a class="btn" href="../">返回全部 13 款免费工具</a>
+          <a class="btn" href="../">返回全部 15 款免费工具</a>
         </div>
         <div style="font-size:11px;color:var(--muted);margin-top:8px;">付款后自动秒下完整 ZIP（主程序 HTML + 3 套 CSV 模板 + 3 分钟教程），Win/Mac 双击即用。</div>
       </div>
@@ -749,6 +790,13 @@
           </div>
         </div>
         <div class="verdict-text">${verdictLine}</div>`;
+
+      const rh = document.getElementById('roasBridgeHeadline');
+      if (rh) {
+        rh.textContent = r.isDead
+          ? `${r.preset.name} 已触发广告前死单警告 · 用 7×7 客单价×退货率热力矩阵与 18 款 CSV 模板快速找出扭亏盈亏点`
+          : `${r.preset.name} 真实保本 ROAS ${r.trueRoas.toFixed(2)}（伪保本 ${Number.isFinite(r.naiveRoas) ? r.naiveRoas.toFixed(2) : '∞'}）· 全店多 SKU 批量排雷与 7×7 热力矩阵`;
+      }
 
       document.getElementById('kpiGrid').innerHTML = `
         <div class="kpi">
